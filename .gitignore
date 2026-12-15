@@ -1,0 +1,18 @@
+slprj/
+*.slxc
+*.asv
+__pycache__/
+*.log
+# Preserve the first search grids, inputs and results, omit duplicate libraries.
+/TG200/*
+/TG400/*
+!/TG*/search_design.m
+!/TG*/opt_batch.m
+!/TG*/size_project.m
+!/TG*/steady_project.m
+!/TG*/trade.csv
+!/TG*/steady.csv
+!/TG*/design.json
+!/TG*/*ms/
+/TG*/*ms/simulation.mat
+

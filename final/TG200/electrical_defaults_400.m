@@ -1,0 +1,19 @@
+function EP=electrical_defaults_400(D,hp_W)
+EP=struct('hp_W',hp_W,'rated_W',170000,'rated_Nm',36,'Jmachine_kgm2',D.Jmachine_kgm2, ...
+ 'Vref',600,'Cbus_F',.05,'Rline_ohm',.01,'Igen_max_A',300,'Iload_max_A',275,'Vfloor',300, ...
+ 'torque_tau_s',.02,'torque_rate_Nm_s',200,'Kp_W_V',1500,'Ki_W_Vs',4000,'Kaw_per_s',20, ...
+ 'Tcool_K',298.15,'Cgen_J_K',20000,'Crect_J_K',8000,'Rth_gen_K_W',.005,'Rth_rect_K_W',.01, ...
+ 'Ke_LLpeak_V_rpm',.010,'power_factor',.98);
+EP.gen_N=[0 30000 45000 50000 60000];EP.gen_T=[0 3 6 12 24 36];
+EP.gen_eta=[.80 .84 .85 .85 .84;.86 .91 .93 .935 .93;.88 .94 .955 .96 .955; ...
+ .90 .95 .965 .97 .965;.90 .945 .96 .965 .96;.88 .93 .95 .955 .95];
+EP.rect_V=[50 200 350 500];EP.rect_I=[0 20 50 100 200 400];
+EP.rect_eta=[.92 .94 .95 .95;.94 .96 .97 .97;.95 .975 .98 .98; ...
+ .95 .974 .98 .979;.94 .965 .975 .974;.92 .95 .96 .955];
+EP.electrical_rated_W=D.electrical_W;
+% Averaged protective chopper; resistor pulse duty remains a hardware requirement.
+EP.brake_on_V=612;EP.brake_full_V=630;EP.brake_R_ohm=2;
+% Two-level active rectifier, SVPWM voltage allowance; ideal AC isolation on
+% loss of voltage authority, external precharge required after severe collapse.
+EP.modulation_limit=.95;EP.Iac_max_A=300;EP.load_disconnect_V=540;
+end

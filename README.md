@@ -1,0 +1,54 @@
+# TurboGen2
+
+[Read the comparison report](TurboGen2_Comparison.pdf) · [Design summary](design_comparison.csv) · [Steady comparison](steady_comparison.csv) · [Native transient results](dynamic_comparison.csv)
+
+Performance study for two static-inlet single-shaft turbogenerators. Each selected design delivers its rated DC power at the 105 sampled conditions from 0 to 20,000 ft and ISA −20 to +20°C. Models use surrogate maps and scaled electrical components. No endurance, flight qualification or hardware validation is implied.
+
+| Selected project | TG200 | TG400 |
+|---|---:|---:|
+| DC rating | 200 kW at 400 V | 400 kW at 800 V |
+| Original → selected sea-level fuel, kg/h | 108.57 → 106.62 | 217.13 → 213.24 |
+| Original → estimated dry mass, kg | 182.2 → 175.0 | 327.1 → 314.6 |
+| Model | [TG200](final/TG200/TG200_Altitude.mdl) | [TG400](final/TG400/TG400_Altitude.mdl) |
+
+Sea fuel is the equal-weight mean of the three full-load sea-level temperatures. The dry mass estimate uses the original core mass times the hot-ceiling airflow ratio to the power 0.8, plus the original electrical and integration allowances. The original net-power formula alone predicts no weight change. Use the original allowance until detailed mass estimates are available. Exhaust area increases 23.3%.
+
+## Layout
+
+- **final/TG200** and **final/TG400** are the selected, runnable projects. Each contains local Rev B MEX modules and source, final_design.mat, off-design trim files, native simulation.mat files, trajectory exports, checks, search grid and the 105-point envelope.
+- **baseline** preserves the original study's parameters, sizing, trade and steady tables, scripts and reference trajectories. The baseline was compared using archived data.
+- **TG200** and **TG400** at repository root document the first optimization pass. They contain search inputs and intermediate results. For a fresh first pass in a separate checkout, copy the corresponding final project's libraries, SimSetup, helper functions and model into these directories, keeping their four existing scripts. Use the final projects for ordinary simulation.
+- **comparison.py** rebuilds the PDF and CSV comparisons from data exported for this study. It uses Python 3, ReportLab and Windows Calibri and Consolas fonts. Review the narrative and fixed labels before using it for different machines.
+
+## Run in MATLAB
+
+Use a clean MATLAB session for each project to avoid helper name collisions. Tested with Windows x64, MATLAB R2018b, Simulink and NASA T-MATS v1.3.3. Install T-MATS separately. Its Trunk directory must contain TMATS_Library and TMATS_Tools. Point TMATS_ROOT to that directory. The local Rev B sources retain NASA attribution and the Apache license. Build helpers are included for recompiling with a compatible MEX compiler.
+
+From the repository root for TG200, or substitute 400 throughout for TG400, run the following.
+
+```matlab
+setenv('TMATS_ROOT','C:/path/to/T-MATS-master/Trunk')
+cd final/TG200
+open_system('TG200_Altitude')
+```
+
+Run starts a 10-second 100–90–100% load cycle at the hot ceiling. Close the model first to rerun exports. These calls replace generated evidence, so use a separate checkout for experiments.
+
+```matlab
+size_project(200)               % rerun refined selection
+steady_project                  % fixed maps, solve and save trims
+verify_envelope                 % 21 altitudes by 5 temperatures
+for c = {'sea','seacold','seahot','cold','hot'}
+    run_duty(200,c{1},.0025)
+end
+run_duty(200,'hot',.00125)
+run_duty(200,'sea',.00125)
+```
+
+The batch scripts exit MATLAB. Use functions interactively. The dense check uses Newton iteration, and the overlapping 15 full-load points also use an independent simplex iteration with shared properties and maps.
+
+## Decision and limitations
+
+The normalized objective weights mean sea-level fuel 50%, estimated dry mass 35% and hot-ceiling fuel 15%. The refined search retains the original component efficiency assumptions and filters out higher hot-ceiling fuel, mass increases, nominal turbine rim speed above 697.8 m/s, design T4 above 1,290 K and exhaust area growth over 25%. Search rows with infinite scores were screened out. A geometry rejected before schedule evaluation appears only once.
+
+The native model reaches 698.9 m/s simulated rim speed against a preliminary 700 m/s screen. The strict inlet check remains false at the hot ceiling and cold sea level, including the hot half-step repeats. Read the original checks.json files and page 6 of the report. Power caps are infinite and provide no mechanical acceptance. The next design review needs validated maps, exhaust losses, actual rotor and housing weights, cooling, electrical current margins and transient stress limits.

@@ -1,0 +1,8 @@
+*.mat binary
+*.mexw64 binary
+*.pdf binary
+*.mdl -text
+*.csv text eol=lf
+*.m text eol=lf
+*.py text eol=lf
+*.md text eol=lf

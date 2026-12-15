@@ -1,5 +1,13 @@
 # TurboGen2
 
+## Mechanical design review · 16 December 2026
+
+[Read the mechanical report](mechanical/TurboGen2_Mechanical.pdf) · [Compare cutaways](mechanical/Cutaways.pdf) · [Component dimensions and masses](mechanical/components.csv) · [Reproduce calculations](mechanical/README.md)
+
+The component-level rebuild **does not validate the earlier 7.1 / 12.4 kg weight credits**. The titanium compressor, Inconel 718 turbine and direct PMA study finds only 0.53 / 1.51 kg paired savings for the staged option, below practical design uncertainty. The original single radial wheel fails the nominal disc stress screen. The three-stage option requires new maps, cooling and rotor validation. The performance tables below document the earlier cycle study and its airflow-based weight proxy.
+
+## Cycle optimization · 15 December 2026
+
 [Read the comparison report](TurboGen2_Comparison.pdf) · [Design summary](design_comparison.csv) · [Steady comparison](steady_comparison.csv) · [Native transient results](dynamic_comparison.csv)
 
 Performance study for two static-inlet single-shaft turbogenerators. Each selected design delivers its rated DC power at the 105 sampled conditions from 0 to 20,000 ft and ISA −20 to +20°C. Models use surrogate maps and scaled electrical components. No endurance, flight qualification or hardware validation is implied.

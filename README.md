@@ -1,5 +1,11 @@
 # TurboGen2
 
+## Cooled three-stage turbines · 16 December 2026
+
+[Aerodynamic report](aero/TurboGen2_Aerodynamics.pdf) · [TG200 map](aero/TG200/map.csv) · [TG400 map](aero/TG400/map.csv) · [Matched results](aero/comparison.csv) · [Run instructions](aero/README.md)
+
+Both machines matched rated output at 105 steady points each. The projected sea-level fuel saving disappears with a six-point turbine efficiency penalty. The cooling and loss assumptions need experimental verification.
+
 ## Mechanical design review · 16 December 2026
 
 [Read the mechanical report](mechanical/TurboGen2_Mechanical.pdf) · [Compare cutaways](mechanical/Cutaways.pdf) · [Component dimensions and masses](mechanical/components.csv) · [Reproduce calculations](mechanical/README.md)

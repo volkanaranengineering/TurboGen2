@@ -1,5 +1,11 @@
 # TurboGen2
 
+## Matched titanium compressors · 16 December 2026
+
+[Compressor report](compressor/TurboGen2_Compressors.pdf) · [TG200 map](compressor/TG200/compressor.csv) · [TG400 map](compressor/TG400/compressor.csv) · [Rated comparisons](compressor/comparison.csv) · [Run instructions](compressor/README.md)
+
+The matched models retain the cooled three-stage turbines. Fuel predictions differ by less than 0.30% across the rated grid. The auxiliary surge lookup exceeds its range at altitude. Surge margin remains unverified.
+
 ## Cooled three-stage turbines · 16 December 2026
 
 [Aerodynamic report](aero/TurboGen2_Aerodynamics.pdf) · [TG200 map](aero/TG200/map.csv) · [TG400 map](aero/TG400/map.csv) · [Matched results](aero/comparison.csv) · [Run instructions](aero/README.md)

@@ -1,5 +1,11 @@
 # TurboGen2
 
+## Latest matched designs · 16 December 2026
+
+[Refinement results](refined/TurboGen2_Refinement.pdf) · [Design decisions](refined/TurboGen2_Decisions.pdf) · [Build tutorial](refined/TurboGen2_Tutorial.pdf) · [Reproduction and data](refined/README.md)
+
+The refined TG200 and TG400 models match the previous cooled turbine maps with revised titanium impellers and vaneless diffusers. Use [TG200](refined/TG200/compressor.csv) and [TG400](refined/TG400/compressor.csv) for the current compressor maps. Calculated pressure peaks are model checks only. Physical surge validation requires independent measurements.
+
 ## Matched titanium compressors · 16 December 2026
 
 [Compressor report](compressor/TurboGen2_Compressors.pdf) · [TG200 map](compressor/TG200/compressor.csv) · [TG400 map](compressor/TG400/compressor.csv) · [Rated comparisons](compressor/comparison.csv) · [Run instructions](compressor/README.md)

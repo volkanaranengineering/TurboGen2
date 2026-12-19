@@ -1,5 +1,35 @@
 # TurboGen2
 
+## Matching two single-shaft turbogenerators across altitude
+
+**[Read the illustrated engineering thesis · 28 pages](thesis/TurboGen2_Thesis.pdf)** · [Audit and source files](thesis/) · [Reproduce the simulation workflow](refined/TurboGen2_Tutorial.pdf)
+
+A 200 kW turbogenerator needs nearly 444 kW of turbine power at 20,000 ft and ISA +20 °C. More than half drives the compressor. At sea level ISA the same compressor absorbs another 122 kW. This project asks how changing impeller and diffuser geometry affects fuel consumption when the generator has to keep supplying the same electrical load.
+
+The thesis follows two geometrically related machines through five cycle revisions. TG200 supplies 200 kW at 400 V DC and TG400 supplies 400 kW at 800 V DC. Both use a titanium centrifugal impeller, a cooled three-stage Inconel turbine and a direct-drive permanent-magnet alternator. The study combines meanline calculations, electrical component models, T-MATS gas properties and native Simulink transients.
+
+![Nine design actions from defining the electrical duty to selecting independent tests, with a return path to map development](thesis/design-flow.png)
+
+### What the evidence supports
+
+Both models matched their ratings at 105 static inlet conditions per machine. The refined compressor model predicts 1.13% lower fuel use at sea level ISA and 0.91% lower fuel use at the hot ceiling relative to the first compressor study. Restoring the earlier diffuser-loss coefficient reverses the saving at **18 of 105 conditions per size**. Figure 5.4 maps those points.
+
+The two sizes share one geometry search. Their similar performance is a scaling check. The computed pressure peaks do not establish a physical surge line, and the mass estimates do not substantiate a hardware weight reduction. The thesis documents an internal simulated jury review and the changes it prompted.
+
+### Thesis contents
+
+| Pages | Chapter | Question |
+|---|---|---|
+| 2–5 | Abstract, notation and introduction | Why does the compressor dominate the shaft balance? |
+| 6–8 | System architecture | How do gas flow, shaft work and DC demand close? |
+| 9–12 | Turbomachinery | How do cooling, velocity triangles and diffuser loss enter the model? |
+| 13–16 | Design decisions and iterations | Why three stages, 18° backsweep and a wider exit? |
+| 17–22 | Results and numerical checks | Where do fuel savings reverse and how sensitive is the pressure peak? |
+| 23–25 | Interpretation and conclusions | Which claims depend on new testing? |
+| 26–28 | Appendices | What changed after review, and how can the calculations be checked? |
+
+The thesis reanalyzes [simulation revision 6cf37ba](https://github.com/volkanaranengineering/TurboGen2/tree/6cf37ba5da073868027730330ca143f7479c5ab5). Start with the [paired fuel results](thesis/paired.csv), [iteration history](thesis/history.csv), [shaft balances](thesis/balance.csv) or [transient checks](thesis/runs.csv).
+
 ## Latest matched designs · 16 December 2026
 
 [Refinement results](refined/TurboGen2_Refinement.pdf) · [Design decisions](refined/TurboGen2_Decisions.pdf) · [Build tutorial](refined/TurboGen2_Tutorial.pdf) · [Reproduction and data](refined/README.md)

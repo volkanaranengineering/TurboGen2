@@ -1,6 +1,6 @@
 """Revision C. Isotropic rotor, SI, complex circular coordinates."""
 from review import *
-def assemble(k,kind,rate,n,overhang=1):
+def assemble(k,kind,rate,n,overhang=1,stations=False):
  s=sqrt(k/200); pm=kind=='PMA'
  d,h=(32 if k==200 else 45,14.4 if k==200 else 20.25) if pm else (38*s,20*s)
  a,b,supports=(0,290,[32,236]) if pm else (302,890,[351,862])
@@ -45,6 +45,7 @@ def assemble(k,kind,rate,n,overhang=1):
   i=ix(x);M[i,i]+=m;M[i+1,i+1]+=jd;G[i+1,i+1]+=jp
  for x in supports:S[ix(x),ix(x)]=1
  K+=rate*s*S
+ if stations:return K,M,G,S,[ix(x) for x,*_ in items[:-1]],[ix(x) for x in supports]
  return K,M,G,S,ix(items[0][0]),ix(items[-2][0])
 def sync(K,M,G):
  # Eigenvalues of inv(L) (M-G) inv(L.T) equal reciprocal squared 1x speeds.

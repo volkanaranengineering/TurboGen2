@@ -83,7 +83,7 @@ def start(title,kicker):
  tx(46,36,'TURBOGEN2   /   '+cat.upper(),9,'B',teal);tx(549,36,'TG200    +    TG400',9,'M',gray,1);ln(46,48,549,48)
  tx(46,83,kicker.upper(),9.5,'M',rust)
  tx(46,121,title,min(24,501/fm.stringWidth(title,'R',1)),'R')
- ln(46,792,549,792);tx(46,811,'ENGINEERING THESIS      /      REVIEWED EDITION                                          VOL II    REV C',8.4,'M',gray)
+ ln(46,792,549,792);tx(46,811,'ENGINEERING THESIS      /      REVIEWED EDITION                                          VOL II    REV D',8.4,'M',gray)
  tx(549,812,f'{page:02}',11,'B',ink,1)
 def body(y,*items):
  for item in items:
@@ -177,7 +177,7 @@ def sheet(k):
  box(929,720,233,99,deep);tx(945,748,f'TG{k}–GA–02     /     B',16,'B',white);tx(945,776,f'A3     •     1:{scale} nominal     •     mm',12,'B',mint);tx(945,800,'TURBOGEN2      /      VOLUME II',10,'M',white)
 for k in (200,400):sheet(k);pdf.showPage()
 pdf.save();pdf=book
-chap=[(2,'Abstract and guide'),(3,'1   Research question'),(4,'2   Benchmark evidence'),(6,'3   Concept and interfaces'),(8,'4   Mass properties'),(11,'5   Rotating structures'),(15,'6   Shaft and bearings'),(17,'7   Stationary structures'),(19,'8   Integration and decisions'),(21,'A   Simulated jury review'),(22,'B   Verification'),(23,'C   Sources and reproduction'),(24,'D   Material inventory'),(25,'E   Structural and rotor review')]
+chap=[(2,'Abstract and guide'),(3,'1   Research question'),(4,'2   Benchmark evidence'),(6,'3   Concept and interfaces'),(8,'4   Mass properties'),(11,'5   Rotating structures'),(15,'6   Shaft and bearings'),(17,'7   Stationary structures'),(19,'8   Integration and decisions'),(21,'A   Simulated jury review'),(22,'B   Verification'),(23,'C   Sources and reproduction'),(24,'D   Material inventory'),(25,'E   Structural and rotor review'),(31,'F   Transient rotor dynamics')]
 def pair(y,rows,src=out):
  return table(y,['Quantity','TG200','TG400'],[[t]+[format(r[key],fmt) for r in src] for t,key,fmt in rows],[249,127,127])
 start('','')
@@ -193,13 +193,13 @@ for j in range(31):
  poly([(164+r*cos(t+a),520+r*sin(t+a)) for r,a in [(60,0),(114,.12),(115,.18),(60,.14)]],gold)
 dot(164,520,63,rust);dot(164,520,51,deep);dot(164,520,32,rust)
 tx(46,745,'200 kW   /   400 V                       400 kW   /   800 V',17,'B',white)
-tx(46,787,'CONCEPT STUDY    •    REVISION C    /    INTERNAL TECHNICAL REVIEW',10,'M',mint)
+tx(46,787,'CONCEPT STUDY    •    REVISION D    /    INTERNAL TECHNICAL REVIEW',10,'M',mint)
 start('Abstract','Study outcome   /   conceptual design')
 y=body(159,'A single-shaft turbogenerator must carry the torque that drives its compressor as well as the torque sold as electrical power. This study converts the operating points of Volume I into loads, then asks which structural choices survive a first check of mass, stress and running clearance.',
 'The proposed assembly joins solid-centre titanium and nickel-alloy wheels to hollow shaft segments. A flexible link drives a separately supported permanent-magnet alternator (PMA). The larger assembly doubles electrical power but multiplies estimated dry mass by 2.44. Its hot section and alternator grow almost in proportion to volume.')
 y=pair(y+2,[('Dry package / kg','dry_kg','.1f'),('Arithmetic sensitivity / ± kg','band_kg','.1f'),('Axial centre from front / mm','cg_mm','.0f'),('Design torque / N m','design_torque','.1f')])
-body(y+30,'#Reading guide','01   Question and scope  ·  3          02   Engine and alloy evidence  ·  4–5\n'.strip(),'03   Installation and interfaces  ·  6–7          04   Mass estimate  ·  8–10','05   Wheels and clearances  ·  11–14          06   Shaft dynamics  ·  15–16','07   Cases and supports  ·  17–18          08   Decisions and next tests  ·  19–20','A   Review  ·  21          B   Numerical checks  ·  22          C   Sources  ·  23     D   Materials  ·  24','E   Revision C  ·  25–30     Bore stress, whirl, unbalance and torsion')
-panel(699,'Design status','The drawings support packaging studies. Blade fatigue, joint preload, rotor response, containment and actual metal temperatures remain unresolved. At resonance the low-damping model exceeds the cold gap under a sustained 1 g mm input (p. 28).')
+body(y+30,'#Reading guide','01   Question and scope  ·  3          02   Engine and alloy evidence  ·  4–5\n'.strip(),'03   Installation and interfaces  ·  6–7          04   Mass estimate  ·  8–10','05   Wheels and clearances  ·  11–14          06   Shaft dynamics  ·  15–16','07   Cases and supports  ·  17–18          08   Decisions and next tests  ·  19–20','A   Review  ·  21          B   Numerical checks  ·  22          C   Sources  ·  23     D   Materials  ·  24','E   Revision C  ·  25–30     Bore stress, whirl, unbalance and torsion','F   Revision D  ·  31–36     Bearing selection and transient tip clearances')
+panel(699,'Design status','The drawings support packaging studies. Blade fatigue, joint preload, rotor response, containment and actual metal temperatures remain unresolved. The selected supports retain positive calculated gaps during the assumed ramps. Thermal lag can sharply reduce them (p. 35).')
 start('From cycle output to structural loads','01   /   Introduction')
 body(158,'At altitude the machine must keep producing rated DC power as air density falls. At sea level a high compressor flow can make the turbine transmit more torque despite lower shaft speed. A design based only on the electrical nameplate can miss this condition.')
 for j,(title,note) in enumerate([('Recover the operating envelope','Read 105 steady points and six trajectories per rating.'),('Choose the load path','Locate bearings, define the shaft joints and reserve service space.'),('Build up mass and inertia','Check the engine boundary against two shaft engines and an APU.'),('Test alternatives','Vary bore, taper, support stiffness and thermal expansion.'),('Revise the concept','Return the selected geometry to the drawings and list open tests.')]):
@@ -361,7 +361,7 @@ y=table(154,['Choice','Evidence driving revision','Remaining decision'],[
 body(y+31,'#Priority 1   Establish a rotating assembly','Model the wheel faces, clamping features, blade roots and sleeve interference together with measured material curves. Apply hot starts, shutdowns and loss of load. Resolve bolt access, stress at discontinuities and minimum residual contact. Reject geometries that open, slip or accumulate unacceptable strain.',
 '#Priority 2   Close the dynamic loop','Return the new inertias and clearances to the cycle and controller studies. Compare transient speeds with a damped rotor model. A rig programme should measure shaft orbits, running gaps and bearing temperatures against predeclared limits.',
 '#Priority 3   Challenge the large package','For TG400, reducing the PMA by 10% saves 7.1 kg before fittings. Cutting the exhaust group by 20% saves 3.9 kg. Even together these changes would recover only a fraction of the reference discrepancy.')
-panel(698,'Conclusion','The concept supports layout, supplier discussions and further analysis. The low-damping dwell calculation challenges clearance at the first critical speed (p. 28). No absolute safe speed, certified mass, fatigue life or fragment containment capacity follows from this work.')
+panel(698,'Conclusion','The concept supports layout, supplier discussions and further analysis. Appendix F revises the support targets after simulated run-up and coastdown. No absolute safe speed, certified mass, fatigue life or fragment containment capacity follows from this work.')
 start('Objections and corrections','Appendix A   /   Internal examination')
 body(156,'This is a simulated thesis examination performed during preparation. The questions below test the first calculation pass and record the changes made in Revision B. Appendix E records the Revision C reassessment. No independent jury or approval body participated.')
 for j,(t,st) in enumerate([
@@ -392,7 +392,7 @@ links=[
 ('TurboGen2   /   Repository state before Volume II, 5b96126','https://github.com/volkanaranengineering/TurboGen2/tree/5b96126177b4b9cfc6c18bf1d6b04e7a3852e2da')]
 for j,(t,url) in enumerate(links):
  y=162+j*30;tx(46,y,f'[{j+1}]',10,'M',gray);tx(78,y,t,11,'B',teal);ln(78,y+7,549,y+7);pdf.linkURL(url,(46,842-y-5,549,842-y+13))
-body(427,'#Build the records','From structural/ run python dynamics.py for the calculations or python make.py for both PDFs and all tables. The build uses NumPy, ReportLab, and the Windows fonts Calibri, Georgia and Consolas.',
+body(427,'#Build the records','From structural/ run python dynamics.py for the calculations and follow the structural README for the transient study and PDF build. The build uses NumPy, ReportLab, and the Windows fonts Calibri, Georgia and Consolas.',
 'Inputs under final/TG*/design.json provide the original speed, electrical reference and exit area. mechanical/components.csv supplies purchased equipment from final layout B. Under refined/TG*, compressor.csv and rows.csv define wheel interfaces. envelope.csv and the six time histories provide loads.',
 'The CSV outputs retain full numerical precision. Geometry is in millimetres, pressures and stresses in MPa unless stated, masses in kilograms and inertias in kg m². Rounded narrative comparisons apply to this revision.')
 panel(698,'Companion drawing set','TurboGen2_Structural_Drawings.pdf contains two A3 sheets. Use stations.csv for axial positions and mass.csv for part envelopes. Clearance targets are listed separately in clearance.csv.')
@@ -446,7 +446,7 @@ y=table(y,['Dwell case','Speed rpm','Low c, µm','High c, µm','Band max µm'],r
 cap(y+17,'Band maximum spans both damping choices and 101 speeds from 90 to 100% of nominal. Dwell entries use the full equations at the undamped crossing. They do not locate a damped peak or simulate passage through it.')
 body(y+73,'#An explicit falsification test','At 10,021 rpm, 809 µm exceeds the TG200 compressor cold radial gap of 471 µm. With four times the damping the response falls to 202 µm. For the low-damping model the linear cold-gap intersection is 471/809 ≈ 0.58 g mm. Contact would invalidate the linear calculation.',
 'The cold gap is only a reference. A physical rub check must combine rotor and shroud motion, thermal closure at that instant and phase-dependent runout. The adverse 110% clearance belongs to a different speed. It cannot be subtracted directly from this resonance result.')
-panel(698,'Engineering disposition','Keep startup clearance open. Obtain support coefficients and measured residual unbalance, then integrate the actual speed ramp through both crossings. Compare relative orbits and bearing loads with transient limits. Do not infer a permitted dwell time.')
+panel(698,'Engineering disposition','Appendix F tests prescribed ramps and revised support targets. Measured run-up traces, bearing coefficients and residual unbalance remain necessary. A finite passage and a sustained dwell have different responses.')
 start('Torsion across the flexible coupling','E.5   /   Two-inertia sensitivity')
 y=body(156,'Treat the core and alternator as two rigid inertias joined by an equivalent torsional spring. Each side receives half the coupling inertia from a uniform annular approximation. Common rotation has zero elastic frequency. Relative twist has one finite natural frequency.',
 '=Jred = Jc Jp / (Jc + Jp)          f = √(Kt / Jred) / (2π)')
@@ -465,13 +465,75 @@ y=table(y,['Question','Revision C finding','Disposition'],[
 ['Bore sampling','R1 edge rises by 13.7 MPa','Corrected on p. 12'],
 ['Thermal implementation','Closed-form gradient check','Physics still assumed'],
 ['Shaft choice','Forward crossings favour straight','Provisional'],
-['Unbalance at dwell','Response can exceed cold gap','Startup unresolved'],
+['Unbalance at dwell','Response can exceed cold gap','See ramps on p. 33'],
 ['Twist resonance','Strong stiffness dependence','Measure joint data'],
 ['Material strength','Single typical forging datum','No life margin']],[147,208,148],26)
 body(y+29,'#What an independent examination should require','Define mission cycles and part-specific metal histories. Extract multiaxial stress and strain ranges at fillets, cooling holes and face joints. Evaluate fatigue, creep and overspeed separately with product-form data. The 764 MPa line and the 1.35 blade factor are sensitivity inputs only.',
 'For dynamics, compare model frequencies with a suspended-rotor test and support transfer functions. Validate orbits during controlled acceleration. The largest reduced versus full source-amplitude discrepancy at the checked speeds is below 0.32%. This bounds a numerical approximation only.')
 for i,(t,url) in enumerate([('NPTEL   /   Rotordynamics, module 10   •   Campbell crossings and shaft elements','https://archive.nptel.ac.in/content/storage2/courses/112103024/module10/lec2/5.html'),('NPTEL   /   Rotordynamics, module 2   •   Synchronous forcing and whirl','https://archive.nptel.ac.in/content/storage2/courses/112103024/module2/lec2/1.html')]):
  y=635+22*i;tx(46,y,t,10,'B',teal);pdf.linkURL(url,(46,842-y-4,545,842-y+11))
-panel(698,'Reproduction and scope','Run dynamics.py for the numerical checks and make.py for the full thesis. Appendix E supersedes the stationary speed interpretation in Revision B. The B drawings and mass ledger remain the geometric reference. This review is internal.')
+panel(698,'Reproduction and scope','Run dynamics.py for the steady checks and follow structural/README.md for the complete build. Appendix E supersedes the stationary speed interpretation in Revision B. The B drawings and mass ledger remain the geometric reference. This review is internal.')
 assert page==30
+import validate_sweep as sw
+start('Passing through resonance','F.1   /   Revision D   •   Startup and shutdown')
+body(154,'The earlier 809 µm calculation holds TG200 at resonance long enough for vibration to build. A rotor accelerating through the same speed can leave before it reaches that amplitude. This study asks how much of the available gap the shaft orbit consumes during a prescribed speed change.',
+'#Speed and loading histories','Use a half-cosine rise from rest to rated speed over 12 s. Reverse the profile over 24 s for shutdown. Append a 0.5 s hold at the final speed. The startup begins at rest. Shutdown begins with the synchronous solution at rated speed. The runs are independent. No measured speed histories were available.',
+'=Ω(t) = Ωrated [1 − cos(πt/T)] / 2       0 ≤ t ≤ T   (start)',
+'Apply 1 g mm per core wheel and at the alternator midplane on TG200. The TG400 input is 4 g mm per plane, from the assumed mass and eccentricity scaling s³ × s. Solve the planes separately and sum their displacement magnitudes at every time step. This bounds any fixed relative phases in the linear model.',
+'#Rotating coordinates','Let q and v be the inertial displacement and velocity expressed in the rotating frame. With mass-normalised modes and e mapping each unbalance plane, integrate the two equations below using implicit midpoint steps. The unbalance includes tangential acceleration.',
+'=dq/dt = v − iΩq      •      dv/dt = −Kq − Cv + iΩ(G − I)v + eU(Ω² − iα)',
+'Here α = dΩ/dt. The gyroscopic matrix varies with speed. The model neglects additional acceleration-dependent tilt moments and lateral coupling between modules.')
+panel(698,'Scope of the simulation','Speeds are prescribed. The calculations do not determine starter torque, combustion stability or emergency braking. The sensitivity study varies duration. It does not cover a stalled start or indefinite dwell.')
+start('Selecting bearing support targets','F.2   /   Constrained parameter search')
+y=body(155,'For each module minimise the largest ratio of orbit radius to available gap over stations, times and ramp directions. Reject a candidate if its adjacent undamped forward crossings are less than 15% outside either edge of the 90–100% operating band at 0.8, 1.0 or 1.2 times its stiffness.',
+'Test 30, 40, 50, 60, 80, 100, 125, 150, 200 and 300 MN/m against 0.5, 1, 2, 4, 6, 8 and 10 kN s/m. Multiply both lists by s for TG400. Each point represents two identical, isotropic supports per module. The 280 pairs each receive a startup and shutdown calculation.')
+y=table(y,['Unit','K, MN/m','c, kN s/m','Lower rpm','Upper rpm','Min. sep.'],[[f"{p['kW']:.0f}  {p['module']}",f"{p['K_MNm']:.2f}",f"{p['C_Nsm']/1000:.2f}",f"{p['lower_rpm']:,.0f}",f"{p['upper_rpm']:,.0f}",f"{p['sep_pct']:.1f}%"] for p in sw.picks],[99,74,83,83,83,81],26,[0,2])
+cap(y+18,'Each listed coefficient applies to one support. Crossing speeds use nominal stiffness. Separation uses the least favourable stiffness tested. Upper roots are mathematical values beyond rated speed.')
+body(y+72,'#Why these combinations prevail','Softer supports allow lateral motion at the dampers. Their damping can then remove more energy from a bending mode. Further softening brings the next forward crossing too close to the operating range. The chosen PMA has less than one percentage point above the screening requirement.',
+'The best sampled damping is the largest tested. This is a bounded grid result. Physical damping depends on oil state, preload, motion and frequency. The targets apply to the assembled bearing, damper and housing.')
+panel(698,'Provisional hardware choice','Retain the rolling bearings and evaluate compliant carriers with separate damping elements. Measure complex dynamic stiffness at both supports before choosing a damper geometry. No supplier capability or weight change is assumed.')
+start('Orbit reduction in both directions','F.3   /   Time-domain results')
+legend(156,[('Prior settings',rust),('Selected supports',teal)])
+def tracecurve(spec,direction):
+ arr=sw.subset(sw.hist,kW=200,module='Core',station='R1',config=spec,ramp=direction)
+ return [(r['t'],r['orbit_um']) for r in arr]
+for y,dr,limit in [(173,'start',12.5),(368,'stop',24.5)]:
+ plot(y,121,[(tracecurve('prior',dr),rust,1.35),(tracecurve('selected',dr),teal,1.6)],0,limit,0,85,[0,2,4,6,8,10,12] if dr=='start' else [0,4,8,12,16,20,24],[0,20,40,60,80],('Startup' if dr=='start' else 'Shutdown')+' time, s    /    TG200 R1 radial envelope, µm')
+body(558,'The TG200 first turbine wheel reaches 7.44 µm near 9,577 rpm on acceleration and 7.79 µm near 9,099 rpm on deceleration. Both peaks lie close to the selected 9,231 rpm first crossing. The shift with direction reflects the time needed to build and dissipate vibration.')
+panel(698,'How to read these curves','Each line samples the displacement bound every 50 ms and includes the exact sampled maximum and minimum-clearance instant. The solver uses 0.25 ms. The prior comparison uses 300s MN/m and 500s N s/m, with the same multi-plane disturbance as the selected case.')
+start('Peak motion and remaining clearance','F.4   /   Nominal schedules')
+def transient_group(p,d,c):
+ return sw.subset(sw.nom,kW=p['kW'],module=p['module'],ramp=d,config=c)
+rr=[]
+for p in sw.picks:
+ for d in ['start','stop']:
+  old,new=[transient_group(p,d,c) for c in ['prior','selected']]
+  peak=lambda g:sw.largest(g,'peak_um')
+  rr.append([f"{p['kW']:.0f}  {p['module']}  {d}",f"{peak(old):.2f}",f"{peak(new):.2f}",f"{100*(1-peak(new)/peak(old)):.1f}%",f"{sw.least(new,'min_um'):.1f}",f"{max(sw.largest(new,t) for t in ['front_N','aft_N']):.1f}"])
+y=table(154,['Module / ramp','Prior µm','New µm','Reduction','Gap µm','Force N'],rr,[132,74,73,83,71,70],25,[1,5])
+cap(y+20,'Prior and new columns show the largest orbit bound across the module. Gap is the minimum remaining clearance with the selected supports. Force is the largest single-support dynamic reaction bound, excluding static load.')
+body(y+77,'#Building a clearance at every step','Evaluate the four core wheel centres and both ends of the rigid PMA stack. The PMA includes tilt over half the stack length. For each core station start with the adverse gap on page 14. Recover the spin-dependent part at the instantaneous speed fraction f. Uniform temperature and differential-growth terms stay at the adverse values.',
+'=g(t) = gadverse + (1.21 − f²) δspin − sag − orbit(t)',
+'The elastic term combines the spin-only disc displacement and the nominal blade stretch. Compute gravity sag from the static beam under 1 g and subtract its magnitude. For the PMA use the radial stator-to-sleeve gap of 1.0s mm, reserving 0.20s mm for growth and 0.08s mm for eccentricity before sag and motion.')
+panel(698,'Why orbit reduction differs from gap gain','The highest vibration occurs near a critical speed. In the selected core the smallest gap occurs at rated speed, where centrifugal growth is larger. Softer supports also increase sag. A lower orbit therefore need not increase the minimum gap on every ramp.')
+start('How close does the rotor come?','F.5   /   Adverse cases and thermal sensitivity')
+y=body(154,'Double every unbalance input. Combine three stiffness multipliers (0.8, 1.0, 1.2), two damping multipliers (0.7, 1.3) and three duration pairs (6/12, 12/24 and 24/48 s). The 144 individual ramps include both modules and both machines. Take the smallest remaining clearance for each station across both directions.')
+margins=[]
+for n in ['C','R1','R2','R3','PM-F','PM-A']:
+ def low(k,t):return sw.least(sw.subset(sw.bounds,kW=k,station=n),t)
+ margins.append([n,*[f"{low(k,'stress_um'):.1f}" for k in (200,400)],*[f"{low(k,'extra100K_um'):.1f}" if n[0]!='P' else '—' for k in (200,400)]])
+y=table(y,['Station','TG200 µm','TG400 µm','200 cooler µm','400 cooler µm'],margins,[75,95,95,119,119],26,[0,3])
+cap(y+20,'Cooler columns impose another 100 K reduction in stationary core temperature at fixed rotor growth, beyond the original 50 K debit. PMA thermal reserve is treated separately. PM-F and PM-A denote stack ends.')
+body(y+77,'#Thermal uncertainty changes the limiting component','At the original temperature assumptions the impeller controls, with 161 and 223 µm left. Holding rotor growth fixed and subtracting αRtip × 100 K shifts the minimum to R3. Its remaining gap falls to 25.7 and 31.8 µm. A further 16.4 or 14.3 K of differential cooling in that model would consume the remainder.',
+'The worst core orbit bounds are 28.3 and 47.6 µm. The largest single-support dynamic forces across the adverse runs reach 175 and 487 N across the two modules. These values exclude external manoeuvres, misalignment and coupled housing response.')
+panel(698,'Conditional clearance result','No sampled envelope reaches zero under the tested assumptions. The temperature offsets are sensitivity cases. A thermal network or measured rotor and shroud histories must establish the actual transient clearance.')
+start('What the calculations establish','F.6   /   Numerical validation and release criteria')
+y=body(154,'A separate test holds the selected rotor at each low forward crossing for five seconds, starting with zero displacement and velocity. Compare the forcing-plane envelope at the final instant with a direct full-matrix harmonic solution using all input planes. The PMA check uses the centre of its stack.')
+y=table(y,['Unit','Hold rpm','Harmonic µm','Integrated µm','Difference'],[[f"{r['kW']:.0f}  {r['module']}",f"{r['rpm']:,.0f}",f"{r['harmonic_um']:.4f}",f"{r['held_um']:.4f}",f"{r['difference_pct']:.3f}%"] for r in sw.dwell],[99,86,109,112,97],23)
+body(y+29,'#Time step and modal convergence','The search used eight modes and 1 ms steps. Final ramps used twelve modes and 0.25 ms. Halving that step changed the selected station peaks by less than 0.00002 µm. Increasing to sixteen modes changed them by less than 0.003 µm. The adverse sweeps use ten modes and 0.5 ms. These comparisons address numerical error only.',
+'#Before freezing the bearing design','Identify the hot and cold support matrices from forced-response tests. Measure residual unbalance, axial and radial runout, casing motion and shroud temperatures. Replay measured ramps with a coupled housing model and compare relative shaft orbits, bearing reactions and the clearance uncertainty at every seal and blade row.')
+tx(46,664,'Method context   /   Dyrobes, Time Transient Analysis',10,'B',teal)
+pdf.linkURL('https://dyrobes.com/help1800/Rotor/html/dyro9qht.htm',(46,172,390,193))
+panel(698,'Revision D disposition','Adopt the page 32 targets for development. Retain the drawn cold gaps pending thermal and rig evidence. The calculation assumes a rigid stationary reference, linear isotropic supports and continuous speed passages. It cannot certify rub-free hardware.')
+assert page==36
 finish()

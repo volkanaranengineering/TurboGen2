@@ -2,9 +2,9 @@
 
 ## Volume II · Structural concept and preliminary sizing
 
-**[Structural thesis · Revision C · 30 pages](structural/TurboGen2_Structural_Thesis.pdf)** · [Dimensioned A3 drawings for both machines](structural/TurboGen2_Structural_Drawings.pdf) · [Calculation files](structural/)
+**[Structural thesis · Revision D · 36 pages](structural/TurboGen2_Structural_Thesis.pdf)** · [Dimensioned A3 drawings for both machines](structural/TurboGen2_Structural_Drawings.pdf) · [Calculation files](structural/)
 
-Volume II takes the operating points and wheel geometry from the aerodynamic study below and sizes the rotating train, cases, supports and permanent-magnet alternator installation. A comparison with small shaft engines and a bleed APU helps interpret the component mass budget. Appendix E (pp. 25–30) corrects the bore stresses and replaces the stationary frequency interpretation with a Campbell diagram, forward crossings, unbalance response and a torsional sensitivity study. Sustained excitation at the first TG200 crossing can exceed the cold gap in the assumed low-damping case. Actual startup clearance remains unresolved.
+Volume II takes the operating points and wheel geometry from the aerodynamic study below and sizes the rotating train, cases, supports and permanent-magnet alternator installation. A comparison with small shaft engines and a bleed APU helps interpret the component mass budget. Appendix E (pp. 25–30) corrects the bore stresses and replaces the stationary frequency interpretation with a Campbell diagram, forward crossings, unbalance response and a torsional sensitivity study. Sustained excitation at the first TG200 crossing can exceed the cold gap in the assumed low-damping case. Appendix F (pp. 31–36) simulates startup and shutdown and compares 280 support choices. The [selected bearing targets](structural/bearing_selection.csv) retained positive modeled gaps in 144 adverse ramps. An additional 100 K shroud cooling sensitivity leaves as little as 26 µm on TG200 and 32 µm on TG400. See [station clearance bounds](structural/clearance_bounds.csv) and [reproduction instructions](structural/README.md). Measured support properties and thermal histories remain necessary.
 
 | Concept | Estimated dry mass | Length × width × height | Sizing torque |
 |---|---:|---:|---:|

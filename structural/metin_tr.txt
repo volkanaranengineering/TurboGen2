@@ -1,0 +1,294 @@
+@0
+TG200 / Boyuna kesit ve yerleşim sınırları|YAPISAL TASARIM / GENEL YERLEŞİM • B|TOPLAM BOY 1095,0|DOĞRULTUCU|ECU|YAĞ|SOĞUTUCU|PMA|HALKASAL|ÇIKIŞ|PMA 204,0|MOTOR 511,0|BAĞLANTI ARALIĞI 590,0|GENİŞLİK 474,0|PİM EKSENLERİ 380,0|ISI KALKANI Ø404,0|ÖN GÖRÜNÜŞ|4 × Ø10,0 / KULAK t 6,0|ROTOR MERKEZLERİ / ÖNDEN İTİBAREN x|YATAK MERKEZLERİ / ÖNDEN İTİBAREN x|PMA 32,0 / 236,0    MOTOR 351,0 / 862,0|ÇAPLAR / DIŞ ÇAP × İÇ ÇAP|MİL 38,0 × 20,0    GÖVDE 374,0 × 370,8
+Ölçüler mm cinsindendir. Dış sınırlar bakım payını içerir. Mesnetler, sabit kanatlar ve disk profilleri şematiktir. Yazılı ölçüler esastır.
+ÖN TASARIM / Geçmeler, bağlantılar, parça tutma düzeni, borular ve mesnetler kesinleşmemiştir. İmalatta kullanılmaz.
+~|A3 • Ölçek 1:4 • mm|TG400 / Boyuna kesit ve yerleşim sınırları|TOPLAM BOY 1548,6|PMA 288,5|MOTOR 722,7|BAĞLANTI ARALIĞI 834,4|GENİŞLİK 670,3|PİM EKSENLERİ 537,4|ISI KALKANI Ø571,3|4 × Ø14,1 / KULAK t 8,5|PMA 45,3 / 333,8    MOTOR 496,4 / 1219,1|MİL 53,7 × 28,3    GÖVDE 528,9 × 524,4|~|A3 • Ölçek 1:6 • mm
+@1
+İki türbogeneratörün|yapısal tasarımı|Ön boyutlandırma, kütle özellikleri ve rotor mekaniği|200 kW / 400 V                  400 kW / 800 V|KAVRAMSAL TASARIM • D SÜRÜMÜ / TEKNİK İÇ DEĞERLENDİRME
+@2
+Özet ve okuma kılavuzu|Özet|Çalışmanın sonuçları / Kavramsal tasarım
+Tek milli bir türbogeneratörde mil, generatörün yanı sıra kompresörü de tahrik eder. Bu çalışmada birinci ciltteki çalışma noktalarından mekanik yükler türetilmiş, tasarım seçenekleri kütle, gerilme ve çalışma boşluğu bakımından karşılaştırılmıştır.
+Önerilen düzende merkezleri deliksiz titanyum çark ve nikel alaşımlı diskler içi boş mil parçalarıyla birleştirilmiştir. Ayrı yataklanan sürekli mıknatıslı senkron generatör (PMA), esnek kaplinle tahrik edilir. Elektrik gücü iki katına çıkarken kuru kütle 2,44 katına çıkmaktadır. Sıcak bölümün ve generatörün kütleleri yaklaşık olarak hacimle orantılı artmaktadır.
+Büyüklük|~|~|Ünitenin kuru kütlesi / kg|Kütle değişim aralığı / ± kg|Kütle merkezinin ön yüze uzaklığı / mm|Tasarım momenti / N m|Okuma kılavuzu
+01 Amaç ve kapsam · 3     02 Karşılaştırma ve malzeme seçimi · 4–5
+03 Yerleşim ve arayüzler · 6–7     04 Kütle hesabı · 8–10
+05 Diskler ve boşluklar · 11–14     06 Mil dinamiği · 15–16
+07 Gövdeler ve mesnetler · 17–18     08 Kararlar ve deneyler · 19–20
+A Değerlendirme · 21    B Sayısal denetim · 22    C Kaynaklar · 23    D Malzemeler · 24
+E C sürümü · 25–30    Delik gerilmesi, presesyon, dengesizlik ve burulma
+F D sürümü · 31–36    Yatak seçimi ve geçici rejimde kanat ucu boşlukları
+Tasarımın durumu|Çizimler yerleşim amaçlıdır. Kanat ömrü, bağlantı ön yükü, kopan parçaların tutulması ve metal sıcaklıkları belirsizdir. Seçilen mesnetlerle hesaplanan boşluklar pozitiftir. Isıl gecikme bu payı önemli ölçüde azaltabilir (s. 35).
+@3
+1 Araştırma sorusu|Çevrim hesabından yapısal yüklere|01 / Giriş
+İrtifa arttıkça hava yoğunluğu azalır. Buna karşın ünite anma gücünü doğru akım (DA) barasına aktarmayı sürdürmelidir. Deniz seviyesinde yüksek hava debisi nedeniyle türbin daha düşük devirde daha büyük moment iletebilir. Yalnızca elektriksel anma gücüne göre boyutlandırma bu yükü gözden kaçırabilir.
+Çalışma zarfının belirlenmesi|Her güç sınıfı için 105 sürekli rejim noktası ve altı zaman serisi incelenir.
+Yük aktarım yolunun seçimi|Yataklar ve mil bağlantıları yerleştirilir, bakım için yer ayrılır.
+Kütle ve atalet momenti hesabı|Motor grubu iki turboşaft motor ve bir yardımcı güç ünitesiyle karşılaştırılır.
+Seçeneklerin karşılaştırılması|Delik çapı, kanat kesit oranı, mesnet rijitliği ve ısıl genleşme değiştirilir.
+Tasarımın gözden geçirilmesi|Seçilen geometri çizimlere aktarılır ve gerekli deneyler belirlenir.
+Verilerin kapsamı
+Her iki makine için 0–20 000 ft ve ISA −20 ile +20 °C arasındaki güncel veriler kullanılmıştır. Sürekli rejim ağı 21 irtifa ve beş sıcaklık sapmasından oluşur. Sıcak gün geçici rejim hesabı daha küçük zaman adımıyla da yapılmıştır. Bu bölüm arşivdeki benzetimlere dayanır. Yeni çevrim hesabı veya fiziksel deney yapılmamıştır.
+Çalışma hipotezi|Geometrik benzerlik ve uygun devir ölçeklemesiyle çevresel hız ve merkezkaç gerilmesi korunur. Aynı yaklaşımın kütle yönünden rekabetçi bir ürün verip vermediği ayrıca incelenmiştir.
+@4
+2 Karşılaştırma verileri|Benzer bir motorun kütlesi nedir?|02.1 / Ortak karşılaştırma temeli
+Üretici verisi|Beyan edilen güç|Kütle|Dış ölçüler, mm|~|180 kW mil gücü|56,7 / 61,3 kg|~|~|~|6 kW ve basınçlı hava
+TS100 ölçülerine egzoz dahil değildir. SAFIR kütlesine marş motoru-generatör, dış ölçülerine de hava alma bağlantısı dahildir. Hava alma debisi 28,3 kg/dak değerine ulaşır. Toplam kütleyi 6 kW’a bölmek hava besleme donanımını da generatöre yükler. Bu nedenle SAFIR yalnızca yerleşim açısından incelenmiştir.
+İki referans noktasıyla kestirim
+PBS’nin hafif modeli ile 124,28 kg kütleli, 484,7 kW gücündeki Rolls-Royce modeli esas alınmıştır. Her ünite için final altındaki design.json dosyasında verilen generatör giriş gücünde logaritmik ara değerleme yapılmıştır. Üs yalnızca iki ürün arasındaki farkı yansıtır. İstatistiksel bir genelleme yapılamaz.
+m(P) = 56,7 (P / 180)^b     b = ln(124,28/56,7) / ln(484,7/180)
+Referans mil gücü / kW|Karşılaştırılan motor grubu / kg|Ara değerlemeyle bulunan kütle / kg|Ağır PBS modeli esas alınırsa / kg|Referans motorla ünite kütlesi / kg
+Motor grubu = 1,07 × (ana motor + yağ sistemi + kumanda donanımı). Diğer donanım sabit tutulmuştur. Küçük ünitede PBS modeli değişince referans kütle 4,3 kg değişmektedir.
+293,5 kg neden korundu?|TG400 motor grubu hafif referanstan 52,1 kg ağırdır. Anma koşulları, dişli kutuları, yardımcı donanım ve irtifa görevleri farklıdır. Bu fark tasarımın incelenmesini gerektirir. Parça listesinden kütle düşmek için yeterli dayanak yoktur.
+@5
+Yük aktarımına göre malzeme seçimi|02.2 / Uygulama örnekleri ve malzeme kabulleri
+AlliedSignal’ın çark çalışması [4], küçük gaz türbinlerinde titanyum ve nikel alaşımlarının kullanımını ele alır. ATI [5], Ti-6Al-4V alaşımının kompresörlerde kullanıldığını belirtir. Bu kaynaklar malzeme grubunun seçimini destekler. Referans motorların gerçek alaşım bileşimleri bilinmemektedir.
+Kullanım yeri|Aday malzeme|Yoğunluk kg/m³|Hesap kabulü|Çark ve difüzör|~|E 105 GPa, ν 0,34|Üç disk ve kanatları|~|E 170 GPa, ν 0,30|Gövde, gömlek ve egzoz|718 eşdeğeri|Sıcak bölüm sacı|Motor ve PMA milleri|4340 çeliği|~|Giriş ve PMA ceketi|Al alaşımı|Soğutmalı gövde|PMA kovanı / mıknatıs|~|Halka dengesi
+Sıcak bölümün sınırını ne belirler?
+718 alaşımı bülteninde [7] belirli bir yaşlandırılmış dövme parça için 1 200 °F’ta (649 °C) tipik %0,2 kalıcı uzama sınırı 138,5 ksi, yaklaşık 955 MPa’dır. Bu değerin 1,25’e bölünmesiyle 764 MPa karşılaştırma düzeyi elde edilir. Hesapta kullanılan 170 GPa elastisite modülü, bu sıcaklıkta verilen yaklaşık 163 GPa’dan büyüktür. Sıcak durumdaki yer değiştirme daha yüksek olabilir.
+Türbin kanatları, diskler ve sabit sıcak bölüm parçaları için nikel alaşımı korunmuştur. Ortak yoğunluk kütle hesabını kolaylaştırır. Sac oksidasyonu, kanat sürünmesi ve dövme parça yorulması için ayrı veriler gerekir. Titanyum için 600 MPa düzeyi bir proje kabulüdür.
+Verilerin sınırları|Titanyum yoğunluğu TIMET’ten [6] alınmıştır. Diğer elastik sabitler, yoğunluklar ve genleşme katsayıları temsili değerlerdir. Karşılaştırma düzeyleri onaylı emniyet gerilmesi veya ömür ölçütü olarak kullanılamaz.
+@6
+3 Kavramsal tasarım ve arayüzler|Bakımı kolay, ortak devirli tahrik sistemi|03.1 / Yerleşim
+Öndeki generatör modülü kaplin ayrıldıktan sonra eksenel yönde çıkarılabilir. PMA’nın arkasından giren hava çarka yönelir. Difüzör, mil tünelini çevreleyen halkasal yanma odasını besler. Üç eksenel türbin kademesi kompresörü ve PMA’yı tahrik eder. Arka yatak halkasal egzoz kanalının önündedir.
+Kaplinle bağlanan rotorların ortalama devirleri aynıdır. İki ayrı yatak çifti, sıcak bölümün elektrik makinesinden bağımsız genleşmesini sağlar. Esnek eleman, moment iletimini kesmeden eksen kaçıklığını ve eksenel uzamayı karşılamalıdır.
+Şekil 3.1   TG200 genel yerleşiminin küçültülmüş görünüşü. İki makinenin büyük ölçekli çizimleri ayrı A3 paftalarındadır.
+@7
+Eksenel konumlar ve radyal ölçüler|03.2 / Arayüzlerin tanımlanması|Ölçü / mm|Açıklama|Uzunluk|Ön yüzden egzoz çıkışına|Genişlik|Montaj alanı|Yükseklik|Üstte 332s, altta 362s|PMA yatak açıklığı|x = 32s ile 236s arası|Motor yatak açıklığı|x = 351s ile 862s arası|Çark dış çapı|Giriş gözü 134s, göbek 44s|Difüzör dış çapı|Çark çapının 1,60 katı|Gövde uzunluğu|x = 470s ile 635s arası|Rotorlar arası uzaklık|Sabit kanat sırası 28s önde|Egzoz akış kesiti dış çapı|Merkez gövde çapı 110s|Isı kalkanı dış çapı|Boy 430s
+Ölçekleme kuralları
+Anma gücü P, kW cinsinden olmak üzere s = √(P/200) alınır. TG200’ün boyutları s ile çarpılır, devir sayısı s’ye bölünür. Egzoz akış kesitinin dış çapı çevrim hesabındaki alan ile merkez gövde çapından ayrıca hesaplanır. Büyük generatörde 45 mm delik çapı ve 207 mm sac paket boyu korunur.
+Üstte doğrultucu ve denetleyici, altta pompalar ve soğutucu için yer ayrılır. Yağ ve soğutma birimlerinin her birine 140s mm yükseklik ayrılmıştır. Ön ve arka bağlantı kulakları kütle merkezinin iki yanındadır. Kablo dönüşleri, ısı yalıtımı ve bakım erişimi üç boyutlu modelde denetlenmelidir.
+Referans sistemi|x koordinatı PMA ön yüzünden arkaya doğru artar. Radyal ölçüler mil eksenine göredir. Aksi belirtilmedikçe eksenel konumlar parçaların merkezlerini gösterir. Montaj merkezleri ve dış ölçüler paftada verilmiştir.
+@8
+4 Kütle özellikleri|Kütlenin alt sistemlere dağılımı|04.1 / Kuru kütle hesabı|Soğuk|Yanma|Sıcak|Tahrik|Egzoz|Sistemler|Alt sistem / kg|Artış oranı|Toplam kuru kütle|Önceki B düzeni|Özgül güç, kW/kg
+Bir cidarın kalınlığı ve düzlem içindeki iki boyutu √2 ile çarpılırsa kütlesi 2,83 katına çıkar. Önceki donanım hesaplarında farklı güç bağıntıları kullanıldığından yardımcı sistemlerin kütlesi daha yavaş artar. Disk gerilmeleri aynı kalsa da büyük ünitenin birim kütle başına gücü düşer.
+Önceki mekanik tasarıma göre TG200’ün kütlesi 0,14 kg azalırken TG400’ünki 10,73 kg artmaktadır. Her iki fark da kestirim belirsizliği içindedir. Üç eksenel türbin diskine geçişin kütle tasarrufu sağladığı gösterilememiştir.
+Kuru kütlenin kapsamı|Doğrultucu, mesnetler, kumanda, yerel soğutma ve bağlantılar dahildir. Akışkanlar, yakıt deposu, haricî radyatör, uzak kablolar, uçak yapısı ve onaylı koruma muhafazası hariçtir. Sistemler kalemine ara toplamın %7’si eklenmiştir.
+@9
+Parça bazında boyutlandırma|04.2 / Kütleye başlıca katkılar|Parça|~|~|TG200¹|TG400¹|Kompresör çarkı|Difüzör|Ayırıcı gövde|Basınç gövdesi|Dış gömlek|İç gömlek|Çevre halkası ve gövde|R1 diski|R2 diski|R3 diski|Dış egzoz borusu|Isı kalkanı|Esnek kaplin|Motor yatak çifti|Rotor boyunduruğu|Mıknatıs dilimleri|Tutucu kovan|Stator sac paketi|Bakır sargı|Ceket ve kapaklar|Aktif doğrultucu|Yağlama ve pompalar|Yerel soğutma|Mesnet ve bağlantılar
+Ölçüler dış çap × delik çapı × boy, donanımda ise en × yükseklik × boy sırasındadır. Disklerde merkez kalınlığı verilmiştir. Yatak ölçüleri tek parçaya, kütle iki yatağa aittir. ¹ Son iki sütunda TG200 ve TG400 kütleleri kg cinsindendir. Tam liste, konumlar ve hesap esasları mass.csv dosyasındadır.
+Gövde örneği   π/4 × (374² − 370,8²) × 165 × 8 220 × 10⁻⁹ × 1,45 = 3,68 kg. Son çarpan uçlardaki ek parçaları kapsar. Birden büyük eşdeğer doluluk katsayıları birden fazla parçayı da temsil edebilir.
+@10
+Atalet, denge ve belirsizlik|04.3 / Çevrim modeline etkiler|Ana rotorun atalet momenti / kg m²|6 g altında ön mesnet tepkisi / N|6 g altında arka mesnet tepkisi / N|PMA rotorunun atalet momenti / kg m²|Anma devrinde toplam enerji / kJ
+Kütle momentleri
+Kütle merkezi xCG = Σ(mx)/Σm bağıntısıyla bulunur. %7’lik dağıtılmış pay ara toplamın kütle merkezinde etkir. Halka için SI birimleriyle J = m(D² + d²)/8 alınır. Disk ve kanatlarda r² dm integrali kullanılır. Enerji ½Jω² ile hesaplanır. Esnek kaplin ve yatakların dönen parçaları hesaba katılmamıştır.
+İlk nihai tasarım dosyalarında ana rotorlar için sırasıyla 0,0988 ve 0,3951 kg m² öngörülmüştür. Yeni değerler daha küçüktür. Aynı anlık net moment altında açısal ivme atalet momentiyle ters orantılıdır. Denetleyici ayarları ve aşırı devir kestirimleri için birleşik benzetim yenilenmelidir.
+Eş yönlü değişimlerin etkisi
+Bağlantı payından önce yardımcı sistemlerin kütleleri ±%25, diğer parçalarınki ±%15 oranında aynı yönde değiştirilir. Bağlantı payı yeniden hesaplandığında 98,4–142,4 ve 242,7–344,3 kg aralıkları elde edilir. Bu aralıklar yalnızca seçilen değişimlerin etkisini gösterir.
+Referansla farkın anlamı|Referans motor kullanıldığında TG400 için 241,3 kg elde edilir. Bu değer alt sınırın hemen altındadır. Gövde et kalınlığı ile generatör sac paketi ayrı ayrı incelenmelidir. Parça tutma muhafazası eklenirse kütle artabilir.
+@11
+5 Dönen elemanlar|Radyal sonlu eleman modeli|05.1 / Yöntem ve sınır koşulları
+Dönen diskte merkezkaç kuvvetini radyal ve çevresel gerilmeler dengeler. Serbest delik yüzeyinde radyal gerilme sıfır olduğundan yükü çevresel gerilme taşır. Dört ayrı eksenel simetrik modelde deliksiz disk ile merkezinde 38s mm çaplı delik bulunan disk karşılaştırılmıştır.
+h(r) = h0 + (h1 − h0)(r/R)²    ΔT(r) = ΔTkenar (r/R)²|Çark / 44 → 10 mm|Türbin diski / 24 → 15 mm
+İki düğümlü elemanlarda radyal yer değiştirme u ara değerlemeyle hesaplanır. Birim şekil değiştirmeler du/dr ve u/r’dir. Düzlem gerilme için aşağıdaki elastisite matrisi kullanılır. Her iki yönde serbest ısıl birim uzama αΔT çıkarılır. Rijitlik ve yük integralleri eleman başına iki Gauss noktasında hesaplanır.
+D = E / (1 − ν²) [1, ν / ν, 1]      dV = 2π r h dr
+Deliksiz diskin merkezinde u = 0’dır. Delikli diskin iç kenarı serbesttir. Kompresör çarkında %13 ek yayılı kütle merkezkaç kuvvetini artırır, rijitliğe katkı yapmaz. Her türbin diskinin dış çevresine mkanat rCG ω² toplam çekme yükü uygulanır. Merkez ile kenar arasındaki sıcaklık farkı titanyumda 80 K, 718’de 140 K alınmıştır.
+Düzlem gerilme kabulünün sınırları|Merkez kalınlığının yarıçapa oranı C’de 0,41, R1–R3’te 0,32–0,41’dir. Kalın göbekler için eksenel simetrik iki boyutlu katı model gerekir. Eksenel kısıtlar, yuvalar ve temas ihmal edilmiştir. Şekildeki kalınlıklar s ile çarpılır.
+@12
+Delik çapının en büyük gerilmeye etkisi|05.2 / Disk geometrisi seçenekleri|R1 yalnız dönme|R1 sıcak, deliksiz|R1 sıcak, delikli|Yarıçap / disk yarıçapı • Düşey eksende von Mises eşdeğer gerilmesi, MPa|Disk|Dönme|Sıcak|Sıcak %110|Sıcak delikli|Kenar mm¹
+¹ TG200’de anma devrinde sıcaklık farkı dahil kenar yer değiştirmesi. TG400 için √2 ile çarpılır. ωR, geometrik oranlar ve sıcaklık farkları değişmediğinden MPa cinsinden gerilmeler iki makinede aynıdır.
+R1’in serbest delik yüzeyinde 990 MPa, deliksiz disk merkezine yakın bölgede 471 MPa bulunmuştur. Delikli kompresör çarkı da 600 MPa karşılaştırma düzeyini aşmaktadır. Deliksiz göbek seçimiyle kritik tasarım konusu alın bağlantıları hâline gelir.
+Tasarım kararı|Deliksiz göbekler ve merkezleme çıkıntılı kısa moment bağlantıları seçilmiştir. Alın bağlantılarında ön yükün korunması, mikro kayma aşınması ve yerel gerilmeler incelenmelidir. Düzgün yüzeyli disk modeli bu bağlantı için iyimserdir.
+@13
+Son kademe kanadında kesit dağılımı|05.3 / Kütle sabitken tasarım değişikliği
+Her kademede 31 hareketli kanat, 22s mm eksenel veter ve süpürülen halka hacminin %11,5’i kadar metal alınır. Sabit sırada 34 kanat, 20s mm eksenel veter ve %14 doluluk kullanılır. L boyundaki kanatta kesit alanı kökte A’dan uçta λA’ya doğrusal değişir. İntegral 500 dilimle hesaplanmıştır.
+A = 2msıra / [31ρL(1 + λ)]    σkök = msıra rCG ω² / (31A)
+Sıra|Boy mm|Kök mm²|Sıra kg|Uç m/s|~|%110 MPa|İlk tasarım λ = 0,35|Yeni tasarım λ = 0,20
+En uzun kanat R3’tedir. Metali köke doğru dağıtmak TG200’de kök kesitini 64,93’ten 73,05 mm²’ye çıkarır ve nominal gerilmeyi %12,9 azaltır. Anma devrinin %110’unda 563,6 MPa olan gerilme, varsayılan 1,35 yerel gerilme katsayısıyla 761 MPa’a ulaşır. Katsayı 1,40 olursa 789 MPa elde edilir ve 764 MPa düzeyi aşılır.
+Koşullu seçim|TG200’de 14,61 mm² uç kesiti ancak soğutma kanallarına yer kalır ve titreşim koşulları sağlanırsa seçilebilir. Metal dağılımı aerodinamik kayıpları değiştirebilir. Yeni profil ve soğutmalı kanadın ömrü henüz doğrulanmamıştır.
+@14
+Soğuk kanat ucu boşlukları|05.4 / Bağıl genleşme
+Disk hesabı radyal sıcaklık farkını içerir. Buna göbeğin düzgün sıcaklık artışından kaynaklanan genleşmesi, kanadın ısıl genleşmesi ve elastik uzaması eklenir. Sabit halkanın genleşmesi çıkarılır. Pozitif sonuç boşluğun azaldığını gösterir.
+Daralma = uSE + α(R ΔTgöbek + L ΔTkanat − Ruç ΔTgövde) + σkök L/E
+Kademe|Daralma|Soğuk|Sıcak|Olumsuz|Halka iç çapı
+Tüm ölçüler mm’dir. Halka iç çapı kanat ucu hizasındaki soğuk çaptır. Hesaplanan statik hedeflere rotor yörüngesi ve ısıl gecikme dahil değildir (s. 28).
+Eş malzemelerde α titanyum için 9, 718 için 14 µm/(m K) alınır. Kompresörde göbek ve gövde sıcaklık artışları 80 ve 100 K’dir. Türbinde göbek ve gövde için 300 K, ortalama kanat sıcaklığı için 500 K artış öngörülür. Gerilmenin uca doğru azaldığı bir kanatta kök gerilmesini tüm boya uygulamak elastik uzamayı yüksek verir.
+Çalışma boşluğu hedefi kompresörde 0,30s mm, türbinde 0,35s mm’dir. Olumsuz durumda %110 devir, 50 K daha soğuk gövde ve 0,08s mm toplam eksantriklik alınır. TG200’de kalan en küçük boşluk 0,139 mm’dir.
+Yerleşim değişikliği|Soğuk çarka yer açmak için difüzör girişi geri çekilmeli, 255s mm iç çaplı taşıyıcıya parçalı çevre halkaları yerleştirilmelidir. Boşluk ve verim kesinleştirilmeden ısıl gecikme, presesyon genliği, gövde ovalliği ve kanat ucunun süpürdüğü alan denetlenmelidir.
+@15
+6 Mil ve yataklar|Moment iletimi ve mesnet yükleri|06.1 / Milin ön boyutlandırılması
+Her çalışma noktasında brüt türbin gücü açısal hıza bölünerek moment bulunur. Deniz seviyesinde ISA −20 °C koşulunda TG200 türbini 40 500 dev/dak hızda 555,4 kW üretir. Kompresör 333,2 kW tüketir. Generatöre yaklaşık 52 N m aktarılırken türbinin ilettiği moment yaklaşık 131 N m’dir.
+En yüksek örneklenmiş devir / dev/dak|En büyük brüt moment / N m|Tasarım momenti, en büyüğün 1,50 katı / N m|55 MPa kayma gerilmesi için en küçük dış çap / mm|Seçilen kesitte kayma gerilmesi / MPa|6 g altında eğilme gerilmesi / MPa|Bileşik eşdeğer gerilme / MPa|Ön yatak radyal tepkisi / N|Arka yatak radyal tepkisi / N
+τ = 16T / [πD³(1 − (d/D)⁴)]    σeş = √(σeğ² + 3τ²)
+Yatak oturma yüzeyleri için pay bırakılarak dış/iç çaplar 38/20 ve 53,74/28,28 mm seçilmiştir. Basit mesnetli milde dört disk merkezine 6 g enine ivmeden doğan kuvvetler uygulanır. En büyük eğilme gerilmesi içi boş kesitin mukavemet momentinden hesaplanır. Dengesizlik, milin kendi ağırlığı, jiroskopik yükler ve çentikler ihmal edilmiştir.
+Alın bağlantısı önerisi|64s mm çaplı flanşta 27s mm yarıçap üzerinde sekiz tırnak öngörülür. Dört tırnağın 6s × 6s mm yüzeyleri yük taşırsa ortalama temas basıncı yaklaşık 51 MPa’dır. Çevresel sıkma elemanları bağlantı payına dahildir. Ön yük ve ayrılma incelenmelidir.
+@16
+Dönmeyen milin doğal frekansları|06.2 / Doğrusal rotor modelinin duyarlılığı
+Her rotor tek düzlemde tutarlı kütle matrisli Euler–Bernoulli kirişi ve iki eş yayla modellenmiştir. Diskler göbek içindeki mil kütlesinin yerini alır. PMA döner paketi açıklığın ortasındadır. Kφ = ω²Mφ çözülerek doğal frekanslar Hz’den dakika başına çevrim sayısına dönüştürülür.
+Ünite / mil|~|1. mod|2. mod|3. mod|200 Kademeli|200 Sabit çaplı|200 Generatör|400 Sabit çaplı
+Bu değerler mil dönmezken hesaplanmıştır. Disklerin enine atalet momentleri, yatak dışındaki mil uzantıları ve jiroskopik momentler ihmal edilmiştir. Dolayısıyla 30 894 ve 36 155 çevrim/dak değerlerinin 40 500 dev/dak ile karşılaştırılması yalnızca bir frekans oranı verir. Kritik devirden uzaklığı kanıtlamaz.
+Ek E’de ileri presesyon eğrilerinin eşzamanlı uyarımla kesişimleri hesaplanmıştır. Üç mesnet rijitliğinde çalışma bandına alttan en yakın kesişim sabit çaplı milde 30 754, kademeli milde 35 127 dev/dak’tır. Sabit çaplı mil bağlantılar hariç 1,38 kg daha hafiftir.
+Güncellemenin kapsamı|Devre bağlı sonuçlar s. 26–29’dadır. Her iki mil de çalışma bandına ulaşırken rezonanslardan geçer. Zorlanmış titreşim hesabı, bir rezonans devrinde uzun süre kalmanın olası sonuçlarını gösterir.
+@17
+7 Sabit elemanlar|Basınç gövdesi ve eksenel kuvvet dengesi|07.1 / Statik basınç yükleri
+Her sürekli rejim noktasında ortam basıncı, kompresör basınç oranından 1 çıkarılarak elde edilen değerle çarpılarak yanma odası basınç farkı kestirilir. Ortam basıncı için 5 000 ft aralıklı veriler arasında ara değerleme yapılır. En büyük fark 0,336 MPa’dır. Seçilen 1,5 katsayısıyla ön hesap basıncı 0,504 MPa olur.
+σçevre = p Dort / (2t)       Fuç = p π Diç² / 4
+Basınç altındaki parçalar|Gövde çapı × et kalınlığı / mm|Çevresel / eksenel membran gerilmesi, MPa|Uçları ayıran kuvvet / kN|Önerilen cıvata grubu|Cıvata başına etkin kesit / mm²|Katsayılı çekme gerilmesi / MPa|Çark eksenel kuvvet kestirimi / kN|Dengeleme yüzeyi dış çapı / mm
+Yükün cıvatalara eşit dağılmaması için ayırma kuvveti ayrıca 1,5 ile çarpılır. Ön yük, birleşim rijitliği, sıkma kaybı ve flanş eğilmesi hesaba katılmamıştır. Halkasal yanma odası gömleğinin arka ucu kayabilmelidir. Ters basınç farkı altında çökme ve ısıl burkulma ayrıca incelenmelidir.
+Eksenel yük kestiriminde çark giriş göbeği dışında kalan halka alanına ön hesap basıncının tamamı uygulanır. İç çapı 38s mm, etkin alanı bu alanın %85’i olan arka yüz dengeleme boşluğunda aynı basınç oluşursa net kuvvet 2,65 ve 5,30 kN olur.
+Eksenel yük henüz kesinleşmemiştir|Türbin tepkisi, kaçaklar ve arka yüz basınç dağılımı kuvvetin yönünü bile değiştirebilir. Motorun ön yatağı mili iki yönde eksenel olarak konumlandırmalıdır. Yatak ömründen önce boşluktaki akış modellenmelidir.
+@18
+Mesnetler, yataklar ve işletme yükleri|07.2 / Montajın serbest cisim diyagramı|Ön çift|Arka çift|Kütle merkezinde 6 mg|~
+Şekil 7.1   TG200 yan görünüşü. Çiftlerin tepki kuvvetleri eksenel moment kollarından bulunur. Burulma momenti şeklin yatay ekseni etrafındadır.
+Tek kulaktaki en büyük yük / N|Pimde tek kesme gerilmesi / MPa|Kulakta ezilme gerilmesi / MPa|Motor yatağı DN / mm dev/dak
+x = 260s ve 850s mm konumlarının her birinde iki kulak kullanılır. Büyük düşey tepki ikiye bölünür ve tasarım momentinin 380s mm enine açıklıkta doğurduğu kuvvet eklenir. Pim çapı 10s, levha kalınlığı 6s mm seçilir. Delik merkezinden yük yönündeki kenara iki pim çapı ayrılır. Taşıyıcı yapı kesinleşince net kesit ve konsol eğilmesi denetlenmelidir.
+Her mil önde eksenel yönde sabit, arkada serbest yataklanır. İlk seçim hibrit rulmanlar, debisi ayarlı yağ püskürtme memeleri, yağ tahliyesi ve arka yağ haznesi önünde ısı kalkanıdır. DN, muylu çapı ile en yüksek devir sayısının çarpımıdır. Yatak seçiminde kullanılır, tek başına ömür vermez.
+Yük kabulleri|6 g enine ivme ve brüt moment tepkisi örnek yüklerdir. Taşıtın yük spektrumu, statordaki karşı moment, manevralardan doğan jiroskopik yükler, taşıma darbeleri ve acil duruş için yük birleşimleri belirlenmelidir.
+@19
+8 Bütünleştirme ve kararlar|Generatör rotorunun getirdiği sınırlar|08.1 / Mıknatısların tutulması ve ısıl yönetim|Kovan|Mıknatıs|Boyunduruk|Muylu
+Şekil 8.1   TG200 rotorunun halka biçimindeki parçaları, mm. Mıknatıs dilimleri ile kamalı veya yapıştırmalı bağlantılar gösterilmemiştir.
+5s mm kalınlığındaki mıknatıs dilimlerinin çevresine 4s mm kalınlığında nikel alaşımlı kovan yerleştirilir. İnce halka yaklaşımında kovanın çevresel gerilmesine eşdeğer tam mıknatıs halkasının merkezkaç yükü eklenir. Çevresel hızlar için ortalama yarıçaplar sırasıyla 42s ve 37,5s mm’dir.
+~
+Her iki ölçekte de anma devrinde 615 MPa, bu devrin %110’unda 744 MPa bulunur. İkinci değerin %10 artmasıyla 818 MPa elde edilir. Sıcak dövme parça verisiyle soğuk sıkı geçme kovan değerlendirilemez. Geçme gerilmesi, mıknatıs teması, ısıl genleşme ve malzeme durumu ayrıca incelenmelidir.
+İlk TG200 elektriksel tasarım noktasında generatör ve doğrultucu kayıpları yaklaşık 8,94 ve 8,22 kW’tır. Özgül ısısı 3,6 kJ/(kg K) olan bir akışkanın 15 K ısınması hâlinde gerekli debi 0,32 kg/s’dir. Kayıplar iki katına çıkarsa yaklaşık 0,64 kg/s gerekir.
+Yerleşime etkisi|Sıvı soğutma ceketi ve yerel soğutucu payı korunmalıdır. Sıcak yeniden çalıştırmada sargı, mıknatıs ve soğutma sıvısı sıcaklıkları incelenmelidir. Taşıta aktarılan ısı ve gerçek pompa gücü kuru kütle hesabının kapsamı dışındadır.
+@20
+Hangi tasarım kararları korundu?|08.2 / Sonuçların değerlendirilmesi ve deneyler
+Seçim|Değişikliğin dayanağı|Açık konu|Deliksiz disk|R1 gerilmesi 990 → 471 MPa|Alın bağlantısı ve ön yük|R3 kesit oranı 0,20|Kök gerilmesinde %13 azalma|Soğutma ve titreşim|Sabit çaplı mil|İkinci mod banttan daha uzakta|Hızlanma sırasındaki yanıt|Ayrı PMA yatakları|204s mm yatak açıklığı|Eksen ayarı ve yağlama|Dengeleme boşluğu|Yüksek çark eksenel yükü|Net eksenel kuvvet haritası|TG400 kütlesini koru|Referansla 52 kg fark|Büyük gövdelerin boyutları
+1. öncelik   Rotor grubunun tasarımı
+Disk alınları, sıkma elemanları, kanat kökleri ve kovan sıkılığı ölçülmüş malzeme eğrileriyle birlikte modellenmelidir. Sıcak çalıştırma, durdurma ve yük atma incelenmelidir. Cıvatalara erişim, süreksizliklerde gerilmeler ve en düşük temas basıncı belirlenmelidir. Ayrılan, kayan veya aşırı şekil değiştirme biriktiren geometriler elenmelidir.
+2. öncelik   Dinamik modelin güncellenmesi
+Yeni atalet momentleri ve boşluklar çevrim ve denetleyici modellerine aktarılmalıdır. Geçici rejim devirleri sönümlü rotor modeliyle karşılaştırılmalıdır. Deney düzeneğinde mil yörüngeleri, çalışma boşlukları ve yatak sıcaklıkları önceden belirlenen sınırlarla karşılaştırılmalıdır.
+3. öncelik   Büyük ünitenin kütlesinin azaltılması
+TG400’de PMA kütlesinin %10 azaltılması bağlantı payından önce 7,1 kg, egzoz grubunun %20 hafifletilmesi 3,9 kg kazandırır. İki iyileştirme birlikte bile referansla farkın küçük bir bölümünü kapatır.
+Sonuç|Yerleşim, tedarikçi görüşmeleri ve ileri analiz için bir temel elde edilmiştir. Ek F’de geçici rejim hesabıyla mesnet hedefleri güncellenmiştir. Emniyetli devir, onaylı kütle, yorulma ömrü ve kopan parçaların tutulması henüz doğrulanmamıştır.
+@21
+A Jüri değerlendirmesi benzetimi|Eleştiriler ve düzeltmeler|Ek A / İç değerlendirme
+Tez hazırlanırken örnek bir jüri değerlendirmesi yapılmıştır. Sorular ilk hesabı ve B sürümündeki düzeltmeleri ele alır. C sürümünün değerlendirmesi Ek E’dedir. Bağımsız bir jüri veya onay kuruluşu sürece katılmamıştır.
+01   Yardımcı güç ünitesi (APU) uygun bir güç referansı mı?|Basınçlı hava sağlayan ünite ara değerlemeden çıkarıldı. Mil gücünün tanımı, diğer TS100 modelinin kütlesi ve TG400 için farkın tamamı s. 4’e eklendi.
+02   Deliksiz modellenen diskten mil geçebilir mi?|Serbest delik ayrıca incelendi. Boydan boya mil yerine kısa mil parçaları ve merkezleme yüzeyleri seçildi. Flanşların doğurduğu yerel gerilmeler henüz modellenmedi.
+03   Kanat biçimi değişince kütle de azaldı mı?|Kanat hacmi sabit tutuldu. Kütle merkezi, çekme kuvveti ve atalet momenti yeniden hesaplandı. R3’ün duyarlılığını göstermek için s. 13’e 1,35 ve 1,40 yerel gerilme katsayıları eklendi.
+04   Daha kalın mil her zaman daha mı iyi?|Kademeli mil seçeneği modes.csv içinde korundu. Üç yay rijitliği ve iki ağ sıklığı karşılaştırıldı. Sabit çaplı mil seçildi. Düşük modlardaki rezonans geçişleri belirtildi.
+05   İlk boyutlandırma kuralları her iki PMA’ya da uydu mu?|Büyük muylu mevcut 45 mm yatak deliğine uyarlandı. Benzerlikten bulunan 45,25 mm çap bu arayüze uymuyordu. Mil kütlesi ve titreşim modları yeniden hesaplandı.
+06   Pozitif boşluk hesabı güvenli çalışma için yeterli mi?|Düzgün sıcaklık artışından doğan genleşme, sıcaklık gradyanı çözümünden ayrıldı. İkinci hesapta devir, gövde sıcaklığı ve eksantriklik birleştirildi. Bu aşamada zorlanmış titreşim ve ısıl gecikme hesaba katılmadı.
+@22
+B Sayısal doğrulama|Sayısal çözümün denetlenmesi|Ek B / Kapalı biçimde çözümle karşılaştırma
+Kanat kütlesi, sıcaklık gradyanı ve kenar yükü olmayan sabit kalınlıklı deliksiz diskte merkez gerilmesi (3 + ν)ρω²R²/8’dir. Titanyum örneğinde gerçek çark yarıçapı kullanılmış, ek kütle çıkarılmıştır. Son sütunda değişken kalınlık, kanat kütlesi ve sıcaklık gradyanı yeniden hesaba katılmıştır.
+Eleman|Analitik MPa|Sayısal MPa|Hata %|Sıcak C, MPa
+Ayrıklaştırma denetimleri
+Sekiz disk için 160 ve 320 elemanlı çözümler arasında sıcak durumdaki en büyük gerilmenin değişimi en çok 0,0075 MPa’dır. Sabit kalınlıklı disklerin 160 elemanlı çözümlerinde analitik değerden sapma %0,01’in altında olmalıdır. Bu sınama hacim kuvvetini, elastik rijitliği ve radyal integrali denetler.
+Kirişte 24 ve 48 nominal alt bölüme ek olarak disk merkezlerinde ve mil kesitinin değiştiği yerlerde düğümler vardır. İlk üç frekanstan herhangi birinde fark %0,2’yi aşarsa program durur. Ağ sıklaştırma eksik sınır koşullarının doğruluğunu göstermez.
+Bağımsız hesap denetimi
+Alt grup kütleleri yeniden toplanarak kuru kütleyle karşılaştırılır. Her ünite için altı geçici rejim dosyası ve 105 sürekli rejim noktası aranır. Seçilen örnekte olumsuz koşul boşluğu pozitif olmalıdır. Delikli disk ve kademeli mil verileri karşılaştırma için saklanmıştır.
+Doğrulamanın kapsamı|Sayısal uyum ideal denklemlerin doğru uygulandığını destekler. Öngörülen sıcaklık dağılımları, etkin yatak rijitlikleri ve yerel gerilme katsayıları deneyle doğrulanmalıdır.
+@23
+C Kaynaklar ve hesapların tekrarı|Birincil kaynaklar ve hesap dosyaları|Ek C / Bağlantılı kaynaklar
+PBS Aerospace / Turbine Engines, TS100 çizelgesi, s. 13|Rolls-Royce / M250 and RR300 FIRST Network Directory, 2024, s. 86|PBS / SAFIR 5K/G MIS APU, teknik bilgi föyü, s. 2|AlliedSignal / NASA CR-1998-207928, çark malzemesi örneği|ATI / Ti-6Al-4V, uygulamalar ve ürün biçimleri|TIMET / TIMETAL 6-4, fiziksel özellikler|Special Metals / INCONEL alloy 718, çizelge 4 ve 22|TurboGen2 / İkinci ciltten önceki depo sürümü, 5b96126
+Hesapların yeniden yapılması
+Temel hesaplar için structural klasöründe python dynamics.py çalıştırılır. Geçici rejim ve Türkçe PDF üretimi için aynı klasördeki README izlenir. NumPy, ReportLab ile Windows üzerindeki Calibri, Georgia ve Consolas yazı tipleri kullanılır.
+final/TG*/design.json dosyaları ilk devir, elektriksel referans ve çıkış alanını içerir. Satın alınan parçalar mechanical/components.csv içindeki son B yerleşiminden gelir. refined/TG* altında compressor.csv ve rows.csv geometrileri, envelope.csv ve altı zaman serisi ise yükleri verir.
+CSV çıktılarında sayısal hassasiyet korunur. Aksi belirtilmedikçe boyutlar mm, basınç ve gerilmeler MPa, kütleler kg ve atalet momentleri kg m² cinsindendir. Yuvarlanmış karşılaştırmalar bu sürüme aittir.
+Teknik resimler|TurboGen2_Structural_Drawings_TR.pdf iki A3 pafta içerir. Eksenel konumlar stations.csv, parça dış ölçüleri mass.csv ve boşluk hedefleri clearance.csv dosyalarında verilmiştir.
+@24
+D Malzeme dökümü|Ünite bazında malzeme dökümü|Ek D / Bitmiş parça kütleleri
+Kalemler parça listesinde belirtilen malzemeye göre gruplandırılmıştır. Bitmiş parça kütleleri verilmiştir. Dövme taslağı, talaş kayıpları, kaplama, sert lehim, kaynak dolgu metali ve üretim firesi satın alma hesabında ayrıca ele alınmalıdır.
+Malzeme|~|200 payı %|~|400 payı %|INCONEL 718 eşdeğeri|4340 mil çeliği|Diğer çelikler|Elektrik çeliği|Bakır|Alüminyum alaşımı|Hibrit rulman grupları|Karma donanım ve bağlantılar
+¹ Kütle sütunları TG200 ve TG400 için kg cinsindendir. Paylar ünitenin toplam kuru kütlesine göredir. Yuvarlama küçük toplam farklarına yol açabilir.
+Önce hangi parçalar tartılmalı?
+Nikel alaşımı toplamı 26,4 kg’dan 74,8 kg’a çıkar. Çevre halkası ve gövdenin payı sırasıyla 6,88 ve 19,46 kg’dır. Et kalınlığı azaltılmadan önce ana gövde, raylar, halka parçaları ve yerel takviyeler ayrı ayrı modellenmelidir.
+Karma grupta elektronik ve soğutma donanımı bulunur. Bu kalemlerde tedarikçi çizimleri ve örnek bir grubun tartılması, alaşım yoğunluğunun değiştirilmesinden daha güvenilir bir denetim sağlar.
+Hesap ilkesi|Yataklar birer montaj grubu olarak ele alınmıştır. Satın alınan karma parçalar için alaşım dağılımı bilinmediğinden bu kütleler ayrı tutulmuştur.
+@25
+E Yapı ve rotor dinamiği incelemesi|Serbest delik yüzeyinde gerilme hesabı|E.1 / Yapı mekaniği hesabında düzeltme
+Önceki hesapta en büyük gerilme ilk elemanın orta noktasından okunmuştu. Serbest yüzey eksene daha yakındır ve çevresel gerilme bu bölgede hızla artar. Delik yarıçapı a’da radyal gerilme sıfırdır. Düzlem gerilme kabulüyle çevresel gerilme doğrudan düğüm yer değiştirmesinden bulunur.
+İki kenarı serbest, sabit kalınlıklı dönen halkada radyal denge ve şekil değiştirme uygunluğundan σθ(a) = ρω²[(3 + ν)R² + (1 − ν)a²]/4 elde edilir. Aynı yarıçaptaki bu bağımsız çözüm, örnekleme konumundan kaynaklanan hatayı ayırmayı sağlar.
+Sabit kalınlık|Orta nokta|Kenar MPa|Kenar hatası %
+Değişken kalınlıklı disklere etkisi
+160 elemanlı sabit kalınlıklı titanyum diskte orta nokta değeri %1,44 düşüktür. Kenar hesabıyla hata %0,0065’e iner. Gerçek sıcak profillerde C için 770 yerine 787 MPa, R1 için 977 yerine 990 MPa bulunmuştur. Sayfa 12’deki grafik iç noktaları, çizelge ise kenar değerini de içerir.
+Dönmeyen, sabit kalınlıklı deliksiz diskte yarıçapla karesel değişen 100 K sıcaklık artışı için çevresel gerilme Eα(100 K)[1 − 3(r/R)²]/4’tür. Her iki 160 elemanlı çözümde fark 0,009 MPa’dan küçüktür. Böylece verilen sıcaklık gradyanının modele aktarımı denetlenmiştir.
+Sınır koşulunun önemi|Serbest delik ayrı bir geometri seçeneğidir. Sıkılmış bir delikte, alın bağlantısında veya kanat yuvasında yüzey yükleri farklıdır. Ömür karşılaştırmasından önce yerel üç boyutlu gerilme geçmişi ve kalınlık boyunca dağılım çözülmelidir.
+@26
+Yanal titreşim modelinin yenilenmesi|E.2 / Matematiksel model ve bağımsız denetimler
+İzotrop mesnetler üzerinde iki özdeş eğilme düzlemi ve pozitif dönme hızı Ω alınır. İki düzlem karmaşık bir koordinatla birleştirilir. İleri presesyonda harmonik çözüm exp(iωt) biçimindedir. G matrisinde dönme serbestlikleri için kutupsal atalet momentleri bulunur. İki düzlemli gerçek gösterimde jiroskopik matris ters simetriktir.
+[K − ω²M + ΩωG + iωC] q = f      ω = Ω için f = U Ω² e
+K iki mesnet yayını, M öteleme kütleleri ile çap ekseni etrafındaki atalet momentlerini içerir. C’de eşit doğrudan sönüm katsayıları vardır. Sönümsüz eşzamanlı harekette K çarpanlara ayrılarak Kq = Ω²(M − G)q çözülür. 1/Ω² için pozitif değerler alınır. Negatif köklerin mutlak değerleri geri presesyon kollarını verir.
+Geometri ve kütle hesabı
+Her mil iki yatağın da dışına uzanır. Motor mili x = 302s–890s mm, PMA mili 0–290s mm arasındadır. Kaplin kütlesi komşu uçlar arasında eşit bölünür. Her yarının düğüme göre konum farkı ihmal edilir. Yatak merkezleri çizimdeki konumlarındadır.
+Kayma şekil değiştirmesini içeren elemanlarda kayma düzeltme katsayısı 0,8, E = 200 GPa ve ν = 0,30 alınır. Öteleme ve dönmede doğrusal enterpolasyonlu tutarlı kütle matrisi kullanılır. Disk içindeki mil kütlesi yerine disk ve kanatlar konur. Enine atalet momenti Jp/2 + mL²/12 ile kestirilir. L merkez kalınlığı veya paket boyudur.
+Sayısal denetimler
+Bölme sayısını 24’ten 48’e çıkarmak ilk iki ileri kesişimi %0,062’den az değiştirir. Dönmeyen sistemin 16 moduyla tam sistemin kesişimleri %0,001 içinde elde edilir. Sıfır devirde eş frekanslar ve tek serbestlik dereceli jiroskopik eğilme sisteminin analitik kökleri de denetlenir.
+Modelin kapsamı|Motor ve PMA aynı devirde, yanal yönde birbirinden bağımsız modellenmiştir. Ortak gövde, esnek alın bağlantıları, akışkan filminin çapraz terimleri ve PMA paketinin yayılı rijitliği sonucu değiştirebilir. İzotrop sönüm gerçek sistemin kararlılığını kanıtlamaz.
+@27
+İleri presesyon ve 1× uyarım kesişimleri|E.3 / Campbell diyagramı ve kritik devirden uzaklık|İleri 1, 2|Geri 1, 2|1× uyarım|TG200 sabit çaplı mil / Devir ve presesyon frekansı, bin çevrim/dak
+Yatak başına 300 MN/m rijitlikte ileri presesyon kolları 1× doğrusunu 10 021 ve 30 134 dev/dak’ta keser. Geri presesyonun frekans büyüklükleri çizilmiştir. Eşzamanlı kuvvet ileri yönde döner. Çalışma aralığı 40 500–45 000 dev/dak’tır.
+Ünite ve mil|F1 dev/dak|F2 dev/dak|F3 dev/dak|Alt pay¹|~|400 Kademeli|~
+¹ Yatak başına 300s MN/m için pay = (alt çalışma devri − alttaki en yakın ileri kesişim) / alt çalışma devri. En yüksek devri aşan kökler matematikseldir. Aşırı devirde çalışma önerilmemektedir.
+Mesnet rijitliğine duyarlılık|100s–600s MN/m aralığında en küçük alt pay sabit çaplı milde %24,1, kademeli milde %13,3’tür. %15 hedefi proje tercihidir. Titreşim genliğine dayalı bir ölçüt için sönüm ve dengesizlik ölçülmelidir.
+@28
+Rezonansta boşluk yeterli mi?|E.4 / Eşzamanlı zorlanmış titreşim
+Çarka veya PMA sac paketinin orta düzlemine 1 g mm (10⁻⁶ kg m) dengesizlik uygulanır. Mesnet başına rijitlik 300s MN/m, doğrudan sönüm katsayısı 500s veya 2 000s N s/m alınır. Bu değerler duyarlılık incelemesi için seçilmiştir. Sonuç, kuvvet düzleminde rijit temele göre en büyük radyal yer değiştirmedir.
+Bekleme durumu|Devir, dev/dak|Düşük c, µm|Yüksek c, µm|Bant maks. µm|200 Sabit çap F1|200 Sabit çap F2|~|400 Sabit çap F1|400 Sabit çap F2|~
+Bant en büyüğü iki sönüm değeri ve anma devrinin %90–100’ü arasındaki 101 hız için bulunur. Bekleme değerleri sönümsüz kesişimde tam denklemlerle hesaplanır. Sönümlü tepenin yerini veya rezonans geçişini vermez.
+Boşluk varsayımının sınanması
+10 021 dev/dak’ta 809 µm hareket, TG200 kompresörünün 471 µm soğuk radyal boşluğunu aşar. Sönüm dört katına çıkarıldığında genlik 202 µm’ye düşer. Düşük sönümlü doğrusal modelde soğuk boşluğa 471/809 ≈ 0,58 g mm dengesizlikte ulaşılır. Temas başladığında doğrusal hesap geçerliliğini yitirir.
+Soğuk boşluk yalnızca referanstır. Sürtme denetiminde rotor ve çevre halkasının hareketleri, o andaki ısıl daralma ve faza bağlı salgı birlikte değerlendirilmelidir. %110 devirdeki olumsuz boşluk farklı bir hıza aittir. Rezonans sonucuyla doğrudan karşılaştırılamaz.
+Mühendislik kararı|Ek F’de öngörülen devir değişimleri ve yeni mesnet hedefleri sınanır. Ölçülmüş hızlanma eğrileri, yatak katsayıları ve artık dengesizlik değerleri gereklidir. Rezonanstan geçiş ile rezonans devrinde bekleme farklı yanıtlar doğurur.
+@29
+Esnek kaplinde burulma titreşimleri|E.5 / İki ataletli sistemin duyarlılığı
+Motor ve generatör eşdeğer burulma yayıyla bağlı iki rijit kütle olarak alınır. Halka yaklaşımıyla bulunan kaplin atalet momenti iki tarafa eşit dağıtılır. Birlikte rijit dönmenin frekansı sıfırdır. Bağıl burulma için sıfırdan farklı tek doğal frekans vardır.
+Jind = Jc Jp / (Jc + Jp)      f = √(Kt / Jind) / (2π)
+Motor|Eşdeğer rijitlik Kt|Ünite|İndirgenmiş J, kg m²|~|Burulma modu, Hz
+Örneklerde rijitlik s³ ile orantılıdır. Tur başına bir kez oluşan moment harmoniği, TG200’de 113–139, TG400’de 317–392 kN m/rad eşdeğer rijitlikte çalışma bandı içinde burulma moduyla çakışır. İkinci mertebe uyarımda bu rijitlik aralıkları dört katına çıkar.
+Uyarımın ayrıca belirlenmesi|Yanal kütle dengesizliği burulma uyarımının spektrumunu tek başına belirlemez. Kaplinin yorulma hesabı için rijitlik ve kayıplar ölçülmeli, mil esnekliği, generatör moment harmonikleri, elektrik arızaları ve denetleyici dinamiği ele alınmalıdır.
+@30
+Akademik değerlendirme ve karar|E.6 / C sürümü • Teknik iç değerlendirme
+Tasarım ileri inceleme için uygun bir başlangıçtır. Güncel bulgular aday geometriler arasında seçim yapmayı destekler. İşletme ömrü, parçalanma sınırına uzaklık, güvenli çalıştırma programı veya imalat onayı için yeterli değildir.
+Konu|C sürümündeki bulgu|Karar|Delikte örnekleme|R1 kenarında 13,7 MPa artış|s. 12’de düzeltildi|Isıl model|Analitik gradyan denetimi|Isıl koşullar varsayıldı|Mil seçimi|İleri kesişimler sabit çapı destekliyor|Geçici seçim|Beklemede dengesizlik|Hareket soğuk boşluğu aşabilir|Geçişler s. 33’te|Burulma rezonansı|Rijitliğe güçlü bağımlılık|Bağlantı verisi ölçülmeli|Malzeme dayanımı|Tek tipik dövme parça verisi|Ömür payı bilinmiyor
+Bağımsız incelemede aranacak kanıtlar
+Görev çevrimleri ve her parçanın metal sıcaklığı geçmişi tanımlanmalıdır. Kavisli geçişlerde, soğutma deliklerinde ve alın bağlantılarında çok eksenli gerilme ve şekil değiştirme aralıkları bulunmalıdır. Yorulma, sürünme ve aşırı devir ürün biçimine özgü verilerle ayrı değerlendirilmelidir. 764 MPa ile 1,35 katsayısı yalnızca duyarlılık girdileridir.
+Model frekansları askıdaki rotor deneyi ve mesnet aktarım fonksiyonlarıyla karşılaştırılmalıdır. Kontrollü hızlanmada yörüngeler doğrulanmalıdır. Denetlenen hızlarda indirgenmiş ve tam modelin kuvvet düzlemi genlikleri arasındaki en büyük fark %0,32’den azdır. Bu, yalnızca sayısal yaklaşıma ilişkin bir sınırdır.
+NPTEL / Rotor dinamiği, modül 10 • Campbell kesişimleri ve mil elemanları|NPTEL / Rotor dinamiği, modül 2 • Eşzamanlı uyarım ve presesyon
+Tekrarlanabilirlik ve kapsam|Sürekli rejim için dynamics.py, tam üretim için structural/README.md kullanılır. Ek E, B sürümündeki durağan frekans yorumunu günceller. B paftaları ve kütle dökümü geometrik referanstır. Değerlendirme proje içinde yapılmıştır.
+@31
+F Geçici rejimde rotor dinamiği|Rezonanstan geçiş|F.1 / D sürümü • İlk hareket ve durdurma
+Önceki 809 µm hesabında TG200 titreşim genliğinin büyümesine yetecek kadar rezonans devrinde tutulmuştur. Hızlanan rotor aynı genliğe ulaşmadan bu bölgeden çıkabilir. Burada öngörülen devir değişimi sırasında mil yörüngesinin mevcut boşluğun ne kadarını kullandığı araştırılmaktadır.
+Devir ve yük geçmişi
+Duruştan anma devrine 12 saniyede yarım kosinüs eğrisiyle çıkılır. Durdurmada ters eğri 24 saniyede izlenir. Her iki durumda son devir 0,5 saniye korunur. İlk hareket durgun hâlden, durdurma ise anma devrindeki eşzamanlı çözümden başlar. İki hesap bağımsızdır. Ölçülmüş devir geçmişi bulunmamaktadır.
+Ω(t) = Ωanma [1 − cos(πt/T)] / 2     0 ≤ t ≤ T  (ilk hareket)
+TG200’de her motor diski ile generatör orta düzlemine ayrı ayrı 1 g mm dengesizlik uygulanır. TG400’de kütle ve eksantriklik s³ × s oranında ölçeklenerek düzlem başına 4 g mm alınır. Düzlemler ayrı çözülür ve her adımda yer değiştirme genlikleri toplanır. Bu toplam doğrusal modelde tüm sabit bağıl fazlar için üst sınırdır.
+Dönen koordinat sistemi
+q ve v, eylemsiz sistemdeki yer değiştirme ve hızın dönen eksenlerdeki bileşenleridir. Kütleye göre normalize edilmiş modlar ve dengesizlik düzlemini tanımlayan e vektörüyle aşağıdaki denklemler örtük orta nokta yöntemiyle çözülür. Dengesizlik kuvvetine teğetsel ivme de dahildir.
+~
+Burada α = dΩ/dt’dir. Jiroskopik terim devirle değişir. Açısal ivmeye bağlı ek eğilme momentleri ve modüller arasındaki yanal etkileşim ihmal edilmiştir.
+Benzetimin kapsamı|Devir değişimi girdi olarak verilmiştir. Marş momenti, yanma kararlılığı ve acil frenleme hesaplanmamıştır. Duyarlılık incelemesinde geçiş süreleri değiştirilmiştir. Hızlanmanın kesilmesi veya rezonans devrinde süresiz bekleme kapsam dışındadır.
+@32
+Yatak mesnetlerinin seçimi|F.2 / Kısıtlı parametre taraması
+Her modülde yörünge yarıçapının mevcut boşluğa oranı tüm konumlar, zamanlar ve geçiş yönlerinde incelenir. En büyük oranı en aza indiren çift aranır. Rijitliğin 0,8, 1,0 ve 1,2 katlarında komşu sönümsüz ileri kesişimler %90–100 çalışma bandı sınırlarına göre %15’lik uzaklık koşulunu sağlamıyorsa aday elenir.
+30, 40, 50, 60, 80, 100, 125, 150, 200 ve 300 MN/m rijitlikler ile 0,5, 1, 2, 4, 6, 8 ve 10 kN s/m sönüm katsayıları taranır. TG400’de iki dizi de s ile çarpılır. Her modülde özdeş iki izotrop mesnet bulunur. Toplam 280 çiftin her biri için ilk hareket ve durdurma hesaplanır.
+~|~|Alt dev/dak|Üst dev/dak|En az pay|200 Motor|400 Motor
+Her katsayı tek mesnet içindir. Kesişim devirleri nominal rijitliğe, uzaklık payı en elverişsiz rijitliğe aittir. Üst kökler anma devrinin üzerindeki matematiksel sonuçlardır.
+Seçimin gerekçesi
+Daha esnek mesnetler sönümleyicilerde yanal harekete izin verir. Böylece eğilme modundan daha fazla enerji çekilebilir. Rijitlik daha da düşürülürse bir sonraki ileri kesişim çalışma bandına fazla yaklaşır. PMA’nın seçilen payı alt sınırın bir yüzde puanından daha az üzerindedir.
+Seçilen sönüm katsayısı taramadaki en büyük değerdir. Sonuç bu aralıkla sınırlıdır. Gerçek sönüm yağ koşullarına, ön yüke, harekete ve frekansa bağlıdır. Hedefler rulman, sönümleyici ve gövdenin birlikte davranışı içindir.
+Ön donanım seçimi|Rulmanlar korunarak esnek yatak taşıyıcıları ve ayrı sönümleyiciler incelenmelidir. Sönümleyici geometrisi seçilmeden iki mesnette karmaşık dinamik rijitlik ölçülmelidir. Tedarikçi yeterliliği ve kütle değişimi hakkında kabul yapılmamıştır.
+@33
+Hızlanma ve yavaşlamada yörünge genliği|F.3 / Zaman alanı sonuçları|Önceki değerler|Seçilen mesnetler|İlk hareket süresi, s / TG200 R1 radyal yer değiştirme zarfı, µm|Durdurma süresi, s / TG200 R1 radyal yer değiştirme zarfı, µm
+TG200’ün ilk türbin diskinde hızlanırken 9 577 dev/dak dolayında 7,44 µm, yavaşlarken 9 099 dev/dak dolayında 7,79 µm görülür. İki tepe de seçilen düzende 9 231 dev/dak olan ilk kesişime yakındır. Geçiş yönüne göre tepe devrinin değişmesi titreşimin büyümesi ve sönmesi için gereken süreden kaynaklanır.
+Eğrilerin okunması|Çizimde 50 ms aralıkla örneklenen üst sınıra hesaplanan tepe ve en küçük boşluk anları eklenmiştir. Çözüm adımı 0,25 ms’dir. Önceki 300s MN/m ve 500s N s/m değerleriyle de aynı çok düzlemli dengesizlik kullanılmıştır.
+@34
+En büyük hareket ve kalan boşluk|F.4 / Nominal geçiş süreleri
+Modül / geçiş|Önceki µm|Yeni µm|Azalma|Boşluk µm|Kuvvet N|200 Motor ilk hareket|200 Motor duruş|200 PMA ilk hareket|200 PMA duruş|400 Motor ilk hareket|400 Motor duruş|400 PMA ilk hareket|400 PMA duruş
+Önceki ve yeni sütunları modüldeki en büyük yörünge üst sınırını gösterir. Boşluk, seçilen mesnetlerle kalan en küçük açıklıktır. Kuvvet, statik yük hariç tek mesnetteki en büyük dinamik tepkinin üst sınırıdır.
+Her zaman adımında boşluk hesabı
+Dört motor diskinin merkezi ve rijit PMA paketinin iki ucu incelenir. PMA’da eğimden doğan uç hareketi yarı paket boyuyla hesaplanır. Motor için s. 14’teki olumsuz durum boşluğu başlangıç alınır. Devre bağlı terim, anlık devrin anma devrine oranı f ile düzeltilir. Düzgün sıcaklık artışı ve bağıl genleşme olumsuz durum değerlerinde tutulur.
+g(t) = golumsuz + (1,21 − f²) δdönme − sehim − yörünge yarıçapı(t)
+Elastik terim, salt dönmeden doğan disk yer değiştirmesiyle nominal kanat uzamasının toplamıdır. 1 g altında statik kiriş çözümünden bulunan sehim çıkarılır. PMA’da stator ve kovan arasındaki 1,0s mm radyal boşluktan sehim ve hareket öncesinde genleşme için 0,20s mm, eksantriklik için 0,08s mm ayrılır.
+Genlikteki azalma boşluğa neden aynı ölçüde yansımaz?|En büyük titreşim kritik devir yakınındadır. Seçilen motorda en küçük boşluk merkezkaç etkisinin arttığı anma devrinde oluşur. Esnek mesnetler sehimi de artırır. Bu nedenle daha küçük yörünge her geçişte en küçük boşluğu artırmayabilir.
+@35
+Rotor gövdeye ne kadar yaklaşıyor?|F.5 / Olumsuz koşullar ve ısıl duyarlılık
+Her dengesizlik iki katına çıkarılır. Üç rijitlik çarpanı (0,8, 1,0, 1,2), iki sönüm çarpanı (0,7 ve 1,3) ve üç ilk hareket/durdurma süresi çifti (6/12, 12/24 ve 24/48 s) birleştirilir. İki ünitenin iki modülünde toplam 144 geçiş hesaplanır. Her konum için iki yönde kalan en küçük boşluk alınır.
+Konum|~|~|200 soğuk µm|400 soğuk µm|PM-Ön|PM-Arka
+Soğuk sütunlarında rotor genleşmesi sabit tutularak motor gövdesi önceki 50 K farkın üzerine 100 K daha soğutulmuştur. PMA’nın ısıl payı ayrıdır. PM-Ön ve PM-Arka sac paketinin uçlarıdır.
+Isıl belirsizlik kritik parçayı değiştiriyor
+İlk sıcaklık kabullerinde en küçük boşluklar kompresör çarkında 161 ve 223 µm’dir. Rotor genleşmesi sabitken boşluktan αRuç × 100 K çıkarıldığında R3 belirleyici olur. Boşluk 25,7 ve 31,8 µm’ye düşer. Bu modelde sıcaklık farkının sırasıyla 16,4 ve 14,3 K daha artması kalan boşluğu tüketir.
+Motor yörüngesinin en büyük üst sınırları 28,3 ve 47,6 µm’dir. İki modül birlikte değerlendirildiğinde olumsuz geçişlerde tek mesnetteki en büyük dinamik kuvvetler 175 ve 487 N’a ulaşır. Manevra, eksen kaçıklığı ve ortak gövdenin dinamik yanıtı hariçtir.
+Koşullara bağlı boşluk sonucu|İncelenen örneklerde boşluk sıfıra inmemiştir. Sıcaklık farkları duyarlılık incelemesi için seçilmiştir. Gerçek geçici rejim boşluğu bir ısıl ağ modeliyle veya rotor ve çevre halkasında ölçülmüş sıcaklık geçmişleriyle belirlenmelidir.
+@36
+Hesapların gösterdiği sonuçlar|F.6 / Sayısal doğrulama ve tasarımın kesinleştirilmesi
+Ayrı bir sınamada seçilen rotor, düşük devirli ileri kesişimlerin her birinde beş saniye tutulur. Başlangıçta hız ve yer değiştirme sıfırdır. Son anda kuvvet düzlemindeki zarf, tüm giriş düzlemlerini içeren tam matrisli harmonik çözümle karşılaştırılır. PMA’da paket merkezi esas alınmıştır.
+Bekleme dev/dak|Harmonik µm|Zaman çözümü µm|Fark
+Zaman adımı ve mod sayısına göre yakınsama
+Taramada sekiz mod ve 1 ms adım, son hesaplarda on iki mod ve 0,25 ms adım kullanılmıştır. Adım yarıya indirildiğinde seçilen konumlardaki tepeler 0,00002 µm’den, mod sayısı on altıya çıkarıldığında 0,003 µm’den az değişmiştir. Olumsuz durumlarda on mod ve 0,5 ms adım kullanılmıştır. Bu karşılaştırmalar yalnız sayısal hatayı sınar.
+Yatak tasarımı kesinleştirilmeden önce
+Sıcak ve soğuk mesnet matrisleri zorlanmış titreşim deneyleriyle belirlenmelidir. Artık dengesizlik, eksenel ve radyal salgı, gövde hareketi ve çevre halkası sıcaklıkları ölçülmelidir. Ölçülen devir değişimleri birleşik gövde modeliyle yeniden çözülmeli, bağıl mil yörüngeleri, yatak tepkileri ve her conta ile kanat sırasındaki boşluk belirsizliği karşılaştırılmalıdır.
+Yöntem kaynağı / Dyrobes, Time Transient Analysis
+D sürümü için karar|Geliştirmede s. 32’deki hedefler esas alınmalı, ısıl inceleme ve deney sonuçlarına kadar soğuk boşluklar korunmalıdır. Model rijit sabit yapı, doğrusal izotrop mesnetler ve kesintisiz devir geçişleri varsayar. Donanımda sürtmesiz çalışmayı garanti etmez.

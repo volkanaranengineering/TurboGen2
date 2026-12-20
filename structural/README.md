@@ -1,60 +1,44 @@
-# Structural design · Volume II
+# Cilt II · Yapısal tasarım ve rotor dinamiği
 
-[Reviewed thesis](TurboGen2_Structural_Thesis.pdf) · [General arrangements](TurboGen2_Structural_Drawings.pdf)
+[36 sayfalık Türkçe tez](TurboGen2_Structural_Thesis_TR.pdf) · [Ölçülendirilmiş A3 paftalar](TurboGen2_Structural_Drawings_TR.pdf) · [İki cilt için Türkçe kılavuz](../README.md) · [English](README.en.md)
 
-## Revision D · Transient rotor dynamics
+Türkçe D sürümünde özgün tezin sayfa sırası, denklem yapısı, sayısal verileri ve B yerleşim paftaları korunur. Türkçe metinde ondalık virgül, hesap dosyalarında ondalık nokta kullanılır. PMA, sürekli mıknatıslı senkron generatörü ifade eder.
 
-Appendix F compares startup and shutdown under the previous reference settings and selected bearing targets. The grid minimises peak orbit as a fraction of available clearance subject to a 15% forward-crossing separation screen. The targets refer to each assembled support. The best damping lies at the search ceiling. Bench measurement and thermal validation remain open.
+## Hesapların tekrarlanması
 
-| Machine | Core stiffness MN/m | PMA stiffness MN/m | Both modules kN s/m | Smallest gap in 144 sensitivity ramps, µm |
-|---|---:|---:|---:|---:|
-| TG200 | 40.00 | 80.00 | 10.00 | 161.4 |
-| TG400 | 56.57 | 113.14 | 14.14 | 223.1 |
+Windows üzerinde bu klasörde Python 3.12, NumPy, ReportLab, pypdf, Calibri, Georgia ve Consolas yazı tipleri kullanılır. Yalnızca PDF üretmek için kayıtlı geçici rejim tabloları yeterlidir. İlk komut temel hesap tablolarını da yeniden yazar.
 
-The speed histories are prescribed half-cosine ramps. The core gap budget includes static sag, eccentricity, a fixed adverse thermal state, speed-dependent elastic closure and a sum of unbalance response magnitudes. A further 100 K stationary temperature decrease at unchanged rotor growth leaves only 25.7 and 31.8 µm at R3. The PMA uses a separate thermal allowance. These calculations cannot qualify hardware.
+```powershell
+python make.py --tr
+python derleme.py
+```
 
-### Reproduce the calculations
+İlk komut Türkçe tezi ve A3 paftaları oluşturur. İngilizce baskı için `python make.py` kullanılır. İkinci komut, Türkçe girişin arkasına İngilizce birinci cildi, Türkçe ikinci cildi ve paftaları ekler. [Derleme](../TurboGen2_Cilt_I_II.pdf) depo ana dizinine yazılır.
 
-Run from this folder with Python 3.12, NumPy and a matching 64-bit GCC with C99 complex support. The PDF generator uses ReportLab and Windows Calibri, Georgia and Consolas. The build regenerates the CSV outputs.
+Geçici rejim taramasını da yeniden yapmak için önce aşağıdaki komutları çalıştırın. C99 karmaşık sayı desteği olan 64 bit GCC gerekir. Üretilen kitaplık yereldir. Komutlar sonuç tablolarını değiştirir.
 
 ```powershell
 python dynamics.py
 gcc -O3 -std=c99 -shared -static-libgcc sweep.c -o __pycache__/sweep.dll
 python transient.py
 python validate_sweep.py
-python make.py
 ```
 
-The first command also creates the Python cache directory in a normal Python environment. Only the transient calculation needs the compiled library. With the committed transient tables, running `python make.py` checks the saved results and builds both PDFs. Recheck the manuscript interpretations and drawings when changing inputs.
+## Dosya kılavuzu
 
-| Files | Contents |
+| Dosya | İçerik |
 |---|---|
-| transient.py, sweep.c | Modal projection, multi-plane rotating-frame integration and support grid |
-| bearing_grid.csv, bearing_selection.csv | All 280 candidates and four winners. r and c are unscaled grid values. K_MNm and C_Nsm are per-support values |
-| transient_results.csv, sweep_history.csv | Baseline and chosen results by station. Histories include 50 ms samples and the exact sampled orbit and gap extrema. Reaction columns are shared by all stations in the module |
-| sensitivity.csv | Time step and mode checks plus adverse ramps with twice the nominal unbalance per plane |
-| validate_sweep.py, transient_accuracy.csv, clearance_bounds.csv | Automated checks, convergence and added thermal-debit results |
-| dwell_check.csv | Five-second time-domain holds against full harmonic solutions |
+| [model.py](model.py), [review.py](review.py) | Parça kütleleri, atalet momentleri, radyal sonlu elemanlar, mil modeli, referans motorlar ve boşluklar |
+| [mass.csv](mass.csv), [materials.csv](materials.csv), [stations.csv](stations.csv) | Parça ölçüleri, malzeme dağılımı ve ön yüzden ölçülen eksenel konumlar |
+| [wheels.csv](wheels.csv), [blades.csv](blades.csv), [clearance.csv](clearance.csv) | Disk gerilmeleri, kanat kesitleri ve statik boşluk hesabı |
+| [dynamics.py](dynamics.py), [crossings.csv](crossings.csv), [torsion.csv](torsion.csv) | Jiroskopik etkiler, kritik devirler ve iki ataletli burulma modeli |
+| [sweep.c](sweep.c), [transient.py](transient.py) | Dönen koordinatlarda örtük orta nokta yöntemi ve mesnet taraması |
+| [bearing_grid.csv](bearing_grid.csv), [bearing_selection.csv](bearing_selection.csv) | 280 aday ve seçilen dört mesnet çifti. K_MNm ile C_Nsm tek mesnet içindir |
+| [transient_results.csv](transient_results.csv), [sweep_history.csv](sweep_history.csv) | İlk hareket ve durdurma sonuçları, 50 ms aralıklı örnekler ve uç değer anları |
+| [sensitivity.csv](sensitivity.csv), [clearance_bounds.csv](clearance_bounds.csv) | Dengesizliğin iki katına çıkarıldığı durumlar ve ilave ısıl daralma hesabı |
+| [validate_sweep.py](validate_sweep.py), [dwell_check.csv](dwell_check.csv) | Sayısal denetimler ve sabit devirde harmonik çözümle karşılaştırma |
+| [locale_tr.py](locale_tr.py), [metin_tr.txt](metin_tr.txt), [derleme.py](derleme.py) | Türkçe baskı, çeviri metni ve iki cildin birleştirilmesi |
 
-### Structural inputs and steady calculations
+Kaynak betikteki metin sırası değişirse çeviri dizisini de denetleyin. Ana hesapların veri tabanı [5b96126](https://github.com/volkanaranengineering/TurboGen2/tree/5b96126177b4b9cfc6c18bf1d6b04e7a3852e2da), D sürümünün İngilizce kaynağı [2568996](https://github.com/volkanaranengineering/TurboGen2/tree/2568996b802c687469449eedfad09bdc3c42a778) sürümüdür. Projede kullanılan T-MATS sonuçları arşivden okunur.
 
-The input revision is [5b96126](https://github.com/volkanaranengineering/TurboGen2/tree/5b96126177b4b9cfc6c18bf1d6b04e7a3852e2da). Each rating uses final design data, mechanical layout B equipment, refined compressor and turbine geometry, 105 steady points and six archived trajectories. No MATLAB installation is needed to reproduce these structural calculations.
-
-| Files | Purpose |
-|---|---|
-| model.py | Geometry, annular mass, radial disc elements, bending beams, torque and pressure loads |
-| dynamics.py | Free-bore and thermal verification, gyroscopic beams, harmonic response, two-inertia twist model |
-| verification.csv | Uniform annulus and thermal checks. Midpoint and recovered edge errors refer to the exact bore stress |
-| crossings.csv | Forward 1× speeds in rpm. MNm is per-bearing MN/m, base is the unscaled TG200 value, bare omits coupling mass |
-| campbell.csv | Whirl branches in cycles/min at 300s MN/m. B columns give backward magnitudes |
-| response.csv | Orbit radii in micrometres for 1 g mm. F1 and F2 are mathematical dwell cases, including roots above operating speed. Blank check_pct means no full-system comparison. PMA source and aft both refer to stack centre |
-| torsion.csv | Torsional spring sensitivity. Klow and Khigh bound the stiffness interval for a 1× coincidence |
-| review.py | Benchmark comparison, tip clearances, material inventory and numerical checks |
-| summary.csv, audit.csv | Package results, mass reconciliation, shaft engine comparison, joint loads and stored energy |
-| mass.csv, materials.csv, stations.csv | Part envelopes and masses, alloy allocations and axial dimensions |
-| wheels.csv, profiles.csv, mesh.csv | Disc cases, through-radius stresses and uniform-disc verification |
-| blades.csv, clearance.csv, modes.csv | Taper sensitivity, radial gaps and equivalent synchronous speeds |
-
-The calculations use SI units with dimensions exported in mm, inertia in kg m², forces in N, moments in N m, pressure and stress in MPa, speed in rpm, blade tip speed in m/s and support stiffness in N/m. In mass.csv, purchased boxes use width and height in the diameter fields. The axial coordinate is the mass centre, averaged for paired items. Fittings are distributed.
-
-The simulated review is internal. The 110% speed case, 6 g load and thermal rises are sensitivity cases. The models do not establish hardware life, safe operating limits or manufacturing tolerances.
+Devir geçmişi varsayımdır. Gerçek yatak katsayıları, artık dengesizlik, gövde hareketi ve sıcaklıklar ölçülmeden hesaplanan pozitif boşluklar donanım güvencesi sağlamaz.

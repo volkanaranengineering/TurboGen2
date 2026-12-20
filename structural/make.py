@@ -1,5 +1,7 @@
 """Build the reviewed manuscript from the pinned project data on Windows."""
 from dynamics import *
+from locale_tr import active,loc,upper,finish_tr
+suffix='_TR' if active else ''
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor as C
 from reportlab.lib.utils import simpleSplit
@@ -8,8 +10,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from math import sin,cos,pi,atan2
 for n,f in zip('SBLGRIM',['calibri','calibrib','calibril','georgia','georgiab','georgiai','consola']):
  fm.registerFont(TTFont(n,'C:/Windows/Fonts/'+f+'.ttf'))
-pdf=Canvas('TurboGen2_Structural_Thesis.pdf',pagesize=(595,842),invariant=1)
-pdf.setTitle('Volume II | Structural concept and sizing | TurboGen2')
+pdf=Canvas('TurboGen2_Structural_Thesis'+suffix+'.pdf',pagesize=(595,842),invariant=1)
+pdf.setTitle('Cilt II | İki türbogeneratörün yapısal tasarımı | TurboGen2' if active else 'Volume II | Structural concept and sizing | TurboGen2')
 pdf.setAuthor('TurboGen2 engineering study')
 ink='#102C40';deep='#092535';teal='#00746E';mint='#7AE0CA';rust='#BA4A23';gold='#F2A96C';blue='#355E99';gray='#496271';light='#EAF3F2';rule='#C8D9DC';white='#FFFFFF'
 page=0
@@ -19,13 +21,16 @@ def ln(x,y,X,Y,col=rule,w=.65):
  pdf.setStrokeColor(C(col));pdf.setLineWidth(w);pdf.line(x,842-y,X,842-Y)
 def dot(x,y,r,col):
  pdf.setFillColor(C(col));pdf.circle(x,842-y,r,stroke=0,fill=1)
-def tx(x,y,t,z=10,f='S',c=ink,a=0):
+def rawtx(x,y,t,z=10,f='S',c=ink,a=0):
  t=str(t);x-=a*fm.stringWidth(t,f,z)
  if x<10 or x+fm.stringWidth(t,f,z)>(1191 if page==6 else pdf._pagesize[0])-9: print('EDGE',page,t)
  pdf.setFillColor(C(c));pdf.setFont(f,z);pdf.drawString(x,842-y,t)
+def tx(x,y,t,*args):rawtx(x,y,loc(t,page),*args)
 def para(y,t,x=46,w=503,z=10.9,f='G',c=ink):
+ t=loc(t,page)
+ if active:z*=.978
  for s in simpleSplit(t,f,z,w):
-  tx(x,y,s,z,f,c);y+=z*1.48
+  rawtx(x,y,s,z,f,c);y+=z*1.48
  return y
 def poly(pts,c):
  p=pdf.beginPath()
@@ -52,9 +57,10 @@ def table(y,headers,rows,widths,ht=23,marks=()):
   mark=i-1 in marks;box(46,y,503,ht,ink if not i else '#D6EEE9' if mark else '#F1F5F6' if i%2 else white)
   x=46
   for j,(val,w) in enumerate(zip(row,widths)):
+   val=loc(val,page)
    f='B' if not i or mark else 'S';sz=min(10.6 if i else 9.7,(w-10)/max(.01,fm.stringWidth(str(val),f,1)))
    if sz<8:print('SMALL',page,val)
-   tx(x+w-6 if j else x+6,y+ht*.66,val,sz,f,white if not i else teal if mark else ink,int(j>0));x+=w
+   rawtx(x+w-6 if j else x+6,y+ht*.66,val,sz,f,white if not i else teal if mark else ink,int(j>0));x+=w
   y+=ht
  ln(46,y,549,y);return y
 def plot(y,h,series,x0,x1,b,t,xt,yt,lab):
@@ -77,12 +83,13 @@ def start(title,kicker):
  if page:pdf.showPage()
  page+=1;tag='p'+str(page);pdf.bookmarkPage(tag)
  if page==1:return
- cat=[s for i,s in chap if i<=page][-1]
+ cat=loc([s for i,s in chap if i<=page][-1],page)
+ title=loc(title,page);kicker=loc(kicker,page)
  if page in dict(chap):pdf.addOutlineEntry(cat,tag)
  else:pdf.addOutlineEntry(title,tag,1)
- tx(46,36,'TURBOGEN2   /   '+cat.upper(),9,'B',teal);tx(549,36,'TG200    +    TG400',9,'M',gray,1);ln(46,48,549,48)
- tx(46,83,kicker.upper(),9.5,'M',rust)
- tx(46,121,title,min(24,501/fm.stringWidth(title,'R',1)),'R')
+ rawtx(46,36,'TURBOGEN2   /   '+(upper(cat) if active else cat.upper()),9,'B',teal);tx(549,36,'TG200    +    TG400',9,'M',gray,1);ln(46,48,549,48)
+ rawtx(46,83,upper(kicker) if active else kicker.upper(),9.5,'M',rust)
+ rawtx(46,121,title,min(24,501/fm.stringWidth(title,'R',1)),'R')
  ln(46,792,549,792);tx(46,811,'ENGINEERING THESIS      /      REVIEWED EDITION                                          VOL II    REV D',8.4,'M',gray)
  tx(549,812,f'{page:02}',11,'B',ink,1)
 def body(y,*items):
@@ -95,11 +102,11 @@ def body(y,*items):
 def panel(y,title,st):
  box(46,y,503,74,light);box(46,y,3,74,teal);tx(58,y+18,title,11.4,'B',teal)
  if para(y+35,st,58,478,10.2,'S')>y+81:print('PANEL',page)
-def finish():pdf.save()
+def finish():pdf.save();finish_tr()
 
 book=pdf
-pdf=Canvas('TurboGen2_Structural_Drawings.pdf',pagesize=(1191,842),invariant=1)
-pdf.setTitle('TurboGen2 | Structural arrangements | B')
+pdf=Canvas('TurboGen2_Structural_Drawings'+suffix+'.pdf',pagesize=(1191,842),invariant=1)
+pdf.setTitle('TurboGen2 | Genel yerleşim | B' if active else 'TurboGen2 | Structural arrangements | B')
 def sheet(k):
  s=sqrt(k/200);scale=4 if k==200 else 6
  q=72/25.4*s/scale;X=lambda x:48+x*q;Y=lambda r:367-r*q
@@ -111,7 +118,7 @@ def sheet(k):
  def vd(x,a,b,t):
   for z in [a,b]:ln(x-7,z,x+7,z,ink)
   ln(x,a,x,b,ink);pdf.saveState();pdf.translate(x,842-(a+b)/2);pdf.rotate(90);
-  pdf.setFillColor(C(ink));pdf.setFont('B',10);pdf.drawCentredString(0,5,t);pdf.restoreState()
+  pdf.setFillColor(C(ink));pdf.setFont('B',10);pdf.drawCentredString(0,5,t.replace('HEIGHT','YÜKSEKLİK').replace('.',',') if active else t);pdf.restoreState()
  box(0,0,1191,52,deep);tx(30,34,f'TG{k}    /    Longitudinal section and installation envelope',19,'R',white)
  tx(1160,33,'STRUCTURES     /     GENERAL ARRANGEMENT     •     B',11,'M',mint,1)
  for a in (0,1095):ln(X(a),74,X(a),Y(0))

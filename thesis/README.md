@@ -1,3 +1,9 @@
+# Cilt I · Çevrim ve aerodinamik tasarım
+
+[İngilizce özgün tez](TurboGen2_Thesis.pdf) · [İki cilt için Türkçe kılavuz](../README.md) · [Cilt II Türkçe](../structural/TurboGen2_Structural_Thesis_TR.pdf) · [Birleşik PDF](../TurboGen2_Cilt_I_II.pdf)
+
+Bu cilt, iki türbogeneratörün çevrim eşleştirmesini, kompresör çarkı ve difüzör seçimini, türbin soğutmasını ve elektrik yükü değişimlerini inceler. Sayfa 3’teki içindekiler bağlantılarıyla bölümlere geçebilirsiniz. İkinci ciltte aynı çalışma noktalarından mekanik yükler elde edilir.
+
 # Reviewed engineering thesis
 
 [Open the thesis](TurboGen2_Thesis.pdf) and use the linked contents on page 3. Appendix A records the simulated jury questions and revisions. This edition has no external examiner or institutional endorsement.

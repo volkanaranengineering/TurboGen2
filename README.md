@@ -1,5 +1,18 @@
 # TurboGen2
 
+## Volume II · Structural concept and preliminary sizing
+
+**[Reviewed structural thesis · 24 pages](structural/TurboGen2_Structural_Thesis.pdf)** · [Dimensioned A3 drawings for both machines](structural/TurboGen2_Structural_Drawings.pdf) · [Calculation files](structural/)
+
+Volume II takes the operating points and wheel geometry from the aerodynamic study below and sizes the rotating train, cases, supports and permanent-magnet alternator installation. A comparison with small shaft engines and a bleed APU helps interpret the component mass budget. Appendix A records the simulated jury review and revisions.
+
+| Concept | Estimated dry mass | Length × width × height | Sizing torque |
+|---|---:|---:|---:|
+| TG200 · 400 V | 120.4 kg | 1,095 × 474 × 694 mm | 197 N m |
+| TG400 · 800 V | 293.5 kg | 1,549 × 670 × 981 mm | 558 N m |
+
+The larger engine assembly exceeds its two-engine reference estimate by about 52 kg. The study retains the component estimate pending a redesign. Blade life, containment, rotor response and hot clearances require further validation. These are conceptual layouts.
+
 ## Matching two single-shaft turbogenerators across altitude
 
 **[Read the illustrated engineering thesis · 28 pages](thesis/TurboGen2_Thesis.pdf)** · [Audit and source files](thesis/) · [Reproduce the simulation workflow](refined/TurboGen2_Tutorial.pdf)

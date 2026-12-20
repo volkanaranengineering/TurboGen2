@@ -1,5 +1,5 @@
 """Build the reviewed manuscript from the pinned project data on Windows."""
-from review import *
+from dynamics import *
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor as C
 from reportlab.lib.utils import simpleSplit
@@ -83,7 +83,7 @@ def start(title,kicker):
  tx(46,36,'TURBOGEN2   /   '+cat.upper(),9,'B',teal);tx(549,36,'TG200    +    TG400',9,'M',gray,1);ln(46,48,549,48)
  tx(46,83,kicker.upper(),9.5,'M',rust)
  tx(46,121,title,min(24,501/fm.stringWidth(title,'R',1)),'R')
- ln(46,792,549,792);tx(46,811,'ENGINEERING THESIS      /      REVIEWED EDITION                                          VOL II    REV B',8.4,'M',gray)
+ ln(46,792,549,792);tx(46,811,'ENGINEERING THESIS      /      REVIEWED EDITION                                          VOL II    REV C',8.4,'M',gray)
  tx(549,812,f'{page:02}',11,'B',ink,1)
 def body(y,*items):
  for item in items:
@@ -177,7 +177,7 @@ def sheet(k):
  box(929,720,233,99,deep);tx(945,748,f'TG{k}–GA–02     /     B',16,'B',white);tx(945,776,f'A3     •     1:{scale} nominal     •     mm',12,'B',mint);tx(945,800,'TURBOGEN2      /      VOLUME II',10,'M',white)
 for k in (200,400):sheet(k);pdf.showPage()
 pdf.save();pdf=book
-chap=[(2,'Abstract and guide'),(3,'1   Research question'),(4,'2   Benchmark evidence'),(6,'3   Concept and interfaces'),(8,'4   Mass properties'),(11,'5   Rotating structures'),(15,'6   Shaft and bearings'),(17,'7   Stationary structures'),(19,'8   Integration and decisions'),(21,'A   Simulated jury review'),(22,'B   Verification'),(23,'C   Sources and reproduction'),(24,'D   Material inventory')]
+chap=[(2,'Abstract and guide'),(3,'1   Research question'),(4,'2   Benchmark evidence'),(6,'3   Concept and interfaces'),(8,'4   Mass properties'),(11,'5   Rotating structures'),(15,'6   Shaft and bearings'),(17,'7   Stationary structures'),(19,'8   Integration and decisions'),(21,'A   Simulated jury review'),(22,'B   Verification'),(23,'C   Sources and reproduction'),(24,'D   Material inventory'),(25,'E   Structural and rotor review')]
 def pair(y,rows,src=out):
  return table(y,['Quantity','TG200','TG400'],[[t]+[format(r[key],fmt) for r in src] for t,key,fmt in rows],[249,127,127])
 start('','')
@@ -193,13 +193,13 @@ for j in range(31):
  poly([(164+r*cos(t+a),520+r*sin(t+a)) for r,a in [(60,0),(114,.12),(115,.18),(60,.14)]],gold)
 dot(164,520,63,rust);dot(164,520,51,deep);dot(164,520,32,rust)
 tx(46,745,'200 kW   /   400 V                       400 kW   /   800 V',17,'B',white)
-tx(46,787,'CONCEPT STUDY    •    REVISION B    /    INTERNAL TECHNICAL REVIEW',10,'M',mint)
+tx(46,787,'CONCEPT STUDY    •    REVISION C    /    INTERNAL TECHNICAL REVIEW',10,'M',mint)
 start('Abstract','Study outcome   /   conceptual design')
 y=body(159,'A single-shaft turbogenerator must carry the torque that drives its compressor as well as the torque sold as electrical power. This study converts the operating points of Volume I into loads, then asks which structural choices survive a first check of mass, stress and running clearance.',
 'The proposed assembly joins solid-centre titanium and nickel-alloy wheels to hollow shaft segments. A flexible link drives a separately supported permanent-magnet alternator (PMA). The larger assembly doubles electrical power but multiplies estimated dry mass by 2.44. Its hot section and alternator grow almost in proportion to volume.')
 y=pair(y+2,[('Dry package / kg','dry_kg','.1f'),('Arithmetic sensitivity / ± kg','band_kg','.1f'),('Axial centre from front / mm','cg_mm','.0f'),('Design torque / N m','design_torque','.1f')])
-body(y+30,'#Reading guide','01   Question and scope  ·  3          02   Engine and alloy evidence  ·  4–5\n'.strip(),'03   Installation and interfaces  ·  6–7          04   Mass estimate  ·  8–10','05   Wheels and clearances  ·  11–14          06   Shaft dynamics  ·  15–16','07   Cases and supports  ·  17–18          08   Decisions and next tests  ·  19–20','A   Review  ·  21          B   Numerical checks  ·  22          C   Sources  ·  23     D   Materials  ·  24')
-panel(699,'Design status','The drawings support packaging studies. Blade fatigue, joint preload, rotor response, containment and actual metal temperatures remain unresolved. No hardware has been qualified.')
+body(y+30,'#Reading guide','01   Question and scope  ·  3          02   Engine and alloy evidence  ·  4–5\n'.strip(),'03   Installation and interfaces  ·  6–7          04   Mass estimate  ·  8–10','05   Wheels and clearances  ·  11–14          06   Shaft dynamics  ·  15–16','07   Cases and supports  ·  17–18          08   Decisions and next tests  ·  19–20','A   Review  ·  21          B   Numerical checks  ·  22          C   Sources  ·  23     D   Materials  ·  24','E   Revision C  ·  25–30     Bore stress, whirl, unbalance and torsion')
+panel(699,'Design status','The drawings support packaging studies. Blade fatigue, joint preload, rotor response, containment and actual metal temperatures remain unresolved. At resonance the low-damping model exceeds the cold gap under a sustained 1 g mm input (p. 28).')
 start('From cycle output to structural loads','01   /   Introduction')
 body(158,'At altitude the machine must keep producing rated DC power as air density falls. At sea level a high compressor flow can make the turbine transmit more torque despite lower shaft speed. A design based only on the electrical nameplate can miss this condition.')
 for j,(title,note) in enumerate([('Recover the operating envelope','Read 105 steady points and six trajectories per rating.'),('Choose the load path','Locate bearings, define the shaft joints and reserve service space.'),('Build up mass and inertia','Check the engine boundary against two shaft engines and an APU.'),('Test alternatives','Vary bore, taper, support stiffness and thermal expansion.'),('Revise the concept','Return the selected geometry to the drawings and list open tests.')]):
@@ -235,7 +235,7 @@ panel(698,'Evidence boundary','TIMET [6] supplies the titanium density. Remainin
 start('A serviceable single-speed train','03.1   /   Installation concept')
 pdf.saveState();pdf.translate(24,842-148-.46*842);pdf.scale(.46,.46);sheet(200);pdf.restoreState()
 body(559,'A front alternator module withdraws axially after uncoupling. Air enters behind the PMA and turns into the impeller. The diffuser feeds an annular burner around the shaft tunnel. Three axial stages return power to the compressor and the PMA. The aft support sits upstream of the exhaust annulus.',
-'The coupled rotors run at one speed. Two bearing pairs let the hot assembly expand independently of the electric module. The flexible element must accommodate offset and axial growth while keeping the torque path continuous.')
+'The coupled rotors share a mean speed. Two bearing pairs let the hot assembly expand independently of the electric module. The flexible element must accommodate offset and axial growth while keeping the torque path continuous.')
 cap(749,'Figure 3.1   Reduced TG200 arrangement. The separate A3 drawing set gives both machines at larger scale.')
 start('Station schedule and radial stack','03.2   /   Interface control')
 y=table(151,['Dimension / mm','TG200','TG400','Function'],[[n,f'{v:.1f}',f'{v*sqrt(2):.1f}',t] for n,v,t in [
@@ -282,7 +282,7 @@ for j,(a,b,col,label) in enumerate([(44,10,teal,'Impeller   /   44 → 10 mm'),(
 body(439,'Two-node elements interpolate radial displacement u. Strains are du/dr and u/r. Plane stress uses the elastic matrix below. The model subtracts free thermal strain αΔT in each direction and integrates stiffness and applied force with two Gauss points per element.',
 '=D = E / (1 − ν²) [1, ν ; ν, 1]      dV = 2π r h dr',
 'At the centre u = 0. The bored variant leaves its inner edge free. A distributed 13% impeller mass increment adds centrifugal force without stiffness. Each turbine receives total scalar rim pull mblades rCG ω². The imposed edge gradients are 80 K for titanium and 140 K for 718.')
-panel(698,'What the mesh resolves','The 160-element model resolves a smooth web. It omits blade slots, shoulder contact, 3D hub constraint, shaft preload and local gas bending. Nominal thicknesses shown above multiply by s. The profiles use normalised radii.')
+panel(698,'Limits of plane stress','Centre thickness / radius is 0.41 for C and 0.32–0.41 for R1–R3. These thick hubs warrant a 2D axisymmetric solid model. Plane stress omits axial constraint, slots and contact. Scale the illustrated thicknesses by s.')
 start('The bore determines the peak stress','05.2   /   Alternative wheel architecture')
 series=[]
 for label,c in [('spin',blue),('warm',teal),('bored',rust)]:
@@ -291,7 +291,7 @@ legend(158,[('R1 spin only',blue),('R1 warm solid',teal),('R1 warm bored',rust)]
 plot(179,172,series,0,1,0,1000,[0,.2,.4,.6,.8,1],range(0,1001,200),'Radius / web radius      •      vertical axis in MPa, von Mises')
 y=table(404,['Wheel','Spin','Warm','Warm 110%','Warm bored','Rim mm¹'],[[n,*[f"{one(checks,200,row=n,case=t)['peak_MPa']:.1f}" for t in ['spin','warm','speed110','bored']],f"{one(checks,200,row=n,case='warm')['rim_mm']:.3f}"] for n in ['C','R1','R2','R3']],[77,72,78,92,98,86],23,[1])
 cap(y+17,'¹ TG200 displacement at nominal speed including the radial gradient. Multiply by √2 for TG400. Stress in MPa is common to both because ωR, shape ratios and gradients are invariant.')
-body(585,'R1 reaches 977 MPa at the free bore, against 471 MPa near the solid centre. Even the bored compressor exceeds its 600 MPa comparison line. Retaining a solid centre removes that boundary condition and transfers the design challenge to the end faces.')
+body(585,'R1 reaches 990 MPa at the free bore, against 471 MPa near the solid centre. Even the bored compressor exceeds its 600 MPa comparison line. Retaining a solid centre removes that boundary condition and transfers the design challenge to the end faces.')
 panel(698,'Architecture decision','Adopt solid wheel centres and short piloted torque joints. A face connection must next demonstrate preload retention, fretting resistance and manageable local stresses. The smooth solid web is an optimistic representation of that interface.')
 start('Redistributing the last blade row','05.3   /   A constant-mass iteration')
 y=body(158,'Keep 31 rotating blades per stage, 22s mm axial chord and 11.5% of swept annular volume as metal. The stationary row uses 34 vanes, 20s mm chord and 14% fill. A linear area law gives each blade root area A and tip area λA for span L. Integrate in 500 strips.',
@@ -305,7 +305,7 @@ start('Budgeting the cold tip gaps','05.4   /   Differential growth')
 y=body(155,'The wheel calculation already includes the radial temperature gradient. Add uniform hub growth, then blade expansion and elastic stretch. Subtract the expansion of the stationary insert. Positive closure consumes clearance.',
 '=closure = uFE + α(R ΔThub + L ΔTblade − Rtip ΔTcase) + σroot L/E')
 y=table(y,['Stage','Closure','Cold gap','Warm gap','Adverse','Insert ID'],[[str(r['kW'])+' / '+r['row'],*[f'{r[t]:.3f}' for t in ['closure','cold','run','adverse','insert_ID']]] for r in gaps],[85,80,80,80,80,98],23,[0,3,4,7])
-cap(y+17,'All entries in mm. Insert ID is the cold diameter at the rotor tip. These are analytical targets. The number of decimals makes small differences visible and carries no tolerance commitment.')
+cap(y+17,'All entries in mm. Insert ID is the cold diameter at the rotor tip. These are analytical targets. These static values exclude rotor orbit and thermal lag. See page 28.')
 body(y+72,'Use matched materials with α = 9 or 14 µm/(m K) for Ti or 718. Compressor hub and case rises are 80 and 100 K. Turbine hub and case each rise 300 K, with 500 K mean blade rise. Applying root stress over the full span overestimates elastic stretch for a blade whose stress falls outward.',
 'Target 0.30s mm compressor and 0.35s mm turbine running gaps. The adverse case uses 110% speed, a 50 K cooler housing and 0.08s mm accumulated eccentricity. The smallest remaining TG200 gap is 0.139 mm.')
 panel(698,'Integration change','Recess the diffuser entry to clear the cold impeller. Machine segmented shroud inserts inside the 255s mm carrier bore. Confirm thermal lag, whirl amplitude, casing ovality and tip sweep before fixing clearance or map efficiency.')
@@ -315,12 +315,12 @@ y=pair(y,[('Peak sampled speed / rpm','peak_rpm',',.0f'),('Largest sampled gross
 body(y+30,'=τ = 16T / [πD³(1 − (d/D)⁴)]       σeq = √(σbend² + 3τ²)',
 'Use 38/20 and 53.74/28.28 mm OD/ID tubes, leaving room for bearing seats. Apply transverse 6 g loads at the four wheel centres on simple supports. Peak bending uses the largest section moment and the hollow section modulus. This excludes unbalance, self-weight of tubes, gyro loads and joint notches.')
 panel(698,'Face connection proposal','Eight face dogs on a 27s mm radius inside a 64s mm pilot flange. With only four carrying load and 6s × 6s mm effective faces, average contact pressure is about 51 MPa. Reserve peripheral clamping hardware within fittings. Preload and pull-off remain open.')
-start('Passing through two bending modes','06.2   /   Linear rotor sensitivity')
-y=body(156,'Each rotor uses a one-plane Euler–Bernoulli beam with consistent mass and two equal support springs. Core wheel masses replace the shaft mass inside their webs. The PMA rotating stack acts at midspan. Solve Kφ = ω²Mφ and express each natural frequency as equivalent synchronous rpm.')
+start('Stationary frequencies as a baseline','06.2   /   Linear rotor sensitivity')
+y=body(156,'Each rotor uses a one-plane Euler–Bernoulli beam with consistent mass and two equal support springs. Core wheel masses replace the shaft mass inside their webs. The PMA rotating stack acts at midspan. Solve Kφ = ω²Mφ and convert frequency from Hz to cycles per minute.')
 y=table(y,['Unit / shaft','k MN/m','Mode 1','Mode 2','Mode 3'],[[f"{r['kW']}   {r['system']}",f"{r['stiffness']/1e6:.0f}",*[f"{r['rpm'+str(i)]:,.0f}" for i in range(1,4)]] for r in modes if r['mesh']==48 and (r['kW']==200 or r['system']=='Straight')],[142,77,92,94,98],20,[3,4,5,9,10,11])
-body(y+28,'Compare the second mode with the lowest steady speed of 40,500 rpm for TG200. At the stiffest support the 60/38 mm stepped midsection places mode two 10.7% below that edge. A straight shaft gives 23.7% separation and saves 1.38 kg before fittings. It meets a provisional 15% separation objective in this model.',
-'The TG400 support rates scale by √2. Its PMA first mode lies near 17,000–19,500 rpm, below 28,638 rpm at the low steady edge. Spin-up crosses both low core modes and the first PMA mode.')
-panel(698,'No critical-speed clearance granted','The calculation omits gyroscopic splitting, damping, cross-coupling, real end masses and flexible housings. Require a coupled Campbell diagram and forced-response run-up with measured support coefficients before selecting dwell restrictions.')
+body(y+28,'These are zero-spin frequency estimates. They omit disc tilt inertia, shaft overhangs and gyroscopic moments. The earlier comparison of 30,894 and 36,155 cycles/min with 40,500 rpm therefore describes a stationary frequency ratio. It cannot establish a critical-speed margin.',
+'Appendix E replaces that inference with forward whirl crossings. The closest lower crossings for the straight and stepped cores across the three support rates are 30,754 and 35,127 rpm. The straight tube remains the lighter candidate and saves 1.38 kg before fittings.')
+panel(698,'Scope of the update','Use pages 26–29 for speed-dependent results. Both shafts cross resonances on the way to the operating range. The forced-response calculation makes the potential consequence of sustained excitation explicit.')
 start('Pressure shell and thrust balance','07.1   /   Static pressure loads')
 y=body(155,'Estimate the burner differential at each steady point as ambient pressure times compressor pressure ratio minus ambient pressure. Interpolate ambient pressure at 5,000 ft intervals. The maximum differential is 0.336 MPa. A chosen factor of 1.5 sets a 0.504 MPa screening pressure.',
 '=σhoop = p Dmean / (2t)        Fend = p π ID² / 4')
@@ -352,7 +352,7 @@ body(402,'Use a 4s mm nickel sleeve around 5s mm magnet segments. A thin-ring es
 panel(698,'Packaging consequence','Keep the liquid jacket and local cooler allowance. Check winding, magnet and coolant temperatures during hot restart. Heat rejection to the vehicle and actual pumping power are outside the dry-package estimate.')
 start('Which decisions survive review?','08.2   /   Synthesis and next experiments')
 y=table(154,['Choice','Evidence driving revision','Remaining decision'],[
-['Solid web','R1 bore peak 977 → 471 MPa','Face joint and preload'],
+['Solid web','R1 bore peak 990 → 471 MPa','Face joint and preload'],
 ['R3 taper 0.20','Nominal root stress falls 13%','Cooling and vibration'],
 ['Straight shaft','Second mode farther from band','Run-up response'],
 ['Separate PMA bearings','204s mm support span','Alignment and oil feed'],
@@ -361,9 +361,9 @@ y=table(154,['Choice','Evidence driving revision','Remaining decision'],[
 body(y+31,'#Priority 1   Establish a rotating assembly','Model the wheel faces, clamping features, blade roots and sleeve interference together with measured material curves. Apply hot starts, shutdowns and loss of load. Resolve bolt access, stress at discontinuities and minimum residual contact. Reject geometries that open, slip or accumulate unacceptable strain.',
 '#Priority 2   Close the dynamic loop','Return the new inertias and clearances to the cycle and controller studies. Compare transient speeds with a damped rotor model. A rig programme should measure shaft orbits, running gaps and bearing temperatures against predeclared limits.',
 '#Priority 3   Challenge the large package','For TG400, reducing the PMA by 10% saves 7.1 kg before fittings. Cutting the exhaust group by 20% saves 3.9 kg. Even together these changes would recover only a fraction of the reference discrepancy.')
-panel(698,'Conclusion','The concept supports layout, supplier discussions and further analysis. The strongest result is the relative ranking of alternatives. No absolute safe speed, certified mass, fatigue life or fragment containment capacity follows from this work.')
+panel(698,'Conclusion','The concept supports layout, supplier discussions and further analysis. The low-damping dwell calculation challenges clearance at the first critical speed (p. 28). No absolute safe speed, certified mass, fatigue life or fragment containment capacity follows from this work.')
 start('Objections and corrections','Appendix A   /   Internal examination')
-body(156,'This is a simulated thesis examination performed during preparation. The questions below test the first calculation pass and record the changes made in Revision B. No independent jury or approval body participated.')
+body(156,'This is a simulated thesis examination performed during preparation. The questions below test the first calculation pass and record the changes made in Revision B. Appendix E records the Revision C reassessment. No independent jury or approval body participated.')
 for j,(t,st) in enumerate([
 ('01   Is the APU a valid power reference?','Removed bleed-producing equipment from the interpolation. Added the shaft-power boundary, the alternative TS100 mass and the full TG400 discrepancy on page 4.'),
 ('02   Can a shaft pass through a solid stress model?','Compared a free bore explicitly. Replaced the through shaft by short segments and allocated pilot faces. The flanges remain a source of unmodelled local stress.'),
@@ -392,7 +392,7 @@ links=[
 ('TurboGen2   /   Repository state before Volume II, 5b96126','https://github.com/volkanaranengineering/TurboGen2/tree/5b96126177b4b9cfc6c18bf1d6b04e7a3852e2da')]
 for j,(t,url) in enumerate(links):
  y=162+j*30;tx(46,y,f'[{j+1}]',10,'M',gray);tx(78,y,t,11,'B',teal);ln(78,y+7,549,y+7);pdf.linkURL(url,(46,842-y-5,549,842-y+13))
-body(427,'#Build the records','From structural/ run python review.py for the calculations or python make.py for both PDFs and all tables. The build uses NumPy, ReportLab, and the Windows fonts Calibri, Georgia and Consolas.',
+body(427,'#Build the records','From structural/ run python dynamics.py for the calculations or python make.py for both PDFs and all tables. The build uses NumPy, ReportLab, and the Windows fonts Calibri, Georgia and Consolas.',
 'Inputs under final/TG*/design.json provide the original speed, electrical reference and exit area. mechanical/components.csv supplies purchased equipment from final layout B. Under refined/TG*, compressor.csv and rows.csv define wheel interfaces. envelope.csv and the six time histories provide loads.',
 'The CSV outputs retain full numerical precision. Geometry is in millimetres, pressures and stresses in MPa unless stated, masses in kilograms and inertias in kg m². Rounded narrative comparisons apply to this revision.')
 panel(698,'Companion drawing set','TurboGen2_Structural_Drawings.pdf contains two A3 sheets. Use stations.csv for axial positions and mass.csv for part envelopes. Clearance targets are listed separately in clearance.csv.')
@@ -409,4 +409,69 @@ body(y+73,'#What to weigh first','The nickel-alloy allocation increases from 26.
 'The mixed category includes electronics and cooling equipment. Supplier drawings and weighing a representative assembly will provide a stronger check on this category than changing alloy density.')
 panel(698,'Accounting rule','Bearing mass represents an assembly. Purchased mixed items remain unallocated by alloy. The ledger preserves that uncertainty instead of treating every kilogram as structural metal.')
 assert page==24
+
+start('Recovering the free-bore stress','E.1   /   Structural mechanics correction')
+y=body(155,'The former peak was the stress at the first element midpoint. The free surface lies closer to the axis, where hoop stress rises rapidly. At bore radius a the radial traction vanishes. Plane stress then gives the boundary hoop stress directly from the nodal displacement.',
+'=σθ(a) = E [u(a)/a − α ΔT(a)]       σr(a) = 0',
+'For a uniform spinning annulus with two free edges, radial equilibrium and strain compatibility give σθ(a) = ρω²[(3 + ν)R² + (1 − ν)a²]/4. Applying this independent check at the same radius isolates the sampling error.')
+y=table(y,['Uniform test','Elements','Exact MPa','Midpoint','Edge MPa','Edge error %'],[[r['row'],r['n'],*[f"{r[q]:.4f}" for q in ['bore_exact','first_hoop','edge_MPa','edge_error_pct']]] for r in select(verification,200)],[98,65,83,82,81,94],23,[1,4])
+body(y+30,'#Consequences for the tapered wheels','At 160 elements the uniform titanium midpoint is low by 1.44%. Boundary recovery reduces that error to 0.0065%. For the actual warm profiles the correction raises C from 770 to 787 MPa and R1 from 977 to 990 MPa. The graph on page 12 samples the interior. Its table now includes the edge.',
+'For a stationary uniform solid disc with a quadratic 100 K rise, the exact hoop field is Eα(100 K)[1 − 3(r/R)²]/4. Both 160-element tests agree within 0.009 MPa. This verifies the gradient implementation under prescribed temperatures.')
+panel(698,'One limit remains decisive','The free hole is an alternative geometry. A clamped bore, joint face or blade slot imposes different tractions. Resolve the local 3D stress history and the through-thickness field before comparing service life.')
+start('Rebuilding the lateral model','E.2   /   Formulation and independent checks')
+body(154,'Use two identical bending planes with isotropic supports and a positive forward spin Ω. A circular coordinate combines the planes. The forward harmonic convention is exp(iωt). The real gyroscopic coefficient G contains polar inertias on rotation coordinates. Its real two-plane counterpart is skew-symmetric.',
+'=[K − ω²M + ΩωG + iωC] q = f       f = U Ω² e  at  ω = Ω',
+'K includes the two support springs. M includes translations and diametral inertia. C uses equal direct dashpots. For undamped synchronous motion solve Kq = Ω²(M − G)q by factoring K and retaining positive inverse squared speeds. Negative whirl roots give the backward branches in magnitude.',
+'#Geometry and mass accounting','Each shaft extends beyond both supports. The core runs from x = 302s to 890s mm and the PMA from 0 to 290s. Split coupling mass equally between adjacent ends. The offset of each half from the model node is neglected. Bearing centres remain at the drawn stations.',
+'The elements use shear-flexible stiffness with shear factor 0.8, E = 200 GPa and ν = 0.30. Translation and rotation use linear consistent inertia. Replace the shaft mass inside each wheel with its web and blades. Approximate transverse inertia as Jp/2 + mL²/12 using centre thickness or stack length.',
+'#Numerical checks','Refining 24 to 48 nominal divisions changes the first two forward crossings by less than 0.062%. Sixteen stationary modes reproduce those full-system crossings within 0.001%. The solver also checks zero-spin degeneracy and the analytical roots of an isolated gyroscopic tilt oscillator.')
+panel(698,'Model boundary','The core and PMA share speed but remain laterally independent. A common housing, flexible face joints, fluid-film cross terms and distributed PMA stack stiffness may change the result. Isotropic damping cannot demonstrate stability of the actual machine.')
+start('Where the forward branches cross 1×','E.3   /   Campbell diagram and speed separation')
+legend(153,[('Forward 1, 2',teal),('Backward 1, 2',blue),('1× excitation',rust)])
+curves=[([(r['rpm']/1000,r[key]/1000) for r in select(camp,200,shaft='Straight')],c,1.8) for key,c in [('F1',teal),('F2',teal),('B1',blue),('B2',blue)]]
+plot(175,175,curves+[([(0,0),(54,54)],rust,1.4)],0,54,0,55,[0,10,20,30,40.5,45,54],[0,10,20,30,40,50],'TG200 straight core   /   spin in krpm   •   whirl in thousands of cycles per minute')
+cap(404,'The two forward intersections occur at 10,021 and 30,134 rpm with 300 MN/m per bearing. Backward lines show frequency magnitude. The synchronous force rotates forward. The operating range spans 40.5 to 45 krpm.')
+y=table(445,['Machine and shaft','F1 rpm','F2 rpm','F3 rpm','Below band¹'],[[str(r['kW'])+'   '+r['shaft'],*[f"{r[t]:,.0f}" for t in ['f1','f2','f3']],f"{100*(1-(r['f1'] if r['shaft']=='PMA' else r['f2'])/(.9*r['N'])):.1f}%"] for r in cross if r['base']==300],[161,80,80,80,102],22,[0,3])
+cap(y+18,'¹ At 300s MN/m per bearing, separation = (lower operating speed − nearest lower forward crossing) / lower operating speed. Values above maximum speed are mathematical roots. No overspeed operation is proposed.')
+panel(698,'Support sensitivity','At 100s to 600s MN/m the smallest lower-side separation is 24.1% for the straight core and 13.3% for the stepped core. The previous 15% objective is a project preference. A response criterion requires measured damping and unbalance.')
+start('A clearance challenge at resonance','E.4   /   Synchronous forced response')
+y=body(154,'Place 1 g mm of unbalance (10⁻⁶ kg m) at the impeller or at the PMA stack centre. Use bearing stiffness 300s MN/m and direct damping 500s or 2,000s N s/m per support. These are deliberately varied inputs. The output is peak radial displacement at the forcing station relative to a rigid foundation.')
+rows=[]
+for k in (200,400):
+ for kind,case in [('Straight','F1'),('Straight','F2'),('PMA','F1')]:
+  q=select(response,k,shaft=kind,base=300,case=case)
+  band=select(response,k,shaft=kind,base=300,case='band')
+  rows.append([f'{k}   {kind}   {case}',f"{q[0]['rpm']:,.0f}",*[f"{r['source_um']:.1f}" for r in q],f"{max(r['source_um'] for r in band):.3f}"])
+y=table(y,['Dwell case','Speed rpm','Low c, µm','High c, µm','Band max µm'],rows,[149,78,87,89,100],24,[0,3])
+cap(y+17,'Band maximum spans both damping choices and 101 speeds from 90 to 100% of nominal. Dwell entries use the full equations at the undamped crossing. They do not locate a damped peak or simulate passage through it.')
+body(y+73,'#An explicit falsification test','At 10,021 rpm, 809 µm exceeds the TG200 compressor cold radial gap of 471 µm. With four times the damping the response falls to 202 µm. For the low-damping model the linear cold-gap intersection is 471/809 ≈ 0.58 g mm. Contact would invalidate the linear calculation.',
+'The cold gap is only a reference. A physical rub check must combine rotor and shroud motion, thermal closure at that instant and phase-dependent runout. The adverse 110% clearance belongs to a different speed. It cannot be subtracted directly from this resonance result.')
+panel(698,'Engineering disposition','Keep startup clearance open. Obtain support coefficients and measured residual unbalance, then integrate the actual speed ramp through both crossings. Compare relative orbits and bearing loads with transient limits. Do not infer a permitted dwell time.')
+start('Torsion across the flexible coupling','E.5   /   Two-inertia sensitivity')
+y=body(156,'Treat the core and alternator as two rigid inertias joined by an equivalent torsional spring. Each side receives half the coupling inertia from a uniform annular approximation. Common rotation has zero elastic frequency. Relative twist has one finite natural frequency.',
+'=Jred = Jc Jp / (Jc + Jp)          f = √(Kt / Jred) / (2π)')
+ln(132,329,465,329,gray,6)
+for x,w,n in [(133,62,'Core'),(463,36,'PMA')]:
+ box(x-w/2,289,w,80,teal);tx(x,333,n,12,'B',white,.5)
+box(199,295,192,62,white)
+for j in range(12):ln(199+j*16,329+(-1)**j*10,215+j*16,329-(-1)**j*10,rust,2)
+tx(295,303,'Equivalent stiffness Kt',10,'B',rust,.5)
+y=table(393,['Unit','Reduced J, kg m²','Kt, kN m/rad','Twist mode, Hz'],[[r['kW'],f"{r['Jred']:.6f}",f"{r['K_Nm_rad']/1000:.2f}",f"{r['Hz']:.1f}"] for r in torsion],[85,139,143,136],22,[1,4])
+body(y+28,'Stiffness varies as s³ in these illustrative cases. A once-per-revolution torque harmonic would coincide with the twist mode inside the steady band for effective stiffness of 113–139 kN m/rad on TG200 or 317–392 on TG400. A second-order excitation would shift those stiffness intervals up by a factor of four.')
+panel(698,'Interpret the excitation separately','Lateral mass unbalance does not by itself define a torsional forcing spectrum. Measure coupling stiffness and loss, include shaft compliance and obtain generator torque harmonics, electrical faults and controller dynamics before sizing the coupling for fatigue.')
+start('Academic review and disposition','E.6   /   Revision C   •   Internal technical assessment')
+y=body(154,'The design remains a plausible starting point for further analysis. The revised evidence supports a choice between candidate geometries. It cannot establish service life, burst margin, a safe startup schedule or approval for manufacture.')
+y=table(y,['Question','Revision C finding','Disposition'],[
+['Bore sampling','R1 edge rises by 13.7 MPa','Corrected on p. 12'],
+['Thermal implementation','Closed-form gradient check','Physics still assumed'],
+['Shaft choice','Forward crossings favour straight','Provisional'],
+['Unbalance at dwell','Response can exceed cold gap','Startup unresolved'],
+['Twist resonance','Strong stiffness dependence','Measure joint data'],
+['Material strength','Single typical forging datum','No life margin']],[147,208,148],26)
+body(y+29,'#What an independent examination should require','Define mission cycles and part-specific metal histories. Extract multiaxial stress and strain ranges at fillets, cooling holes and face joints. Evaluate fatigue, creep and overspeed separately with product-form data. The 764 MPa line and the 1.35 blade factor are sensitivity inputs only.',
+'For dynamics, compare model frequencies with a suspended-rotor test and support transfer functions. Validate orbits during controlled acceleration. The largest reduced versus full source-amplitude discrepancy at the checked speeds is below 0.32%. This bounds a numerical approximation only.')
+for i,(t,url) in enumerate([('NPTEL   /   Rotordynamics, module 10   •   Campbell crossings and shaft elements','https://archive.nptel.ac.in/content/storage2/courses/112103024/module10/lec2/5.html'),('NPTEL   /   Rotordynamics, module 2   •   Synchronous forcing and whirl','https://archive.nptel.ac.in/content/storage2/courses/112103024/module2/lec2/1.html')]):
+ y=635+22*i;tx(46,y,t,10,'B',teal);pdf.linkURL(url,(46,842-y-4,545,842-y+11))
+panel(698,'Reproduction and scope','Run dynamics.py for the numerical checks and make.py for the full thesis. Appendix E supersedes the stationary speed interpretation in Revision B. The B drawings and mass ledger remain the geometric reference. This review is internal.')
+assert page==30
 finish()

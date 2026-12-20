@@ -2,9 +2,9 @@
 
 ## Volume II · Structural concept and preliminary sizing
 
-**[Reviewed structural thesis · 24 pages](structural/TurboGen2_Structural_Thesis.pdf)** · [Dimensioned A3 drawings for both machines](structural/TurboGen2_Structural_Drawings.pdf) · [Calculation files](structural/)
+**[Structural thesis · Revision C · 30 pages](structural/TurboGen2_Structural_Thesis.pdf)** · [Dimensioned A3 drawings for both machines](structural/TurboGen2_Structural_Drawings.pdf) · [Calculation files](structural/)
 
-Volume II takes the operating points and wheel geometry from the aerodynamic study below and sizes the rotating train, cases, supports and permanent-magnet alternator installation. A comparison with small shaft engines and a bleed APU helps interpret the component mass budget. Appendix A records the simulated jury review and revisions.
+Volume II takes the operating points and wheel geometry from the aerodynamic study below and sizes the rotating train, cases, supports and permanent-magnet alternator installation. A comparison with small shaft engines and a bleed APU helps interpret the component mass budget. Appendix E (pp. 25–30) corrects the bore stresses and replaces the stationary frequency interpretation with a Campbell diagram, forward crossings, unbalance response and a torsional sensitivity study. Sustained excitation at the first TG200 crossing can exceed the cold gap in the assumed low-damping case. Actual startup clearance remains unresolved.
 
 | Concept | Estimated dry mass | Length × width × height | Sizing torque |
 |---|---:|---:|---:|

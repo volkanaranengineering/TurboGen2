@@ -9,7 +9,7 @@ def save(name,r):
  with open(name+'.csv','w',newline='') as f:
   w=csv.DictWriter(f,list(r[0]));w.writeheader();w.writerows(r)
 def ring(d,i,l,rho):return pi/4*(d*d-i*i)*l*rho*1e-9
-def disk(R,bore,h0,h1,rho,E,nu,alpha,w,delta,pull,extra,n):
+def disk(R,bore,h0,h1,rho,E,nu,alpha,w,delta,pull,extra,n,edge=None):
  # Axisymmetric plane stress with two Gauss points and radial DOF.
  x=np.linspace(bore,R,n+1);K=np.zeros((n+1,n+1));F=np.zeros(n+1)
  D=E/(1-nu**2)*np.array([[1,nu],[nu,1]])
@@ -26,6 +26,8 @@ def disk(R,bore,h0,h1,rho,E,nu,alpha,w,delta,pull,extra,n):
  F[-1]+=pull
  if bore==0:K[0,:]=0;K[:,0]=0;K[0,0]=1;F[0]=0
  u=np.linalg.solve(K,F);rc=(x[1:]+x[:-1])/2
+ if edge is not None and bore>0:
+  edge.append(E*(u[0]/bore-alpha*delta*(bore/R)**2)/1e6)
  eps=np.array([np.diff(u)/dx,(u[1:]+u[:-1])/(2*rc)])
  sr,st=D@(eps-alpha*delta*(rc/R)**2)/1e6
  vm=np.sqrt(sr*sr-sr*st+st*st)
@@ -109,9 +111,9 @@ for k in (200,400):
    vd=float(v['tip_mm']);vh=float(v['hub_mm'])
    add('Hot','Vane set '+str(i),'718',x-28,vd,vh,20*s,ring(vd,vh,20*s,ni)*.14,'34 vanes, 14% swept fill')
   for label,n,bore,ratio,dt in [('spin',160,0,1,0),('warm',160,0,1,grad),('speed110',160,0,1.1,grad),('bored',160,.019*s,1,grad),('coarse',80,0,1,grad),('fine',320,0,1,grad)]:
-   speed=w*ratio
-   m,J,u,z,sr,st,vm=disk(R,bore,h0*s/1000,h1*s/1000,rho,E,nu,alpha,speed,dt,mb*rc*speed**2,extra,n)
-   checks.append(dict(kW=k,row=name,case=label,rpm=speed*30/pi,deltaK=dt,bore_mm=bore*2000,peak_MPa=max(vm),peak_r_R=z[vm.argmax()],rim_mm=u,mass_kg=m,polar=J))
+   speed=w*ratio;edge=[]
+   m,J,u,z,sr,st,vm=disk(R,bore,h0*s/1000,h1*s/1000,rho,E,nu,alpha,speed,dt,mb*rc*speed**2,extra,n,edge)
+   checks.append(dict(kW=k,row=name,case=label,rpm=speed*30/pi,deltaK=dt,bore_mm=bore*2000,peak_MPa=max(max(vm),abs(edge[0]) if edge else 0),peak_r_R=bore/R if edge and abs(edge[0])>max(vm) else z[vm.argmax()],rim_mm=u,mass_kg=m,polar=J))
    if label=='warm':
     parts.append((x,m+mb,h0));Js+=J+jb
     add('Cold' if not i else 'Hot','Wheel '+name,'Ti64' if not i else '718',x,R*2000,0,h0*s,m,f'parabolic to {h1*s:.3f} mm, added fraction {extra}')

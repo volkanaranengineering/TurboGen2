@@ -1,0 +1,19 @@
+partdown 3
+part "Alternator bearing ring nuts, M64 x 0.75" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#5d666d"
+  made by machine
+  sketch nut0_plan on xz { outline = polygon([[41.500 mm, 26.000 mm], [45.500 mm, 26.000 mm], [45.500 mm, 32.000 mm], [41.500 mm, 32.000 mm]]) }
+  nut0 = revolve(nut0_plan, axis: x)
+  sketch spanner0_plan on yz(44.000 mm) { outline = spin(rect(5.000 mm, 5.000 mm, center: [27.000 mm, 0]), count: 4) }
+  spanner0 = cut(spanner0_plan, depth: 1.500 mm, from: -1.500 mm)
+  sketch nut1_plan on xz { outline = polygon([[222.500 mm, 26.000 mm], [226.500 mm, 26.000 mm], [226.500 mm, 32.000 mm], [222.500 mm, 32.000 mm]]) }
+  nut1 = revolve(nut1_plan, axis: x)
+  sketch spanner1_plan on yz(222.500 mm) { outline = spin(rect(5.000 mm, 5.000 mm, center: [27.000 mm, 0]), count: 4) }
+  spanner1 = cut(spanner1_plan, depth: 1.500 mm, from: -1.500 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

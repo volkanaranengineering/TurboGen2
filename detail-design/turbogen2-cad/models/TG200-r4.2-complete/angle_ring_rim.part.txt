@@ -1,0 +1,12 @@
+partdown 3
+part "Rotor angle magnet ring, rim" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#c2a06e"
+  made by machine
+  // Concept only: non-magnetic rim, 1 mm outside the magnets and 1 mm on each side
+  sketch rim_plan on xz { outline = polygon([[263.000 mm, 21.000 mm], [269.000 mm, 21.000 mm], [269.000 mm, 27.000 mm], [263.000 mm, 27.000 mm]]) }
+  rim = revolve(rim_plan, axis: x)
+  sketch magnet_room_plan on xz { outline = polygon([[264.000 mm, 22.000 mm], [268.000 mm, 22.000 mm], [268.000 mm, 26.000 mm], [264.000 mm, 26.000 mm]]) }
+  magnet_room = cut(magnet_room_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

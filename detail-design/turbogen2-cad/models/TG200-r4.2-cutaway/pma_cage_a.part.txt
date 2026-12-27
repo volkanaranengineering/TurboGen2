@@ -1,0 +1,21 @@
+partdown 3
+part "Rear alternator squirrel cage" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#c9a94a"
+  made by machine
+  // Bearing seat with race shoulder, damper land with feed groove, spring bars and flange
+  sketch cage_plan on xz { outline = polygon([[222.000 mm, 32.000 mm], [226.500 mm, 32.000 mm], [226.500 mm, 31.000 mm], [243.000 mm, 31.000 mm], [243.000 mm, 28.500 mm], [244.500 mm, 28.500 mm], [244.500 mm, 31.000 mm], [261.000 mm, 31.000 mm], [261.000 mm, 47.000 mm], [257.500 mm, 47.000 mm], [257.500 mm, 32.600 mm], [243.000 mm, 32.600 mm], [243.000 mm, 33.200 mm], [229.000 mm, 33.200 mm], [229.000 mm, 32.200 mm], [227.500 mm, 32.200 mm], [227.500 mm, 33.200 mm], [225.000 mm, 33.200 mm], [225.000 mm, 32.900 mm], [222.000 mm, 32.900 mm]]) }
+  cage = revolve(cage_plan, axis: x)
+  sketch slot_plan on xy(28.000 mm) { outline = rect(13.000 mm, 10.188 mm, center: [251.000 mm, 0], corner: 1.000 mm) }
+  slot_cut = cut(slot_plan, depth: 9.000 mm, from: -9.000 mm)
+  slots_all = spin(slot_cut, count: 16, about: x)
+  // 16 spring bars, 2.3 wide and 1.6 thick
+  sketch seat_plan on xy { outline = polygon([[256.000 mm, 41.000 mm], [261.000 mm, 41.000 mm], [261.000 mm, 45.000 mm], [259.000 mm, 43.000 mm], [256.000 mm, 43.000 mm]]) }
+  seat = cut(seat_plan, axis: x, at: 41.000 mm)
+  seats = spin(seat, count: 8, about: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

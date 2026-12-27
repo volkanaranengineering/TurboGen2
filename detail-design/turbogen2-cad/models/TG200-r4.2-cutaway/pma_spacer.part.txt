@@ -1,0 +1,13 @@
+partdown 3
+part "Alternator rear bearing spacer" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#8d949b"
+  made by machine
+  sketch ring__plan on xz { outline = polygon([[226.500 mm, 28.000 mm], [229.000 mm, 28.000 mm], [229.000 mm, 30.950 mm], [226.500 mm, 30.950 mm]]) }
+  ring_ = revolve(ring__plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

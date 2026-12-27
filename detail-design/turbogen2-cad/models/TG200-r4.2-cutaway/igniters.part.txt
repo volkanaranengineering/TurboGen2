@@ -1,0 +1,19 @@
+partdown 3
+part "Igniters" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d6d9db"
+  bought
+  frame body0_fr = place(origin: [518.000 mm, 115.966 mm, 115.966 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch body0_plan on body0_fr { outline = circle(d: 7.800 mm) }
+  body0 = extrude(body0_plan, 35.600 mm)
+  frame hex0_fr = place(origin: [518.000 mm, 135.623 mm, 135.623 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch hex0_plan on hex0_fr { outline = ngon(6, across: 11.000 mm) }
+  hex0 = extrude(hex0_plan, 5.000 mm)
+  frame body1_fr = place(origin: [518.000 mm, -115.966 mm, -115.966 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch body1_plan on body1_fr { outline = circle(d: 7.800 mm) }
+  body1 = extrude(body1_plan, 35.600 mm)
+  frame hex1_fr = place(origin: [518.000 mm, -135.623 mm, -135.623 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch hex1_plan on hex1_fr { outline = ngon(6, across: 11.000 mm) }
+  hex1 = extrude(hex1_plan, 5.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

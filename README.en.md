@@ -1,60 +1,63 @@
 # TurboGen2 · Gas turbine electric power
 
-**Current design: TG200 Design Revision 4.1 · 27 December 2026** · [Detail design files](detail-design/README.md) · [Türkçe](README.md)
+**Current design: TG200 Design Revision 4.2 · 27 December 2026** · [Detail design files](detail-design/README.md) · [Türkçe](README.md)
 
-![TG200 Revision 4.1, cutaway](detail-design/turbogen2-cad/pictures-r4.1/TG200-R4.1-cutaway-video-still.jpg)
+![TG200 Revision 4.2, cutaway](detail-design/turbogen2-cad/pictures-r4.2/report-stills/03-cutaway.jpg)
 
 TG200 is a single-shaft turbogenerator that delivers 200 kW of electric power. A centrifugal compressor, a three-stage axial turbine and a direct-drive permanent-magnet alternator share one axis. The detail design adds fuel, oil, cooling, control, fire protection and air inlet systems to the core machine and gives the external equipment a new layout.
 
 > This is a first-pass concept. **It has not been checked by a qualified engineer and is not for manufacture.** A hub burst is not contained, so the rotor parts are treated as critical parts.
 
-## TG200 Revision 4.1
+## TG200 Revision 4.2
 
 | Design data | Value |
 |---|---:|
 | DC output and voltage | 200 kW · 400 V |
 | Rated speed | 45,000 rpm |
-| Fuel flow, sea level ISA | 102.6 kg/h |
-| Fuel flow, 20,000 ft ISA +20 °C | 76.9 kg/h |
-| Dry mass from the bill of materials | 176.5 kg |
+| Fuel flow, sea level ISA | 102.7 kg/h |
+| Fuel flow, 20,000 ft ISA +20 °C | 77.0 kg/h |
+| Dry mass from the bill of materials | 178.1 kg |
 | Dry mass, design budget | 170.8 kg |
 | Radiator and fans on the aircraft | 12.3 kg |
 | Sensors | 77 |
 
-Fuel flows are for a new engine with anti-ice off. With turbine efficiency 6 points lower, the sea level figure becomes 114.3 kg/h. The bill of materials is 5.7 kg above the budget, and 12 of its 212 lines have no mass yet.
+Fuel flows are for a new engine with anti-ice off. With turbine efficiency 6 points lower, the sea level figure becomes 114.4 kg/h. The bill of materials is 7.3 kg above the budget, and 12 of its 222 lines have no mass yet.
 
-**Changed in Revision 4.1**
+**Changed in Revision 4.2**
 
-- Burner liners in HAYNES 230 with thermal barrier coating, dome in HASTELLOY X.
-- All three nozzle rings are MAR-M 247 half-rings cast in one piece with their vanes. Tip shrouds 1 and 2 are HAYNES 230.
-- Alternator bearings are 35 × 62 × 14 mm, the same part as the core bearings.
-- Bolts are Inconel 718, Waspaloy or A-286, depending on their duty.
-- The Revision 4 external layout stays: electronics on an upper deck, fluid equipment on a lower frame.
+- Overspeed protection is calculated at all 55 operating points. With one fast trip working, a parted shaft peaks at 112% speed.
+- Turbine blades are directionally solidified MAR-M 247 LC. The blade containment ring is thicker (7 / 8 / 9 mm).
+- 16 pilot nozzles and 16 air holes per row in both burner liners. This removes the excitation that met a blade vibration mode in the full-power range.
+- The outer burner liner has film cooling, and its metal is estimated at 850 to 910 °C.
+- The alternator bearings have designed flexible cages and oil film dampers. The core bearing cages were too stiff and have narrower bars.
+- The impeller shroud has an abradable lining, and the 28 V battery is 250 Wh.
 
 ### Files
 
 | Subject | Files |
 |---|---|
-| **Design report (Turkish)** | [PDF, 34 pages](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.1.pdf) · [Word](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.1.docx): detailed report on Revision 4.1, all results calculated |
-| Core machine | [Geometry and materials](detail-design/turbogen2-design-r4.1-core/TG200-core-r4.1.json) · [Changes](detail-design/turbogen2-design-r4.1-core/changes-r4.1.json) · [Notes](detail-design/turbogen2-design-r4.1-core/README.md) |
-| Systems and external layout | [Systems data](detail-design/turbogen2-design-r4-externals/TG200-systems-r4.json) · [Component list](detail-design/turbogen2-design-r4-externals/parts-r4.csv) · [Notes](detail-design/turbogen2-design-r4-externals/README.md) |
-| Bill of materials | [Excel workbook](detail-design/turbogen2-bom-r4.1/TG200-BOM-R4.1.xlsx): 212 lines, materials, candidate vendors, open points |
-| 3D model | [Model source and scripts](detail-design/turbogen2-cad/README.md) |
-| Videos | [Walkthrough, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [Manufacturing and assembly, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
-| Design review | [Findings and open points](detail-design/turbogen2-review-r3/findings.md) |
+| **Design report (Turkish)** | [PDF, 39 pages](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.2.pdf) · [Word](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.2.docx): detailed report on Revision 4.2, all results calculated |
+| Core machine | [Geometry and materials](detail-design/turbogen2-design-r4.2/TG200-core-r4.2.json) · [Changes](detail-design/turbogen2-design-r4.2/changes-r4.2.json) · [Notes](detail-design/turbogen2-design-r4.2/README.md) |
+| Systems and external layout | [Systems data](detail-design/turbogen2-design-r4.2/TG200-systems-r4.2.json) · [Revision 4 layout notes](detail-design/turbogen2-design-r4-externals/README.md) |
+| Bill of materials | [Excel workbook](detail-design/turbogen2-bom-r4.2/TG200-BOM-R4.2.xlsx): 222 lines, materials, candidate vendors, open points |
+| 3D model | [Model source and scripts](detail-design/turbogen2-cad/README.md) · [Pictures](detail-design/turbogen2-cad/pictures-r4.2/) |
+| Videos (they show Revision 4.1) | [Walkthrough, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [Manufacturing and assembly, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
+| Design review | [Findings and open points](detail-design/turbogen2-review-r3/findings.md) · [Errors found in Revision 4.1](detail-design/turbogen2-report-review/findings.md) |
 | Cycle solver | [Python package](detail-design/turbogen2-solver/README.md), compared with the archived MATLAB results |
 
-![TG200 Revision 4.1, four views](detail-design/turbogen2-cad/pictures-r4.1/TG200-R4.1-complete-four-views.png)
+![TG200 Revision 4.2, four views](detail-design/turbogen2-cad/pictures-r4.2/TG200-R4.2-complete-four-views.png)
 
 ### Main open points
 
-- The outer liner still needs film cooling, even in HAYNES 230. The cooling holes are not designed yet.
+- If the shaft parts, only the speed trip works and both fuel valves are slow, the speed reaches 122.3%. That is above the 120% disc design speed.
+- Liner cooling and burner temperatures are hand estimates. Burner analysis and tests are needed.
+- The effect of the diffuser vanes on surge margin is unknown until flow analysis and a compressor test are done.
 - No ready-made part of suitable mass was found for the 13 bar fuel pump or the 28 V coolant pump.
 - The external structure, pipes and deck have hand checks only. No finite element or vibration analysis has been run on them.
-- Heat stress in the nozzle castings and turbine tip clearances with the new materials are not calculated.
+- Heat stress in the nozzle castings and turbine tip clearances are not calculated.
 - Vendors are candidates from public sources. None has been contacted.
 
-The review was done by a separate AI reviewer working independently of the designer. "Closed" findings are closed for this concept stage only.
+The review was done by a separate AI reviewer working independently of the designer. All 70 findings are closed, for this concept stage only.
 
 ### Status of the TG400
 

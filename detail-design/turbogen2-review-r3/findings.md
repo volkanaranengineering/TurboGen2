@@ -230,3 +230,69 @@ Open for the next stage:
 5. The 1.8 mm gap between heat blanket and deck needs a tolerance and movement check.
 6. Fire seals for the two new bulkhead openings, and the fire shroud with its stiffening beads interrupted at the name.
 7. Position of the battery and its plug is assumed. Last leads, earth straps and fasteners are not drawn.
+
+## Design Revision 4.2 (TG200 core and protection, review of 2026-12-27)
+Checked from the data and scripts in turbogen2-design-r4.2, with my own calculations. No 3D model of 4.2 exists yet.
+
+| No. | Severity | Finding | Evidence | Needed |
+|---|---|---|---|---|
+| H1 | Major | The 24 per turn excitation is not removed. | Both burner liners have 24 primary and 24 dilution holes (outer in the 4.2 data, inner in the 3D script). These jets print a 24 per turn temperature pattern on the gas just ahead of the turbine. The second rotor edge mode lies at 23.2 to 25.2 per turn. | 16 or 32 holes per row, on both liners, with the same area. 32 stays about 20% or more from every rotor 1 to 3 mode of the beam model; for one row of 24 x 10.5 that is 32 x 9.1 mm, for 24 x 9 it is 32 x 7.8 mm. Recheck jet depth. |
+| H2 | Major | The alternator dampers give too little damping. | The formula uses one 14 mm land, but a 1 mm deep groove at mid land splits it into two of about 6.25 mm. Damping then falls from 1,400 to 3,350 N s/m to about 250 to 600 (half of that if the film cavitates). The design minimum is 1,000. At the critical speeds the shaft moves 25 to 60 um, up to 118 um with cavitation, against an 80 um gap. | Feed at one end of the land without a mid groove, or seals, or a smaller gap; then rerun the response. |
+| H3 | Major | Nothing holds the alternator bearings along the shaft. | Cage land, bars and flange all have a 62 mm bore, so neither outer race has a shoulder, clamp or spring seat. The 150 N spring, the 0.5 mm stops and the locating rear bearing cannot work as described. | Shoulder and retainer at the rear, spring seat and stops at the front, in the data before drawing. |
+| H4 | Major | The two fast trips for a parted shaft are not independent. | Speed difference and acceleration both run in the overspeed unit and both use the same three rear probes. A hidden fault in that unit removes both and the rear speed trip. Without any trip the turbine passes 137% about 0.5 s after the shaft parts (sea level hot day). | Run one of them in the controller, from the isolated repeat of the rear speed signal. Correct the README. |
+| H5 | Minor | Front cage bolts do not fit. | Cage flange face at x 7.0, front cover from x 2.5 to 6: 1 mm for M4 heads. | Countersunk screws, or move the cover. |
+| H6 | Minor | The core cages would still be too stiff as drawn. | The flange starts 24 mm from the bearing, the new slots end at 25.5. The bars then end at 24: about 49 MN/m by FE, not 39. | Start the flange behind the slot, and state it in the data. |
+| H7 | Minor | The acceleration trip may fire in a surge. | If the compressor load falls to 20 to 30% while the rectifier has dropped its load, I get 39 to 40%/s, above the 35%/s limit. | Show the margin with the surge logic, or raise the limit or confirm time; a parted shaft gives up to 80%/s. |
+| H8 | Minor | A blocked fuel filter feeds dirt to 0.20 mm pilot holes. | The filter has a bypass. | Last-chance screens at the pilot ring or injectors. |
+| H9 | Minor | Old text is left in the data. | critical_parts.shaft_failure (107%, 110%, 115%), model_notes (8 pilot tips). | Update. |
+| H10 | Minor | The lining recess thins the impeller shroud. | 1.5 mm out of 3.5 mm drawn. | Add thickness behind, or check stiffness against the 0.47 mm clearance. |
+
+Checked and agreed:
+- Overspeed peaks: my own integration gives 116.6, 122.2, 112.1 and 118.3% for the main cases. The 122% case needs both valves to be slow, because one closed valve stops the fuel. With the valve timing test I accept it for this stage.
+- Bearing cage stiffness by FE: 14.6 MN/m (alternator), 39 and 41 (core), and about 82 and 100 for the old drawn core cages. That was a real error which earlier reviews, including mine, missed. Stress of the core bars at the 0.15 mm stop is about 830 MPa against 1,100.
+- Containment 7 / 8 / 9 mm: just enough up to 112% speed by the same energy method. Impact analysis still needed.
+- Inlet loss at the inlet, creep margin 1.28 with directionally solidified blades, 16 pilots by themselves, battery sum.
+- Liner cooling: plausible as a hand estimate. The dilution air falls by about a third on the outer side, so the exit temperature pattern needs analysis.
+
+Status before the corrections: H1 to H10 open. See the next section.
+
+## Check of the Design Revision 4.2 corrections, 2026-12-27
+Checked in the data (no 3D model yet). Closed means closed for the concept stage.
+
+| No. | Status | Basis |
+|---|---|---|
+| H1 | Closed | 16 holes per row in both liners. On the beam model 16, 32 and 48 per turn stay clear of the strong modes; 48 is about 5% from the first rotor 1 edge mode (weak). |
+| H2 | Closed | One-piece land with the feed beside it. My response run gives 15 um at the lowest damping, 1,043 N s/m, and 3 um at the highest. |
+| H3 | Closed | Shoulder, ring nut, spacer, spring and stops are defined and the stack can be assembled. |
+| H4 | Closed | One fast trip and a 105% trip in each unit. The three rear probes stay common, and this is stated. |
+| H5 | Closed (82 mm circle now in the data) | Cover gap is now 2.5 mm, but M4 countersunk heads are about 7.5 to 9 mm wide on an 86 mm bolt circle in a 94 mm flange: no edge left. An 82 mm bolt circle leaves about 2 mm. |
+| H6 | Closed | My FE run: 39.9 (front) and 39.8 MN/m (rear); 910 MPa at the damper stop against 1,100 yield. |
+| H7 | Closed | 47%/s against 40 in a surge and 54 or more for a parted shaft at 200 kW. Below that power the 3% trip covers it. |
+| H8 | Closed | Screens without bypass before the pilots; bypass opening blocks the next start. |
+| H9 | Closed | No old text found. |
+| H10 | Closed | 3.0 mm titanium behind a 1.0 mm lining; largest rub 0.5 mm. |
+| H11 | New, Minor, closed (row now at x 518, 3.5 mm behind the slot) | The larger outer primary holes (11.0 mm at x 515) start at x 509.5, only 0.5 mm behind the first film slot exit at x 509. Move the row about 3 mm aft or the slot forward. |
+
+Next stage: combustor analysis (jet depth of the larger holes, exit pattern, wall temperature), 3D blade modes, containment impact analysis, a bearing maker's check of the alternator bearings when a 6 g load exceeds the 150 N spring, and the shrink fit of the damper sleeve at temperature.
+
+Status: H1 to H11 closed in the data for the concept stage. The 3D model of Revision 4.2 is still to be drawn and checked.
+
+## Check of the Design Revision 4.2 3D models, 2026-12-27
+I ran the drawing scripts again. For both saved models, the assembly file and every changed part I compared are identical to my output. Read against the 4.2 data: cages, dampers, sleeves, nuts, spring, spacer, screws, cover recess, liner holes and slots, pilots, containment ring, shroud lining and materials all agree. I did not repeat the overlap and gap checks; those results are the drawing thread's.
+
+| No. | Status | Finding | Needed |
+|---|---|---|---|
+| I1 | Closed (was Minor) | Both igniters stand in the front edge of a primary air hole (clock 45 and 225). The cold air jet blows over the spark, which can spoil starting. Revision 4.1 had the same fault with 24 holes, and I missed it then. | Turn the outer primary row by half a pitch (11.25 degrees), so the igniters stand midway between two holes. The igniters and their cables stay in place. Confirm in the combustor analysis. |
+| I2 | Closed as a concept (was Minor) | The rotor angle sensor had to move, and the new place is only in the drawing. It reads the coupling hub, which has no magnet or target. | Put the drawn position in the data and define a target on the hub, fixed in angle to the alternator magnets. |
+| I3 | Closed (was Minor) | The two alternator oil feed pipes are now 2.0 mm apart (was 3.3). | At least 3.3 mm again, for example by moving the branch of the front feed; 5 mm is the aim. |
+
+Accepted as drawn: lining run on to radius 109, pilot screen position. Note: the 3 mm damper feed hole is wider than the 1.5 mm groove and cuts 0.75 mm into the land at one point; the effect is negligible, a 1.5 mm hole would avoid it.
+
+### Second save, 2026-12-27, 13:02 UTC
+I ran the new scripts again: the changed parts and the assembly files of both saved models are identical to my output.
+- I1: both primary rows are turned by 11.25 degrees; igniters, bosses, case holes, boots and leads are at x 518, midway between two holes.
+- I2: sensor position and target are in the data. The magnet gaps of the target line up with those of the alternator rotor. My hand estimate for the 1 mm Inconel 718 rim is about 560 MPa at rated speed and 805 MPa at 120%, below its yield of about 1,030 MPa. Field strength, magnet cracking and hub balance are for the next stage.
+- I3: 5.4 mm between the two oil feeds.
+- One text difference: the sleeve feed holes are drawn 1.5 mm, as I asked; the data still said 3 mm at this check.
+
+**Status of Design Revision 4.2: H1 to H11 and I1 to I3 closed for the concept stage. No finding is open.** The next-stage list above still applies. Overlap and gap checks are the drawing thread's; I did not repeat them.

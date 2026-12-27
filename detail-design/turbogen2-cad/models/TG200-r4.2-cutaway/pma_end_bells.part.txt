@@ -1,0 +1,35 @@
+partdown 3
+part "Alternator end bells" {
+  material "6061-T6"
+  color "#b7bec2"
+  made by machine
+  // Damper support and end plate, clear of the end windings
+  sketch bell0_plan on xz { outline = polygon([[43.000 mm, 34.800 mm], [10.500 mm, 34.800 mm], [10.500 mm, 73.500 mm], [15.500 mm, 73.500 mm], [15.500 mm, 39.800 mm], [17.500 mm, 37.800 mm], [43.000 mm, 37.800 mm]]) }
+  bell0 = revolve(bell0_plan, axis: x)
+  // Damper support and end plate, clear of the end windings
+  sketch bell1_plan on xz { outline = polygon([[225.000 mm, 34.800 mm], [255.500 mm, 34.800 mm], [255.500 mm, 73.500 mm], [250.500 mm, 73.500 mm], [250.500 mm, 39.800 mm], [248.500 mm, 37.800 mm], [225.000 mm, 37.800 mm]]) }
+  bell1 = revolve(bell1_plan, axis: x)
+  // Seat for the rear cage flange
+  sketch rear_seat_plan on xz { outline = polygon([[255.400 mm, 34.800 mm], [257.500 mm, 34.800 mm], [257.500 mm, 47.300 mm], [255.400 mm, 47.300 mm]]) }
+  rear_seat = revolve(rear_seat_plan, axis: x)
+  // Lightening holes
+  sketch vents_plan on yz { outline = spin(circle(d: 15.000 mm, center: [55.000 mm, 0]), count: 12) }
+  vents = cut(vents_plan)
+  sketch cage_screw_holes_plan on yz { outline = spin(circle(d: 4.000 mm, center: [41.000 mm, 0]), count: 8) }
+  cage_screw_holes = cut(cage_screw_holes_plan)
+  frame damper_feed0_fr = place(origin: [39.750 mm, -0.000 mm, -30.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch damper_feed0_plan on damper_feed0_fr { outline = circle(d: 3.000 mm) }
+  damper_feed0 = cut(damper_feed0_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame damper_feed1_fr = place(origin: [228.250 mm, -0.000 mm, -30.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch damper_feed1_plan on damper_feed1_fr { outline = circle(d: 3.000 mm) }
+  damper_feed1 = cut(damper_feed1_plan, depth: 12.000 mm, from: -12.000 mm)
+  // Damper oil feed holes; the drillings from the galleries to them are not drawn
+  // Front cover, recessed inside to clear the cage flange
+  sketch cover_plan on xz { outline = polygon([[2.500 mm, 24.000 mm], [6.000 mm, 24.000 mm], [6.000 mm, 32.000 mm], [4.500 mm, 32.000 mm], [4.500 mm, 48.000 mm], [6.000 mm, 48.000 mm], [6.000 mm, 73.500 mm], [2.500 mm, 73.500 mm]]) }
+  cover = revolve(cover_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

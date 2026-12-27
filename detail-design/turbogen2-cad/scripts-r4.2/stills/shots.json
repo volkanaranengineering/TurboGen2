@@ -1,0 +1,162 @@
+{
+ "01-exterior": {
+  "t": 3,
+  "p": [
+   -420,
+   -1650,
+   430
+  ],
+  "a": [
+   430,
+   0,
+   -130
+  ],
+  "f": 42
+ },
+ "02-layout-structure": 13.4,
+ "03-cutaway": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   200,
+   -1200,
+   420
+  ],
+  "a": [
+   510,
+   0,
+   -100
+  ],
+  "f": 46,
+  "hide": "^(fire_bottle|extinguisher)"
+ },
+ "04-fuel-system": 21,
+ "05-oil-system": 32,
+ "06-cooling-system": 38,
+ "07-control-sensors": 43,
+ "08-burner": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   600,
+   -290,
+   205
+  ],
+  "a": [
+   560,
+   -10,
+   122
+  ],
+  "f": 36
+ },
+ "09-burner-liner-parts": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   700,
+   -420,
+   300
+  ],
+  "a": [
+   560,
+   0,
+   20
+  ],
+  "f": 44,
+  "keep": "^(liner_|burner_dome|injector|igniters|pilot_rail|fuel_rail)"
+ },
+ "10-turbine-blade-ring": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   700,
+   -330,
+   230
+  ],
+  "a": [
+   755,
+   -50,
+   75
+  ],
+  "f": 38,
+  "hide": "^(sensors|speed_leads|pressure_tubes)"
+ },
+ "11-turbine-blade-ring-turbine-only": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   560,
+   -420,
+   240
+  ],
+  "a": [
+   750,
+   0,
+   0
+  ],
+  "f": 44,
+  "keep": "^(containment_ring|tip_shroud|turbine_drum|blade|vane|nozzle_ring|turbine_case|split_bolts)"
+ },
+ "12-alternator-bearing-supports": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   60,
+   -420,
+   230
+  ],
+  "a": [
+   136,
+   0,
+   0
+  ],
+  "f": 40,
+  "hide": "^(inlet_|front_|contraction|coolant|fire_bottle|leads|longerons|upper_deck|rectifier|power_mod|gate|dc_cap|anti_ice|overspeed|sensors|speed_leads|pressure_tubes)"
+ },
+ "13-front-bearing-support-close": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   5,
+   -150,
+   95
+  ],
+  "a": [
+   32,
+   -12,
+   18
+  ],
+  "f": 36,
+  "hide": "^(inlet_|front_|contraction|coolant|fire_bottle|leads|longerons|anti_ice|overspeed|sensors|speed_leads|pressure_tubes)"
+ },
+ "14-bearing-support-parts": {
+  "t": 62,
+  "p": [
+   -90,
+   -230,
+   120
+  ],
+  "a": [
+   134,
+   0,
+   0
+  ],
+  "f": 44,
+  "keep": "^(pma_shaft|sleeve|magnets|pma_cage|pma_ring|pma_wave|pma_spacer|pma_brg)"
+ },
+ "15-burner-film-slots-close": {
+  "t": 62,
+  "cut": 1,
+  "p": [
+   560,
+   -95,
+   150
+  ],
+  "a": [
+   548,
+   0,
+   160
+  ],
+  "f": 40
+ }
+}

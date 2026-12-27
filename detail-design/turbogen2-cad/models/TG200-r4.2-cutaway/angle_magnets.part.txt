@@ -1,0 +1,12 @@
+partdown 3
+part "Rotor angle magnets, four poles" {
+  material "Sm2Co17" (density: 8400 kg/m3)
+  color "#3f4a57"
+  bought
+  // Concept only: in line with the poles of the alternator rotor
+  sketch ring__plan on xz { outline = polygon([[264.000 mm, 22.000 mm], [268.000 mm, 22.000 mm], [268.000 mm, 26.000 mm], [264.000 mm, 26.000 mm]]) }
+  ring_ = revolve(ring__plan, axis: x)
+  sketch pole_gaps_plan on yz(263.500 mm) { outline = rect(60.000 mm, 0.600 mm) + rect(0.600 mm, 60.000 mm) }
+  pole_gaps = cut(pole_gaps_plan, depth: 5.000 mm, from: -5.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

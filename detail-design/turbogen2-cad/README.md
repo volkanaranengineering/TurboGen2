@@ -1,21 +1,22 @@
 # 3D models, pictures and videos
 
-TG200 at Design Revision 4.1, TG400 at Design Revision 3. First-pass concept, not checked by a qualified engineer and not for manufacture.
+TG200 at Design Revision 4.2 (the videos still show 4.1), TG400 at Design Revision 3. First-pass concept, not checked by a qualified engineer and not for manufacture.
 
 | Folder | Content |
 |---|---|
 | `models/` | Generated model source in Partdown text, one folder per model: complete machine and cutaway for each engine. `main.asm.txt` is the assembly, each `*.part.txt` is one part. |
-| `pictures-r4.1/` | TG200 four-view pictures, stills from the videos, close-up of the raised name |
+| `pictures-r4.2/` | TG200 four-view pictures; `report-stills/` has 15 pictures of the systems and the new parts |
+| `pictures-r4.1/` | Two stills from the Revision 4.1 videos |
 | `pictures-r3-inlet/` | TG400 (and older TG200) pictures at Revision 3 |
 | `video/` | `TG200-walkthrough-r4.1.mp4` (107 s) and `TG200-manufacturing-assembly-r4.1.mp4` (160 s), 1920 x 1080, no sound, with their scripts |
-| `scripts-r4.1/`, `scripts-r3/` | Generators and checks for TG200 and TG400 |
-| `review-r4.1/`, `review-r4/`, `review-r3/` | Geometry check results, part masses and as-drawn data |
+| `scripts-r4.2/`, `scripts-r3/` | Generators and checks for TG200 and TG400 |
+| `review-r4.2/`, `review-r4/`, `review-r3/` | Geometry check results, part masses and as-drawn data |
 
 ## Regenerate the model source
 
-Python 3, standard library only. TG200, from `scripts-r4.1/`:
+Python 3, standard library only. TG200, from `scripts-r4.2/`:
 
-    python3 routes_r3.py ../../turbogen2-design-r4-externals/TG200-systems-r4.json 1 s200r4.json
+    python3 routes_r3.py ../../turbogen2-design-r4.2/TG200-systems-r4.2.json 1 s200r4.json
     python3 generate.py tg200.json OUT --name TG200 --systems s200r4.json --closed
 
 TG400, from `scripts-r3/`:
@@ -23,7 +24,7 @@ TG400, from `scripts-r3/`:
     python3 routes_r3.py ../../turbogen2-design-r3-systems/TG400-systems-r3.json 1.41421356 s400.json
     python3 generate.py tg400.json OUT --name TG400 --scale 1.41421356 --systems s400.json --closed
 
-Leave out `--closed` for the cutaway. The result is Partdown text for the 3D Builds artifact type on claude.ai. There is no STEP file yet. The shell scripts (`r4.sh`, `all.sh`, `b.sh`, `encode.sh`), `go.mjs`, `make_data.py` and the check scripts keep the paths of the machine they ran on and need a Partdown builder, which is not part of this repository.
+Leave out `--closed` for the cutaway. The result is Partdown text for the 3D Builds artifact type on claude.ai. There is no STEP file yet. The shell scripts (`r4.sh`, `all.sh`, `b.sh`, `encode.sh`), `go.mjs`, `make_data.py`, `masses.py` and the check scripts keep the paths of the machine they ran on and need a Partdown builder, which is not part of this repository.
 
 ## Placeholders, not design data
 

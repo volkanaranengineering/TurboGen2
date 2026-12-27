@@ -1,0 +1,173 @@
+{
+ "revision": "4.2",
+ "label": "Design Revision 4.2",
+ "approved": "2026-12-27",
+ "geometry": [
+  {
+   "part": "pma_shaft",
+   "change": "seats 32 to 35 mm: outside diameter 32 for x 0 to 15, 35 for x 15 to 54, yoke unchanged, 35 for x 214 to 253, 32 for x 253 to 290; shoulders 41 mm diameter at x 39 to 42 and 226 to 229; lock nuts inside 35, outside 47, same x (17 to 22, 246 to 251)"
+  },
+  {
+   "part": "pma_brg_f_*, pma_brg_a_*",
+   "change": "bore 35 instead of 32; outside 62, width 14 and centres x 32 and 236 unchanged; 11 balls as drawn on the core bearings"
+  },
+  {
+   "part": "coupling",
+   "change": "none: its hub stays on 32 mm. Do not take the hub bore from the new bearing seat"
+  }
+ ],
+ "materials": {
+  "liner_outer": {
+   "material": "HAYNES 230",
+   "density_kg_m3": 8970
+  },
+  "liner_inner": {
+   "material": "HAYNES 230",
+   "density_kg_m3": 8970
+  },
+  "burner_dome": {
+   "material": "HASTELLOY X",
+   "density_kg_m3": 8220
+  },
+  "nozzle_ring1": {
+   "material": "MAR-M 247",
+   "density_kg_m3": 8540,
+   "title": "Stage 1 nozzle half-ring, cast in one piece with its vanes"
+  },
+  "nozzle_ring2": {
+   "material": "MAR-M 247",
+   "density_kg_m3": 8540,
+   "title": "Stage 2 nozzle half-ring, cast in one piece with its vanes"
+  },
+  "nozzle_ring3": {
+   "material": "MAR-M 247",
+   "density_kg_m3": 8540,
+   "title": "Stage 3 nozzle half-ring, cast in one piece with its vanes"
+  },
+  "tip_shroud1": {
+   "material": "HAYNES 230",
+   "density_kg_m3": 8970
+  },
+  "tip_shroud2": {
+   "material": "HAYNES 230",
+   "density_kg_m3": 8970
+  },
+  "stretch_bolts": {
+   "material": "Inconel 718",
+   "density_kg_m3": 8220
+  },
+  "flange_bolts": {
+   "material": "Inconel 718",
+   "density_kg_m3": 8220
+  },
+  "liner_pins": {
+   "material": "Inconel 718",
+   "density_kg_m3": 8220
+  },
+  "split_bolts": {
+   "material": "Waspaloy",
+   "density_kg_m3": 8190
+  },
+  "turbine_bolts": {
+   "material": "Waspaloy",
+   "density_kg_m3": 8190
+  },
+  "exhaust_bolts": {
+   "material": "Waspaloy",
+   "density_kg_m3": 8190
+  },
+  "barrel_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "inner_case_screws": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "inlet_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "cage_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "pma_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "cone_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "coupling_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  },
+  "blade1": {
+   "material": "MAR-M 247 LC directionally solidified",
+   "density_kg_m3": 8540
+  },
+  "blade2": {
+   "material": "MAR-M 247 LC directionally solidified",
+   "density_kg_m3": 8540
+  },
+  "blade3": {
+   "material": "MAR-M 247 LC directionally solidified",
+   "density_kg_m3": 8540
+  },
+  "tip_shroud3": {
+   "material": "HAYNES 230",
+   "density_kg_m3": 8970
+  },
+  "shroud_lining": {
+   "material": "Aluminium-silicon polyester abradable",
+   "density_kg_m3": 1800
+  },
+  "pma_cage_bolts": {
+   "material": "A-286",
+   "density_kg_m3": 7940
+  }
+ },
+ "label_corrections": {
+  "containment_ring": {
+   "material": "Inconel 718",
+   "density_kg_m3": 8220
+  },
+  "box_struts": {
+   "material": "Ti-6Al-4V",
+   "density_kg_m3": 4430
+  },
+  "front_ring": {
+   "material": "Ti-6Al-4V",
+   "density_kg_m3": 4430
+  },
+  "deck_posts": {
+   "material": "Ti-6Al-4V",
+   "density_kg_m3": 4430
+  },
+  "longerons": {
+   "material": "Ti-6Al-4V",
+   "density_kg_m3": 4430
+  },
+  "upper_deck": {
+   "material": "2219-T87",
+   "density_kg_m3": 2840
+  },
+  "aft_base_plate": {
+   "material": "2219-T87",
+   "density_kg_m3": 2840
+  },
+  "exciter_2_bracket": {
+   "material": "2219-T87",
+   "density_kg_m3": 2840
+  }
+ },
+ "exhaust_bolts": "M4 with a small flange head; the drawn outline (3.7 scale, 7.4 mm washer) already matches, only the name changes",
+ "not_changed": [
+  "turbine drum, blades, impeller",
+  "exhaust duct and all cases stay Inconel 718",
+  "tip shroud 3 stays Inconel 718",
+  "TG400"
+ ]
+}

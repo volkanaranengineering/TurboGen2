@@ -1,0 +1,63 @@
+partdown 3
+part "Fire shroud" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d0d3d4"
+  made by form then weld
+  // Rolled stiffening bead
+  sketch bead0_plan on xz { outline = polygon([[556.000 mm, 201.700 mm], [558.000 mm, 203.600 mm], [562.000 mm, 203.600 mm], [564.000 mm, 201.700 mm]]) }
+  bead0 = revolve(bead0_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead1_plan on xz { outline = polygon([[631.000 mm, 201.700 mm], [633.000 mm, 203.600 mm], [637.000 mm, 203.600 mm], [639.000 mm, 201.700 mm]]) }
+  bead1 = revolve(bead1_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead2_plan on xz { outline = polygon([[706.000 mm, 201.700 mm], [708.000 mm, 203.600 mm], [712.000 mm, 203.600 mm], [714.000 mm, 201.700 mm]]) }
+  bead2 = revolve(bead2_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead3_plan on xz { outline = polygon([[781.000 mm, 201.700 mm], [783.000 mm, 203.600 mm], [787.000 mm, 203.600 mm], [789.000 mm, 201.700 mm]]) }
+  bead3 = revolve(bead3_plan, axis: x)
+  frame name_left_fr = place(origin: [710.000 mm, 194.000 mm, 0], z: [0, 1.000000, 0.000000], x: [-1, 0, 0])
+  // One bead stops short of the name
+  sketch name_left_gap_plan on name_left_fr { outline = rect(111.798 mm, 20.000 mm, center: [0, 0], corner: 4.000 mm) }
+  name_left_gap = cut(name_left_gap_plan, depth: 30.000 mm, from: -30.000 mm)
+  frame name_right_fr = place(origin: [710.000 mm, -194.000 mm, 0.000 mm], z: [0, -1.000000, 0.000000], x: [1, 0, 0])
+  // One bead stops short of the name
+  sketch name_right_gap_plan on name_right_fr { outline = rect(111.798 mm, 20.000 mm, center: [0, 0], corner: 4.000 mm) }
+  name_right_gap = cut(name_right_gap_plan, depth: 30.000 mm, from: -30.000 mm)
+  frame name_top_fr = place(origin: [710.000 mm, 46.933 mm, 188.237 mm], z: [0, 0.241922, 0.970296], x: [1, 0, 0])
+  // One bead stops short of the name
+  sketch name_top_gap_plan on name_top_fr { outline = rect(111.798 mm, 20.000 mm, center: [0, 0], corner: 4.000 mm) }
+  name_top_gap = cut(name_top_gap_plan, depth: 30.000 mm, from: -30.000 mm)
+  // Fireproof shroud between the two bulkheads
+  sketch shield_plan on xz { outline = polygon([[490.400 mm, 201.350 mm], [900.000 mm, 201.350 mm], [900.000 mm, 202.000 mm], [490.400 mm, 202.000 mm]]) }
+  shield = revolve(shield_plan, axis: x)
+  frame arm0 = place(origin: [843.000 mm, 110.490 mm, -115.724 mm], z: [0, 0.69056, -0.72327], x: [1, 0, 0])
+  sketch arm_slot0_plan on arm0 { outline = rect(22.000 mm, 42.000 mm, corner: 4.000 mm) }
+  arm_slot0 = cut(arm_slot0_plan, depth: 70.000 mm, from: -70.000 mm)
+  frame arm1 = place(origin: [843.000 mm, -110.490 mm, -115.724 mm], z: [0, -0.69056, -0.72327], x: [1, 0, 0])
+  sketch arm_slot1_plan on arm1 { outline = rect(22.000 mm, 42.000 mm, corner: 4.000 mm) }
+  arm_slot1 = cut(arm_slot1_plan, depth: 70.000 mm, from: -70.000 mm)
+  // Oil line passage
+  sketch pipe_slot_plan on xy(-150.000 mm) { outline = rect(36.000 mm, 20.000 mm, center: [870.500 mm, 0], corner: 8.000 mm) }
+  pipe_slot = cut(pipe_slot_plan, depth: 80.000 mm)
+  frame feed_hole_fr = place(origin: [500.100 mm, 190.000 mm, 0], z: [0, 1.000000, 0.000000], x: [1, 0, 0])
+  sketch feed_hole_plan on feed_hole_fr { outline = circle(d: 14.000 mm) }
+  feed_hole = cut(feed_hole_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame air_hole_fr = place(origin: [870.000 mm, 180.701 mm, -58.713 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_hole_plan on air_hole_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 19.800 mm) }
+  air_hole = cut(air_hole_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame agent_hole_fr = place(origin: [516.000 mm, -161.024 mm, -100.853 mm], z: [0, -0.847493, -0.530807], x: [1, 0, 0])
+  sketch agent_hole_plan on agent_hole_fr { outline = circle(d: 12.000 mm) }
+  agent_hole = cut(agent_hole_plan, depth: 25.000 mm, from: -25.000 mm)
+  sketch pilot_hole_plan on xz(-180.000 mm) { outline = circle(d: 12.000 mm, center: [506.600 mm, -32.000 mm]) }
+  pilot_hole = cut(pilot_hole_plan, depth: 40.000 mm)
+  frame igniter_hole0_fr = place(origin: [518.000 mm, 134.350 mm, 134.350 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch igniter_hole0_plan on igniter_hole0_fr { outline = circle(d: 14.000 mm) }
+  igniter_hole0 = cut(igniter_hole0_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame igniter_hole1_fr = place(origin: [518.000 mm, -134.350 mm, -134.350 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch igniter_hole1_plan on igniter_hole1_fr { outline = circle(d: 14.000 mm) }
+  igniter_hole1 = cut(igniter_hole1_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame stub_hole0_fr = place(origin: [597.000 mm, -0.000 mm, -190.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch stub_hole0_plan on stub_hole0_fr { outline = circle(d: 10.000 mm) }
+  stub_hole0 = cut(stub_hole0_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

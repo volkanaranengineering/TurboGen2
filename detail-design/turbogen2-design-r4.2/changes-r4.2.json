@@ -1,0 +1,98 @@
+{
+ "revision": "4.2",
+ "label": "Design Revision 4.2",
+ "approved": "project owner, 2026-12-27",
+ "geometry": [
+  {
+   "part": "containment_ring",
+   "change": "inside diameter 232 unchanged; thickness 7 / 8 / 9 instead of 6 / 7 / 8.5 at the same x steps; the seats in the turbine case follow"
+  },
+  {
+   "part": "cage_f, cage_a",
+   "change": "spring bars 3.4 wide (front, 16 bars) and 3.5 wide (aft, 15 bars) instead of 5.6 and 6.4: wider slots from 7.5 to 24 mm from the bearing centre, corner radius 3; flange starts at 24. Rear probe slots stay centred"
+  },
+  {
+   "part": "pma_cage_f, pma_cage_a (new)",
+   "change": "bearings.pma_support.cage"
+  },
+  {
+   "part": "pma_damper_sleeves (new)",
+   "change": "bearings.pma_support.sleeve"
+  },
+  {
+   "part": "pma_cage_bolts (new)",
+   "change": "8 x M4 countersunk each end"
+  },
+  {
+   "part": "pma_end_bells",
+   "change": "bore 69.6, wall to 75.6 outside; rear plate gets a 2 mm seat pad at x 257.5; front cover recessed 1.5 mm inside, radius 32 to 48"
+  },
+  {
+   "part": "oil_galleries",
+   "change": "inner end at radius 48 so the cage flange fits"
+  },
+  {
+   "part": "pma_ring_nuts, pma_wave_spring, pma_spacer (new)",
+   "change": "bearings.pma_support.axial"
+  },
+  {
+   "part": "injector, pilot_rail",
+   "change": "a pilot tip (0.20 mm) in all 16 injectors; the pilot ring has 16 outlets"
+  },
+  {
+   "part": "liner_outer",
+   "change": "four slots with skirts, 480 metering holes 1.6 mm, cold-side ribs, 16 primary holes 11.0 at x 518 (was 515), turned 11.25 degrees to sit between the injectors, two 9 mm igniter holes and 16 dilution holes 12.9 instead of 24 each"
+  },
+  {
+   "part": "liner_inner",
+   "change": "16 primary holes 8.6, turned 11.25 degrees, and 16 dilution holes 12.2 instead of 24 each"
+  },
+  {
+   "part": "igniters, their bosses and leads",
+   "change": "x 518 instead of 515, own 9 mm hole in the outer liner, midway between two primary holes"
+  },
+  {
+   "part": "rotor angle sensor RP",
+   "change": "clock 225, foot at radius 49 to 61, arm at x 264 to 268 down to radius 28.5; new target ring in the coupling hub"
+  },
+  {
+   "part": "pilot_screen (new)",
+   "change": "40 micrometre screen in the pilot feed pipe"
+  },
+  {
+   "part": "shroud",
+   "change": "1.0 mm recess in the blade path, back 0.5 mm thicker there"
+  },
+  {
+   "part": "shroud_lining (new)",
+   "change": "1.0 mm abradable lining, to radius 109"
+  },
+  {
+   "part": "alternator rear bearing sensors and oil feed",
+   "change": "x 236 instead of 238"
+  },
+  {
+   "part": "oil_feed_alternator_front",
+   "change": "runs at y 24 instead of 20: 5.4 mm to the rear feed, 5.0 mm to the front scavenge pipe"
+  }
+ ],
+ "materials": {
+  "blade1, blade2, blade3": "MAR-M 247 LC directionally solidified, 8,540 kg/m3",
+  "tip_shroud3": "HAYNES 230, 8,970 kg/m3",
+  "shroud_lining": "aluminium-silicon polyester, about 1,800 kg/m3 (assumed)"
+ },
+ "parts_list": [
+  "blades: DS casting. Ask Doncasters first and CPP (formerly GF Casting Solutions Novazzano) second; PBS only for equiaxed parts",
+  "GF Casting Solutions Novazzano is now CPP",
+  "AISI 4340: voestalpine BOHLER first, Aubert & Duval second; Liberty Speciality Steels removed (reported in liquidation)",
+  "pilot manifold tube in Inconel 625: AMS 5581 tube, not AMS 5599 sheet",
+  "2219-T87 deck: order as T87 plate and sheet, not AMS 4031 (annealed)",
+  "28 V battery 250 Wh (not in dry mass)",
+  "phase current sensors +/-1,200 A; converter input 500 V, 600 V for 100 ms"
+ ],
+ "not_changed": [
+  "drum, impeller, nozzles",
+  "placement and routes outside, except the rear alternator oil feed",
+  "TG400"
+ ]
+}

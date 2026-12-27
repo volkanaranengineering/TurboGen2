@@ -1,0 +1,24 @@
+partdown 3
+part "Pilot fuel last-chance screen" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d08a3a"
+  bought
+  // 40 micrometre, about 10 cm2, no bypass; undo two pipe nuts to take it out
+  sketch housing_plan on yz(420.000 mm) { outline = circle(d: 20.000 mm, center: [200.000 mm, -343.000 mm]) }
+  housing = extrude(housing_plan, 36.000 mm)
+  sketch cavity_plan on yz(423.000 mm) { outline = circle(d: 17.000 mm, center: [200.000 mm, -343.000 mm]) }
+  cavity = cut(cavity_plan, depth: 30.000 mm, from: -30.000 mm)
+  sketch element_plan on yz(422.000 mm) { outline = circle(d: 11.000 mm, center: [200.000 mm, -343.000 mm]) - circle(d: 10.200 mm, center: [200.000 mm, -343.000 mm]) }
+  element = extrude(element_plan, 29.500 mm)
+  sketch element_end_plan on yz(451.400 mm) { outline = circle(d: 11.000 mm, center: [200.000 mm, -343.000 mm]) }
+  element_end = extrude(element_end_plan, 0.600 mm)
+  sketch ports_plan on yz(419.000 mm) { outline = circle(d: 6.000 mm, center: [200.000 mm, -343.000 mm]) }
+  ports = cut(ports_plan, depth: 4.000 mm, from: -4.000 mm)
+  sketch port_out_plan on yz(452.500 mm) { outline = circle(d: 6.000 mm, center: [200.000 mm, -343.000 mm]) }
+  port_out = cut(port_out_plan, depth: 4.500 mm, from: -4.500 mm)
+  sketch nut_in_plan on yz(417.000 mm) { outline = ngon(6, across: 12.000 mm, center: [200.000 mm, -343.000 mm]) - circle(d: 6.000 mm, center: [200.000 mm, -343.000 mm]) }
+  nut_in = extrude(nut_in_plan, 3.100 mm)
+  sketch nut_out_plan on yz(455.900 mm) { outline = ngon(6, across: 12.000 mm, center: [200.000 mm, -343.000 mm]) - circle(d: 6.000 mm, center: [200.000 mm, -343.000 mm]) }
+  nut_out = extrude(nut_out_plan, 3.100 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

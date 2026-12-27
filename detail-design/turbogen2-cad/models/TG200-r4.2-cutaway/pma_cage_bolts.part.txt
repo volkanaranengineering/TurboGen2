@@ -1,0 +1,16 @@
+partdown 3
+part "Alternator cage screws, M4 countersunk" {
+  material "A-286" (density: 7940 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch screw0_plan on xy { outline = polygon([[15.400 mm, 41.000 mm], [7.000 mm, 41.000 mm], [7.000 mm, 45.000 mm], [9.000 mm, 43.000 mm], [15.400 mm, 43.000 mm]]) }
+  screw0 = revolve(screw0_plan, axis: x, at: 41.000 mm)
+  screw0s = spin(screw0, count: 8, about: x)
+  sketch screw1_plan on xy { outline = polygon([[251.000 mm, 41.000 mm], [261.000 mm, 41.000 mm], [261.000 mm, 45.000 mm], [259.000 mm, 43.000 mm], [251.000 mm, 43.000 mm]]) }
+  screw1 = revolve(screw1_plan, axis: x, at: 41.000 mm)
+  screw1s = spin(screw1, count: 8, about: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

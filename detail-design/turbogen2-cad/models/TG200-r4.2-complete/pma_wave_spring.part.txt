@@ -1,0 +1,14 @@
+partdown 3
+part "Alternator front bearing wave spring" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c98f5a"
+  bought
+  // rough: crest to crest wave spring drawn as two rings with crests between them; 150 N on the outer race
+  sketch ring0_plan on xz { outline = polygon([[39.000 mm, 28.000 mm], [39.600 mm, 28.000 mm], [39.600 mm, 30.900 mm], [39.000 mm, 30.900 mm]]) }
+  ring0 = revolve(ring0_plan, axis: x)
+  sketch ring1_plan on xz { outline = polygon([[40.900 mm, 28.000 mm], [41.500 mm, 28.000 mm], [41.500 mm, 30.900 mm], [40.900 mm, 30.900 mm]]) }
+  ring1 = revolve(ring1_plan, axis: x)
+  sketch crests_plan on yz(39.500 mm) { outline = spin(rect(2.400 mm, 4.000 mm, center: [29.400 mm, 0]), count: 9) }
+  crests = extrude(crests_plan, 1.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

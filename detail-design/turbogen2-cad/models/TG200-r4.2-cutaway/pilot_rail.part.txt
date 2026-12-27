@@ -1,0 +1,24 @@
+partdown 3
+part "Pilot fuel manifold" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#e0c23a"
+  made by bend then braze
+  // Second ring; feeds a pilot tip in every injector
+  sketch ring__plan on xz { outline = circle(d: 4.600 mm, center: [506.600 mm, 198.800 mm]) }
+  ring_ = revolve(ring__plan, axis: x)
+  leg0 = tube(along: [[506.600 mm, 198.800 mm, 0], [505.900 mm, 189.950 mm, 0]], d: 2.400 mm)
+  leg1 = tube(along: [[506.600 mm, 183.667 mm, 76.077 mm], [505.900 mm, 175.491 mm, 72.691 mm]], d: 2.400 mm)
+  leg2 = tube(along: [[506.600 mm, 140.573 mm, 140.573 mm], [505.900 mm, 134.315 mm, 134.315 mm]], d: 2.400 mm)
+  leg3 = tube(along: [[506.600 mm, 76.077 mm, 183.667 mm], [505.900 mm, 72.691 mm, 175.491 mm]], d: 2.400 mm)
+  leg10 = tube(along: [[506.600 mm, -140.573 mm, -140.573 mm], [505.900 mm, -134.315 mm, -134.315 mm]], d: 2.400 mm)
+  leg11 = tube(along: [[506.600 mm, -76.077 mm, -183.667 mm], [505.900 mm, -72.691 mm, -175.491 mm]], d: 2.400 mm)
+  leg12 = tube(along: [[506.600 mm, -0.000 mm, -198.800 mm], [505.900 mm, -0.000 mm, -189.950 mm]], d: 2.400 mm)
+  leg13 = tube(along: [[506.600 mm, 76.077 mm, -183.667 mm], [505.900 mm, 72.691 mm, -175.491 mm]], d: 2.400 mm)
+  leg14 = tube(along: [[506.600 mm, 140.573 mm, -140.573 mm], [505.900 mm, 134.315 mm, -134.315 mm]], d: 2.400 mm)
+  leg15 = tube(along: [[506.600 mm, 183.667 mm, -76.077 mm], [505.900 mm, 175.491 mm, -72.691 mm]], d: 2.400 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

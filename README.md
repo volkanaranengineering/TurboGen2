@@ -1,59 +1,63 @@
 # TurboGen2 · Gaz türbinli elektrik üretimi
 
-**Güncel tasarım: TG200 Tasarım Revizyonu 4.1 · 27 Aralık 2026** · [Detay tasarım dosyaları](detail-design/README.md) · [English](README.en.md)
+**Güncel tasarım: TG200 Tasarım Revizyonu 4.2 · 27 Aralık 2026** · [Detay tasarım dosyaları](detail-design/README.md) · [English](README.en.md)
 
-![TG200 Revizyon 4.1, kesit görünüş](detail-design/turbogen2-cad/pictures-r4.1/TG200-R4.1-cutaway-video-still.jpg)
+![TG200 Revizyon 4.2, kesit görünüş](detail-design/turbogen2-cad/pictures-r4.2/report-stills/03-cutaway.jpg)
 
 TG200, 200 kW elektrik gücü üreten tek milli bir türbogeneratördür. Santrifüj kompresör, üç kademeli eksenel türbin ve doğrudan tahrikli sürekli mıknatıslı generatör aynı eksendedir. Detay tasarımda çekirdek makineye yakıt, yağ, soğutma, kontrol, yangın koruma ve hava giriş sistemleri eklendi, dış donanımın yerleşimi yenilendi.
 
 > Bu çalışma ilk geçiş düzeyinde bir kavramdır. **Yetkili bir mühendis tarafından denetlenmemiştir ve imalat için kullanılamaz.** Göbek parçalanması muhafaza içinde tutulmaz. Bu yüzden rotor parçaları kritik parça sayılır.
 
-## TG200 Revizyon 4.1
+## TG200 Revizyon 4.2
 
 | Tasarım verisi | Değer |
 |---|---:|
 | DA çıkış gücü ve gerilimi | 200 kW · 400 V |
 | Anma devri | 45 000 dev/dak |
-| Yakıt debisi, deniz seviyesi ISA | 102,6 kg/h |
-| Yakıt debisi, 20 000 ft ISA +20 °C | 76,9 kg/h |
-| Kuru kütle, parça listesinden | 176,5 kg |
+| Yakıt debisi, deniz seviyesi ISA | 102,7 kg/h |
+| Yakıt debisi, 20 000 ft ISA +20 °C | 77,0 kg/h |
+| Kuru kütle, parça listesinden | 178,1 kg |
 | Kuru kütle, tasarım bütçesi | 170,8 kg |
 | Uçağa bağlı radyatör ve fanlar | 12,3 kg |
 | Sensör sayısı | 77 |
 
-Yakıt debileri yeni motor içindir ve buzlanma önleme kapalıyken hesaplanmıştır. Türbin verimi 6 puan düşük olursa deniz seviyesindeki değer 114,3 kg/h olur. Parça listesindeki kütle bütçeden 5,7 kg fazladır. Listedeki 212 satırın 12’sinde henüz kütle yoktur.
+Yakıt debileri yeni motor içindir ve buzlanma önleme kapalıyken hesaplanmıştır. Türbin verimi 6 puan düşük olursa deniz seviyesindeki değer 114,4 kg/h olur. Parça listesindeki kütle bütçeden 7,3 kg fazladır. Listedeki 222 satırın 12’sinde henüz kütle yoktur.
 
-**Revizyon 4.1 ile değişenler**
+**Revizyon 4.2 ile değişenler**
 
-- Yanma odası gömlekleri HAYNES 230 (ısıl bariyer kaplamalı), kubbe HASTELLOY X.
-- Üç lüle halkası da kanatlarıyla tek parça dökülen MAR-M 247 yarım halkalar. Birinci ve ikinci kademe kanat ucu halkaları HAYNES 230.
-- Generatör yatakları 35 × 62 × 14 mm, çekirdek yataklarıyla aynı parça.
-- Cıvatalar göreve göre Inconel 718, Waspaloy veya A-286.
-- Revizyon 4’ün dış yerleşimi korunur: elektronik üst güvertede, akışkan donanımı alt çerçevededir.
+- Aşırı hız koruması 55 çalışma noktasının hepsinde hesaplandı. Hızlı korumalardan biri çalışırsa mil koptuğunda hız en çok %112’ye çıkar.
+- Türbin kanatları yönlü katılaştırılmış MAR-M 247 LC. Kanat muhafaza halkası kalınlaştırıldı (7 / 8 / 9 mm).
+- 16 pilot meme ve iki yanma odası gömleğinde sıra başına 16 hava deliği. Böylece tam güç aralığında bir kanat titreşim moduyla çakışan uyarı kaldırıldı.
+- Yanma odası dış gömleğine film soğutma eklendi. Metal sıcaklığı 850–910 °C olarak tahmin ediliyor.
+- Generatör yataklarının esnek kafesleri ve yağ filmli sönümleyicileri tasarlandı. Fazla rijit çıkan çekirdek yatak kafeslerinin çubukları inceltildi.
+- Kompresör çarkı gömleğine aşınabilir kaplama eklendi. 28 V batarya 250 Wh oldu.
 
 ### Dosyalar
 
 | Konu | Dosyalar |
 |---|---|
-| Çekirdek makine | [Geometri ve malzeme verisi](detail-design/turbogen2-design-r4.1-core/TG200-core-r4.1.json) · [Değişiklikler](detail-design/turbogen2-design-r4.1-core/changes-r4.1.json) · [Açıklama](detail-design/turbogen2-design-r4.1-core/README.md) |
-| Sistemler ve dış yerleşim | [Sistem verisi](detail-design/turbogen2-design-r4-externals/TG200-systems-r4.json) · [Bileşen listesi](detail-design/turbogen2-design-r4-externals/parts-r4.csv) · [Açıklama](detail-design/turbogen2-design-r4-externals/README.md) |
-| Malzeme listesi (BOM) | [Excel çalışma kitabı](detail-design/turbogen2-bom-r4.1/TG200-BOM-R4.1.xlsx): 212 satır, malzemeler, aday tedarikçiler, açık noktalar |
-| 3B model | [Model kaynağı ve betikler](detail-design/turbogen2-cad/README.md) |
-| Videolar | [Tanıtım turu, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [İmalat ve montaj, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
-| Tasarım incelemesi | [Bulgular ve açık noktalar](detail-design/turbogen2-review-r3/findings.md) |
+| **Tasarım raporu** | [PDF, 39 sayfa](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.2.pdf) · [Word](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.2.docx): Revizyon 4.2’nin ayrıntılı Türkçe raporu, tüm sonuçlar hesaptır |
+| Çekirdek makine | [Geometri ve malzeme verisi](detail-design/turbogen2-design-r4.2/TG200-core-r4.2.json) · [Değişiklikler](detail-design/turbogen2-design-r4.2/changes-r4.2.json) · [Açıklama](detail-design/turbogen2-design-r4.2/README.md) |
+| Sistemler ve dış yerleşim | [Sistem verisi](detail-design/turbogen2-design-r4.2/TG200-systems-r4.2.json) · [Revizyon 4 yerleşim açıklaması](detail-design/turbogen2-design-r4-externals/README.md) |
+| Malzeme listesi (BOM) | [Excel çalışma kitabı](detail-design/turbogen2-bom-r4.2/TG200-BOM-R4.2.xlsx): 222 satır, malzemeler, aday tedarikçiler, açık noktalar |
+| 3B model | [Model kaynağı ve betikler](detail-design/turbogen2-cad/README.md) · [Resimler](detail-design/turbogen2-cad/pictures-r4.2/) |
+| Videolar (Revizyon 4.1’i gösterir) | [Tanıtım turu, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [İmalat ve montaj, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
+| Tasarım incelemesi | [Bulgular ve açık noktalar](detail-design/turbogen2-review-r3/findings.md) · [Revizyon 4.1’de bulunan hatalar](detail-design/turbogen2-report-review/findings.md) |
 | Çevrim çözücüsü | [Python paketi](detail-design/turbogen2-solver/README.md), arşivdeki MATLAB sonuçlarıyla karşılaştırılmıştır |
 
-![TG200 Revizyon 4.1, dört görünüş](detail-design/turbogen2-cad/pictures-r4.1/TG200-R4.1-complete-four-views.png)
+![TG200 Revizyon 4.2, dört görünüş](detail-design/turbogen2-cad/pictures-r4.2/TG200-R4.2-complete-four-views.png)
 
 ### Başlıca açık noktalar
 
-- Dış gömlek HAYNES 230 ile de film soğutma ister. Soğutma delikleri henüz tasarlanmadı.
+- Mil kopar, yalnızca hız sınırı koruması çalışır ve iki yakıt valfi de yavaş kapanırsa hız %122,3’e çıkar. Bu, %120’lik disk tasarım hızının üzerindedir.
+- Gömlek soğutması ve yanma odası sıcaklıkları el hesabıdır. Yanma analizi ve deney gerekir.
+- Difüzör kanatlarının surge payına etkisi, akış analizi ve kompresör deneyi yapılana kadar bilinmiyor.
 - 13 bar basınç veren uygun kütlede yakıt pompası ile 28 V soğutma sıvısı pompası için hazır ürün bulunamadı.
 - Dış taşıyıcı yapı, borular ve güverte için yalnızca el hesabı vardır. Sonlu eleman ve titreşim analizi yapılmadı.
-- Lüle dökümlerinin ısıl gerilmesi ve yeni malzemelerle türbin kanat ucu boşlukları hesaplanmadı.
+- Lüle dökümlerinin ısıl gerilmesi ve türbin kanat ucu boşlukları hesaplanmadı.
 - Tedarikçiler açık kaynaklardan bulunmuş adaylardır, hiçbiriyle görüşülmedi.
 
-İncelemeyi, tasarımı yapandan bağımsız çalışan ayrı bir yapay zekâ incelemecisi yaptı. Bulguların “kapalı” olması yalnızca bu kavram aşaması için geçerlidir.
+İncelemeyi, tasarımı yapandan bağımsız çalışan ayrı bir yapay zekâ incelemecisi yaptı. 70 bulgunun tümü kapatıldı, ancak bu yalnızca bu kavram aşaması için geçerlidir.
 
 ### TG400’ün durumu
 

@@ -11,3 +11,4 @@
 *.jpg binary
 *.xlsx binary
 *.json text eol=lf
+*.docx binary

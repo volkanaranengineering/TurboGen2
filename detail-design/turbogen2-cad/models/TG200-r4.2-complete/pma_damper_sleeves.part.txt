@@ -1,0 +1,19 @@
+partdown 3
+part "Alternator damper sleeves" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#a8b0b6"
+  made by machine then grind
+  // Front sleeve, shrink fit in the end bell; 0.06 mm oil film to the cage
+  sketch sleeve0_plan on xz { outline = polygon([[25.000 mm, 33.260 mm], [43.000 mm, 33.260 mm], [43.000 mm, 34.800 mm], [25.000 mm, 34.800 mm]]) }
+  sleeve0 = revolve(sleeve0_plan, axis: x)
+  // Rear sleeve, shrink fit in the end bell; 0.06 mm oil film to the cage
+  sketch sleeve1_plan on xz { outline = polygon([[225.000 mm, 33.260 mm], [243.000 mm, 33.260 mm], [243.000 mm, 34.800 mm], [225.000 mm, 34.800 mm]]) }
+  sleeve1 = revolve(sleeve1_plan, axis: x)
+  frame feed0_fr = place(origin: [39.750 mm, -0.000 mm, -30.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch feed0_plan on feed0_fr { outline = circle(d: 1.500 mm) }
+  feed0 = cut(feed0_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame feed1_fr = place(origin: [228.250 mm, -0.000 mm, -30.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch feed1_plan on feed1_fr { outline = circle(d: 1.500 mm) }
+  feed1 = cut(feed1_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

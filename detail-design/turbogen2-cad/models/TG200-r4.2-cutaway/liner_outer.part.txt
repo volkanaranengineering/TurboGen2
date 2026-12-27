@@ -1,0 +1,54 @@
+partdown 3
+part "Outer burner liner" {
+  material "HAYNES 230" (density: 8970 kg/m3)
+  color "#9a6b4f"
+  made by spin then weld then drill
+  // Outer liner and transition; ribs 0.4 high, pitch 4, on the cold side
+  sketch liner_plan on xz { wall = polygon([[492.000 mm, 165.000 mm], [608.000 mm, 165.000 mm], [649.000 mm, 94.205 mm], [649.000 mm, 95.405 mm], [608.500 mm, 166.000 mm], [492.000 mm, 166.000 mm]])
+    outline = wall + rect(0.400 mm, 0.900 mm, center: [498.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [502.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [506.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [510.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [514.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [518.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [522.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [526.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [530.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [534.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [538.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [542.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [546.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [550.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [554.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [558.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [562.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [566.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [570.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [574.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [578.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [582.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [586.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [590.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [594.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [598.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [602.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [606.000 mm, 165.950 mm]) + rect(0.400 mm, 0.900 mm, center: [610.000 mm, 163.335 mm]) }
+  liner = revolve(liner_plan, axis: x)
+  // Film slots 1.5 high, skirts 6 long and 0.8 thick
+  sketch skirt0_plan on xz { outline = polygon([[503.000 mm, 165.500 mm], [503.000 mm, 162.700 mm], [509.000 mm, 162.700 mm], [509.000 mm, 163.500 mm], [503.800 mm, 163.500 mm], [503.800 mm, 165.500 mm]]) }
+  skirt0 = revolve(skirt0_plan, axis: x)
+  sketch skirt1_plan on xz { outline = polygon([[530.000 mm, 165.500 mm], [530.000 mm, 162.700 mm], [536.000 mm, 162.700 mm], [536.000 mm, 163.500 mm], [530.800 mm, 163.500 mm], [530.800 mm, 165.500 mm]]) }
+  skirt1 = revolve(skirt1_plan, axis: x)
+  sketch skirt2_plan on xz { outline = polygon([[556.000 mm, 165.500 mm], [556.000 mm, 162.700 mm], [562.000 mm, 162.700 mm], [562.000 mm, 163.500 mm], [556.800 mm, 163.500 mm], [556.800 mm, 165.500 mm]]) }
+  skirt2 = revolve(skirt2_plan, axis: x)
+  sketch skirt3_plan on xz { outline = polygon([[586.000 mm, 165.500 mm], [586.000 mm, 162.700 mm], [592.000 mm, 162.700 mm], [592.000 mm, 163.500 mm], [586.800 mm, 163.500 mm], [586.800 mm, 165.500 mm]]) }
+  skirt3 = revolve(skirt3_plan, axis: x)
+  frame primary_fr = place(origin: [518.000 mm, 159.868 mm, 31.800 mm], z: [0, 0.980785, 0.195090], x: [1, 0, 0])
+  sketch primary_plan on primary_fr { outline = circle(d: 11.000 mm) }
+  primary = cut(primary_plan, depth: 5.000 mm, from: -5.000 mm)
+  primary_row = spin(primary, count: 16, about: x)
+  // Primary holes midway between the injectors, dilution holes in line with them
+  sketch dilution_plan on xy(163.000 mm) { outline = circle(d: 12.900 mm, center: [572.000 mm, 0]) }
+  dilution = cut(dilution_plan, depth: 5.000 mm, from: -5.000 mm)
+  dilution_rows = spin(dilution, count: 16, about: x)
+  frame igniter_gap0_fr = place(origin: [518.000 mm, 115.258 mm, 115.258 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch igniter_gap0_plan on igniter_gap0_fr { outline = circle(d: 9.000 mm) }
+  igniter_gap0 = cut(igniter_gap0_plan, depth: 5.000 mm, from: -5.000 mm)
+  frame igniter_gap1_fr = place(origin: [518.000 mm, -115.258 mm, -115.258 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch igniter_gap1_plan on igniter_gap1_fr { outline = circle(d: 9.000 mm) }
+  igniter_gap1 = cut(igniter_gap1_plan, depth: 5.000 mm, from: -5.000 mm)
+  // 480 metering holes of 1.6 mm, 120 for each slot, cut in groups of three
+  sketch meter_plan on xy(164.300 mm) { outline = circle(d: 1.600 mm, center: [505.500 mm, -8.662 mm]) + circle(d: 1.600 mm, center: [505.500 mm, 0]) + circle(d: 1.600 mm, center: [505.500 mm, 8.662 mm]) + circle(d: 1.600 mm, center: [532.500 mm, -8.662 mm]) + circle(d: 1.600 mm, center: [532.500 mm, 0]) + circle(d: 1.600 mm, center: [532.500 mm, 8.662 mm]) + circle(d: 1.600 mm, center: [558.500 mm, -8.662 mm]) + circle(d: 1.600 mm, center: [558.500 mm, 0]) + circle(d: 1.600 mm, center: [558.500 mm, 8.662 mm]) + circle(d: 1.600 mm, center: [588.500 mm, -8.662 mm]) + circle(d: 1.600 mm, center: [588.500 mm, 0]) + circle(d: 1.600 mm, center: [588.500 mm, 8.662 mm]) }
+  meter = cut(meter_plan, depth: 5.000 mm, from: -5.000 mm)
+  meter_rows = spin(meter, count: 40, about: x)
+  frame pin_hole2_fr = place(origin: [500.000 mm, -134.698 mm, -90.002 mm], z: [0, -0.831470, -0.555570], x: [1, 0, 0])
+  sketch pin_hole2_plan on pin_hole2_fr { outline = circle(d: 5.200 mm) }
+  pin_hole2 = cut(pin_hole2_plan, depth: 8.000 mm, from: -8.000 mm)
+  frame pin_hole3_fr = place(origin: [500.000 mm, 10.595 mm, -161.653 mm], z: [0, 0.065403, -0.997859], x: [1, 0, 0])
+  sketch pin_hole3_plan on pin_hole3_fr { outline = circle(d: 5.200 mm) }
+  pin_hole3 = cut(pin_hole3_plan, depth: 8.000 mm, from: -8.000 mm)
+  frame pin_hole4_fr = place(origin: [500.000 mm, 145.293 mm, -71.651 mm], z: [0, 0.896873, -0.442289], x: [1, 0, 0])
+  sketch pin_hole4_plan on pin_hole4_fr { outline = circle(d: 5.200 mm) }
+  pin_hole4 = cut(pin_hole4_plan, depth: 8.000 mm, from: -8.000 mm)
+  frame pin_hole5_fr = place(origin: [500.000 mm, 134.698 mm, 90.002 mm], z: [0, 0.831470, 0.555570], x: [1, 0, 0])
+  sketch pin_hole5_plan on pin_hole5_fr { outline = circle(d: 5.200 mm) }
+  pin_hole5 = cut(pin_hole5_plan, depth: 8.000 mm, from: -8.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -41,7 +41,7 @@ Fuel flows are for a new engine with anti-ice off. With turbine efficiency 6 poi
 | Systems and external layout | [Systems data](detail-design/turbogen2-design-r4.2/TG200-systems-r4.2.json) · [Revision 4 layout notes](detail-design/turbogen2-design-r4-externals/README.md) |
 | Bill of materials | [Excel workbook](detail-design/turbogen2-bom-r4.2/TG200-BOM-R4.2.xlsx): 222 lines, materials, candidate vendors, open points |
 | 3D model | [Model source and scripts](detail-design/turbogen2-cad/README.md) · [Pictures](detail-design/turbogen2-cad/pictures-r4.2/) |
-| Videos (they show Revision 4.1) | [Walkthrough, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [Manufacturing and assembly, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
+| Videos (in Turkish) | [Walkthrough, 215 s](detail-design/turbogen2-cad/video/TG200-tanitim-r4.2-tr.mp4) · [Manufacturing and assembly, 224 s](detail-design/turbogen2-cad/video/TG200-imalat-montaj-r4.2-tr.mp4). Computer-generated narration, Turkish subtitle files in the same folder |
 | Design review | [Findings and open points](detail-design/turbogen2-review-r3/findings.md) · [Errors found in Revision 4.1](detail-design/turbogen2-report-review/findings.md) |
 | Cycle solver | [Python package](detail-design/turbogen2-solver/README.md), compared with the archived MATLAB results |
 

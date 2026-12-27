@@ -35,6 +35,7 @@ Yakıt debileri yeni motor içindir ve buzlanma önleme kapalıyken hesaplanmı�
 
 | Konu | Dosyalar |
 |---|---|
+| **Tasarım raporu** | [PDF, 34 sayfa](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.1.pdf) · [Word](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.1.docx): Revizyon 4.1’in ayrıntılı Türkçe raporu, tüm sonuçlar hesaptır |
 | Çekirdek makine | [Geometri ve malzeme verisi](detail-design/turbogen2-design-r4.1-core/TG200-core-r4.1.json) · [Değişiklikler](detail-design/turbogen2-design-r4.1-core/changes-r4.1.json) · [Açıklama](detail-design/turbogen2-design-r4.1-core/README.md) |
 | Sistemler ve dış yerleşim | [Sistem verisi](detail-design/turbogen2-design-r4-externals/TG200-systems-r4.json) · [Bileşen listesi](detail-design/turbogen2-design-r4-externals/parts-r4.csv) · [Açıklama](detail-design/turbogen2-design-r4-externals/README.md) |
 | Malzeme listesi (BOM) | [Excel çalışma kitabı](detail-design/turbogen2-bom-r4.1/TG200-BOM-R4.1.xlsx): 212 satır, malzemeler, aday tedarikçiler, açık noktalar |

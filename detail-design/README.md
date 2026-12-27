@@ -10,6 +10,7 @@ Current state of the detail design that follows the studies in the rest of this 
 | [`turbogen2-cad/`](turbogen2-cad/) | 3D model source, pictures, videos | TG200 at 4.1, TG400 at 3 |
 | [`turbogen2-review-r3/`](turbogen2-review-r3/findings.md) | Review findings and open points | Revisions 3 and 4 |
 | [`turbogen2-design-r3-core/`](turbogen2-design-r3-core/), [`turbogen2-design-r3-systems/`](turbogen2-design-r3-systems/) | Revision 3 data and calculation scripts | TG400 current; basis for TG200 4.1 |
+| [`turbogen2-report-tr/`](turbogen2-report-tr/) | Detailed design report in Turkish, PDF and Word | TG200, current |
 | [`turbogen2-solver/`](turbogen2-solver/) | Python cycle solver, checked against the MATLAB results | Both |
 
 The review was done by a separate AI reviewer working independently of the designer. "Closed" in the findings means closed for this concept stage.

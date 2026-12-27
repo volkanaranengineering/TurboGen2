@@ -35,6 +35,7 @@ Fuel flows are for a new engine with anti-ice off. With turbine efficiency 6 poi
 
 | Subject | Files |
 |---|---|
+| **Design report (Turkish)** | [PDF, 34 pages](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.1.pdf) · [Word](detail-design/turbogen2-report-tr/TG200-tasarim-raporu-r4.1.docx): detailed report on Revision 4.1, all results calculated |
 | Core machine | [Geometry and materials](detail-design/turbogen2-design-r4.1-core/TG200-core-r4.1.json) · [Changes](detail-design/turbogen2-design-r4.1-core/changes-r4.1.json) · [Notes](detail-design/turbogen2-design-r4.1-core/README.md) |
 | Systems and external layout | [Systems data](detail-design/turbogen2-design-r4-externals/TG200-systems-r4.json) · [Component list](detail-design/turbogen2-design-r4-externals/parts-r4.csv) · [Notes](detail-design/turbogen2-design-r4-externals/README.md) |
 | Bill of materials | [Excel workbook](detail-design/turbogen2-bom-r4.1/TG200-BOM-R4.1.xlsx): 212 lines, materials, candidate vendors, open points |

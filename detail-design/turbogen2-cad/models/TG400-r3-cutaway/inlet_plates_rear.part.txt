@@ -1,0 +1,23 @@
+partdown 3
+part "Inlet service plates, rear part" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#93a7b5"
+  made by form then weld
+  // First-pass size, not for manufacture
+  // Welded to the shell; the bearing struts carry on their shape
+  frame plate_fr = place(origin: [391.737 mm, -0.000 mm, -84.853 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch plate_plan on plate_fr { outline = polygon([[-47.305 mm, 12.728 mm], [47.942 mm, 12.728 mm], [47.942 mm, -12.728 mm], [-47.305 mm, -12.728 mm]]) - polygon([[-47.305 mm, 11.314 mm], [47.942 mm, 11.314 mm], [47.942 mm, -11.314 mm], [-47.305 mm, -11.314 mm]]) }
+  plate = extrude(plate_plan, 148.422 mm)
+  plates = spin(plate, count: 5, about: x)
+  // Follow the inner wall
+  sketch hub_trim_plan on xz { outline = polygon([[325.269 mm, 0], [445.477 mm, 0], [445.477 mm, 101.193 mm], [441.647 mm, 104.977 mm], [437.729 mm, 108.987 mm], [433.810 mm, 113.066 mm], [429.891 mm, 117.146 mm], [425.973 mm, 121.156 mm], [422.054 mm, 125.027 mm], [418.136 mm, 128.693 mm], [414.217 mm, 132.093 mm], [410.299 mm, 135.166 mm], [406.380 mm, 137.862 mm], [402.462 mm, 140.133 mm], [398.543 mm, 141.941 mm], [394.625 mm, 143.256 mm], [390.706 mm, 144.053 mm], [386.787 mm, 144.320 mm], [325.269 mm, 144.320 mm]]) }
+  hub_trim = cut(hub_trim_plan, axis: x)
+  // Follow the outer wall
+  sketch wall_trim_plan on xz { outline = polygon([[386.222 mm, 268.701 mm], [386.222 mm, 231.365 mm], [386.363 mm, 231.436 mm], [395.367 mm, 231.436 mm], [404.148 mm, 231.436 mm], [412.444 mm, 231.053 mm], [420.273 mm, 229.394 mm], [427.656 mm, 227.319 mm], [434.612 mm, 224.855 mm], [439.679 mm, 222.667 mm], [445.477 mm, 212.132 mm], [445.477 mm, 268.701 mm]]) }
+  wall_trim = cut(wall_trim_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

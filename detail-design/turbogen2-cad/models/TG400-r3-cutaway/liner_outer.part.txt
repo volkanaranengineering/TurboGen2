@@ -1,0 +1,32 @@
+partdown 3
+part "Outer burner liner" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#9a6b4f"
+  made by spin then weld then drill
+  // Outer liner and transition
+  sketch liner_plan on xz { outline = polygon([[695.793 mm, 233.345 mm], [859.842 mm, 233.345 mm], [917.823 mm, 133.225 mm], [917.823 mm, 134.922 mm], [860.549 mm, 234.759 mm], [695.793 mm, 234.759 mm]]) }
+  liner = revolve(liner_plan, axis: x)
+  sketch primary_plan on xy(229.103 mm) { outline = circle(d: 12.728 mm, center: [728.322 mm, 0]) }
+  primary = cut(primary_plan, depth: 11.314 mm, from: -11.314 mm)
+  primary_row = spin(primary, count: 24, about: x)
+  sketch dilution_plan on xy(229.103 mm) { outline = circle(d: 18.385 mm, center: [808.930 mm, 0]) }
+  dilution = cut(dilution_plan, depth: 11.314 mm, from: -11.314 mm)
+  dilution_row = spin(dilution, count: 24, about: x)
+  frame pin_hole2_fr = place(origin: [707.107 mm, -190.492 mm, -127.283 mm], z: [0, -0.831470, -0.555570], x: [1, 0, 0])
+  sketch pin_hole2_plan on pin_hole2_fr { outline = circle(d: 7.354 mm) }
+  pin_hole2 = cut(pin_hole2_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame pin_hole3_fr = place(origin: [707.107 mm, 14.984 mm, -228.612 mm], z: [0, 0.065403, -0.997859], x: [1, 0, 0])
+  sketch pin_hole3_plan on pin_hole3_fr { outline = circle(d: 7.354 mm) }
+  pin_hole3 = cut(pin_hole3_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame pin_hole4_fr = place(origin: [707.107 mm, 205.476 mm, -101.329 mm], z: [0, 0.896873, -0.442289], x: [1, 0, 0])
+  sketch pin_hole4_plan on pin_hole4_fr { outline = circle(d: 7.354 mm) }
+  pin_hole4 = cut(pin_hole4_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame pin_hole5_fr = place(origin: [707.107 mm, 190.492 mm, 127.283 mm], z: [0, 0.831470, 0.555570], x: [1, 0, 0])
+  sketch pin_hole5_plan on pin_hole5_fr { outline = circle(d: 7.354 mm) }
+  pin_hole5 = cut(pin_hole5_plan, depth: 11.314 mm, from: -11.314 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

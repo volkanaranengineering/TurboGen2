@@ -1,0 +1,29 @@
+partdown 3
+part "Upper deck base plate, rear" {
+  material "2219-T87" (density: 2840 kg/m3)
+  color "#a9b4bd"
+  made by machine then braze
+  // Hollow ribbed plate from beam to beam: 1.2 skins, ribs at 30; laps the front sheet by 6; also shields the boxes from the compressor case
+  sketch plate_plan on xy(198.050 mm) { outline = rect(190.000 mm, 192.000 mm, center: [375.000 mm, 64.000 mm]) }
+  plate = extrude(plate_plan, 9.950 mm)
+  sketch cell0_plan on xy(199.250 mm) { outline = rect(28.000 mm, 168.000 mm, center: [302.000 mm, 64.000 mm]) }
+  cell0 = cut(cell0_plan, depth: 7.550 mm, from: -7.550 mm)
+  sketch cell1_plan on xy(199.250 mm) { outline = rect(28.800 mm, 168.000 mm, center: [331.600 mm, 64.000 mm]) - rect(20.000 mm, 20.000 mm, center: [352.000 mm, 5.000 mm]) }
+  cell1 = cut(cell1_plan, depth: 7.550 mm, from: -7.550 mm)
+  sketch cell2_plan on xy(199.250 mm) { outline = rect(28.800 mm, 168.000 mm, center: [361.600 mm, 64.000 mm]) - rect(20.000 mm, 20.000 mm, center: [352.000 mm, 5.000 mm]) }
+  cell2 = cut(cell2_plan, depth: 7.550 mm, from: -7.550 mm)
+  sketch cell3_plan on xy(199.250 mm) { outline = rect(28.800 mm, 168.000 mm, center: [391.600 mm, 64.000 mm]) }
+  cell3 = cut(cell3_plan, depth: 7.550 mm, from: -7.550 mm)
+  sketch cell4_plan on xy(199.250 mm) { outline = rect(28.800 mm, 168.000 mm, center: [421.600 mm, 64.000 mm]) }
+  cell4 = cut(cell4_plan, depth: 7.550 mm, from: -7.550 mm)
+  sketch cell5_plan on xy(199.250 mm) { outline = rect(31.600 mm, 168.000 mm, center: [453.000 mm, 64.000 mm]) }
+  cell5 = cut(cell5_plan, depth: 7.550 mm, from: -7.550 mm)
+  // Step over the front sheet
+  sketch lap_plan on xy(190.000 mm) { outline = rect(16.050 mm, 340.000 mm, center: [278.025 mm, 0]) }
+  lap = cut(lap_plan, depth: 10.050 mm, from: -10.050 mm)
+  sketch fill_hole_plan on xy(190.000 mm) { outline = rect(14.000 mm, 14.000 mm, center: [352.000 mm, 5.000 mm], corner: 6.000 mm) }
+  fill_hole = cut(fill_hole_plan, depth: 30.000 mm, from: -30.000 mm)
+  sketch spacers_plan on xy(207.900 mm) { outline = repeat(circle(d: 12.000 mm), at: [[296.000 mm, 66.000 mm], [296.000 mm, 142.000 mm], [456.000 mm, 66.000 mm], [456.000 mm, 142.000 mm], [372.000 mm, -18.000 mm], [372.000 mm, 28.000 mm], [410.000 mm, -18.000 mm], [410.000 mm, 28.000 mm]]) }
+  spacers = extrude(spacers_plan, 2.050 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

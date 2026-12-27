@@ -1,0 +1,38 @@
+partdown 3
+part "Coolant pump" {
+  material "6061-T6"
+  color "#5f8ea8"
+  made by cast then machine
+  sketch motor_plan on yz(77.739 mm) { outline = circle(d: 89.095 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor = extrude(motor_plan, 101.860 mm)
+  sketch motor_fin1_plan on yz(87.643 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin1 = extrude(motor_fin1_plan, 2.828 mm)
+  sketch motor_fin2_plan on yz(98.961 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin2 = extrude(motor_fin2_plan, 2.828 mm)
+  sketch motor_fin3_plan on yz(110.278 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin3 = extrude(motor_fin3_plan, 2.828 mm)
+  sketch motor_fin4_plan on yz(121.596 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin4 = extrude(motor_fin4_plan, 2.828 mm)
+  sketch motor_fin5_plan on yz(132.914 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin5 = extrude(motor_fin5_plan, 2.828 mm)
+  sketch motor_fin6_plan on yz(144.232 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin6 = extrude(motor_fin6_plan, 2.828 mm)
+  sketch motor_fin7_plan on yz(155.550 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin7 = extrude(motor_fin7_plan, 2.828 mm)
+  sketch motor_fin8_plan on yz(166.867 mm) { outline = circle(d: 98.995 mm, center: [-212.100 mm, -206.501 mm]) }
+  motor_fin8 = extrude(motor_fin8_plan, 2.828 mm)
+  sketch volute_plan on yz(23.999 mm) { outline = circle(d: 104.652 mm, center: [-212.100 mm, -206.501 mm]) }
+  volute = extrude(volute_plan, 55.154 mm)
+  sketch inlet_plan on yz(11.271 mm) { outline = circle(d: 45.255 mm, center: [-212.100 mm, -206.501 mm]) }
+  inlet = extrude(inlet_plan, 14.142 mm)
+  frame port0_fr = place(origin: [84.899 mm, -219.018 mm, -268.567 mm], z: [0.000000, 0.578013, 0.816027], x: [0.000000, -0.816027, 0.578013])
+  sketch port0_plan on port0_fr { outline = circle(d: 45.093 mm) }
+  port0 = extrude(port0_plan, 22.891 mm)
+  frame port1_fr = place(origin: [172.946 mm, -234.186 mm, -137.677 mm], z: [-0.593372, 0.656309, -0.466013], x: [-0.312529, 0.345679, 0.884778])
+  sketch port1_plan on port1_fr { outline = circle(d: 45.093 mm) }
+  port1 = extrude(port1_plan, 32.705 mm)
+  frame port2_fr = place(origin: [141.400 mm, -262.855 mm, -188.775 mm], z: [0.000000, 0.885686, -0.464285], x: [0.000000, 0.464285, 0.885686])
+  sketch port2_plan on port2_fr { outline = circle(d: 24.648 mm) }
+  port2 = extrude(port2_plan, 14.210 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

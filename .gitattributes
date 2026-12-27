@@ -6,3 +6,8 @@
 *.m text eol=lf
 *.py text eol=lf
 *.md text eol=lf
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.json text eol=lf

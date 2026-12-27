@@ -1,0 +1,9 @@
+partdown 3
+part "Seal buffer air lines" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9a3c9"
+  made by bend then weld
+  buffer_air_aft = tube(along: [[674.600 mm, 132.100 mm, -229.400 mm], [674.600 mm, 145.699 mm, -254.599 mm], [674.600 mm, 145.699 mm, -384.700 mm], [674.600 mm, 178.199 mm, -384.700 mm], [1258.700 mm, 178.199 mm, -384.700 mm], [1241.699 mm, 289.200 mm, -93.900 mm], [1241.699 mm, 78.100 mm, -25.300 mm]], d: 8.499 mm, bend: 13.599 mm)
+  buffer_air_front = tube(along: [[674.600 mm, -132.100 mm, -229.400 mm], [674.600 mm, -142.800 mm, -261.600 mm], [511.900 mm, -142.800 mm, -261.600 mm], [511.900 mm, -42.400 mm, -261.600 mm], [483.701 mm, -42.400 mm, -261.600 mm], [483.701 mm, -42.400 mm, -237.700 mm]], d: 8.499 mm, bend: 13.536 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

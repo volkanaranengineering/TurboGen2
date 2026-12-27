@@ -1,0 +1,12 @@
+partdown 3
+part "Earthed busbar cover" {
+  material "6061-T6"
+  color "#7f95a3"
+  made by fold then rivet
+  // Earthed metal sleeve round all three bars
+  sketch cover_plan on yz(173.000 mm) { outline = polygon([[55.283 mm, 87.149 mm], [65.800 mm, 79.508 mm], [104.600 mm, 132.911 mm], [104.600 mm, 203.970 mm], [91.600 mm, 203.970 mm], [91.600 mm, 137.135 mm]]) }
+  cover = extrude(cover_plan, 70.000 mm)
+  sketch inside_plan on yz(174.000 mm) { outline = polygon([[51.390 mm, 80.089 mm], [60.289 mm, 73.624 mm], [103.600 mm, 133.236 mm], [103.600 mm, 230.000 mm], [92.600 mm, 230.000 mm], [92.600 mm, 136.810 mm]]) }
+  inside = cut(inside_plan, depth: 68.000 mm, from: -68.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Inlet anti-ice valve" {
+  material "6061-T6"
+  color "#b9a3c9"
+  made by cast then machine
+  sketch body_plan on yz(408.000 mm) { outline = circle(d: 34.400 mm, center: [-215.000 mm, 62.000 mm]) }
+  body = extrude(body_plan, 42.000 mm)
+  sketch flange_plan on yz(445.000 mm) { outline = circle(d: 40.000 mm, center: [-215.000 mm, 62.000 mm]) }
+  flange = extrude(flange_plan, 5.000 mm)
+  sketch flange_b_plan on yz(408.000 mm) { outline = circle(d: 40.000 mm, center: [-215.000 mm, 62.000 mm]) }
+  flange_b = extrude(flange_b_plan, 4.000 mm)
+  sketch actuator_plan on yz(390.000 mm) { outline = circle(d: 28.000 mm, center: [-215.000 mm, 62.000 mm]) }
+  actuator = extrude(actuator_plan, 18.600 mm)
+  frame port0_fr = place(origin: [449.950 mm, -215.000 mm, 62.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 14.500 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [386.274 mm, -213.403 mm, 58.806 mm], z: [0.721995, -0.309426, 0.618853], x: [-0.568815, 0.243778, 0.785507])
+  sketch port1_plan on port1_fr { outline = circle(d: 14.500 mm) }
+  port1 = extrude(port1_plan, 12.762 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

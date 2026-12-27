@@ -1,0 +1,23 @@
+partdown 3
+part "Inner burner case" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#b08d6a"
+  made by spin then weld
+  // Outer wall; the aft end slides inside the first nozzle ring
+  sketch case_plan on xz { outline = polygon([[660.438 mm, 147.785 mm], [664.680 mm, 147.785 mm], [681.651 mm, 120.208 mm], [848.528 mm, 118.794 mm], [912.166 mm, 104.848 mm], [921.077 mm, 104.848 mm], [921.077 mm, 102.020 mm], [910.752 mm, 102.020 mm], [847.114 mm, 115.966 mm], [680.237 mm, 117.380 mm], [663.973 mm, 143.543 mm], [660.438 mm, 143.543 mm]]) }
+  case = revolve(case_plan, axis: x)
+  // Bolts to the back of the diffuser wall
+  sketch front_plate_plan on xz { outline = polygon([[660.438 mm, 73.539 mm], [664.680 mm, 73.539 mm], [664.680 mm, 147.078 mm], [660.438 mm, 147.078 mm]]) }
+  front_plate = revolve(front_plate_plan, axis: x)
+  // Heat shield around the shaft; its bore lets the shaft flange through
+  sketch shaft_tunnel_plan on xz { outline = polygon([[660.438 mm, 73.539 mm], [876.812 mm, 73.539 mm], [876.812 mm, 76.085 mm], [660.438 mm, 76.085 mm]]) }
+  shaft_tunnel = revolve(shaft_tunnel_plan, axis: x)
+  // Stops at x 620 so the flange bolts can be reached
+  sketch tunnel_web_plan on xz { outline = polygon([[872.570 mm, 74.246 mm], [876.812 mm, 74.246 mm], [876.812 mm, 111.016 mm], [872.570 mm, 111.723 mm]]) }
+  tunnel_web = revolve(tunnel_web_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

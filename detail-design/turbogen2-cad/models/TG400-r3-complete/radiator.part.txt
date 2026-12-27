@@ -1,0 +1,85 @@
+partdown 3
+part "Radiator module" {
+  material "6061-T6"
+  color "#9fb0b8"
+  made by cast then machine
+  sketch tank0_plan on xy(-679.400 mm) { outline = rect(820.240 mm, 35.355 mm, center: [275.800 mm, 229.822 mm], corner: 7.071 mm) }
+  tank0 = extrude(tank0_plan, 45.000 mm)
+  sketch tank1_plan on xy(-679.400 mm) { outline = rect(820.240 mm, 35.355 mm, center: [275.800 mm, -229.822 mm], corner: 7.071 mm) }
+  tank1 = extrude(tank1_plan, 45.000 mm)
+  sketch tube0_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [-129.794 mm, 0]) }
+  tube0 = extrude(tube0_plan, 36.515 mm)
+  sketch tube1_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [-98.573 mm, 0]) }
+  tube1 = extrude(tube1_plan, 36.515 mm)
+  sketch tube2_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [-67.352 mm, 0]) }
+  tube2 = extrude(tube2_plan, 36.515 mm)
+  sketch tube3_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [-36.130 mm, 0]) }
+  tube3 = extrude(tube3_plan, 36.515 mm)
+  sketch tube4_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [-4.909 mm, 0]) }
+  tube4 = extrude(tube4_plan, 36.515 mm)
+  sketch tube5_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [26.312 mm, 0]) }
+  tube5 = extrude(tube5_plan, 36.515 mm)
+  sketch tube6_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [57.534 mm, 0]) }
+  tube6 = extrude(tube6_plan, 36.515 mm)
+  sketch tube7_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [88.755 mm, 0]) }
+  tube7 = extrude(tube7_plan, 36.515 mm)
+  sketch tube8_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [119.976 mm, 0]) }
+  tube8 = extrude(tube8_plan, 36.515 mm)
+  sketch tube9_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [151.197 mm, 0]) }
+  tube9 = extrude(tube9_plan, 36.515 mm)
+  sketch tube10_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [182.419 mm, 0]) }
+  tube10 = extrude(tube10_plan, 36.515 mm)
+  sketch tube11_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [213.640 mm, 0]) }
+  tube11 = extrude(tube11_plan, 36.515 mm)
+  sketch tube12_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [244.861 mm, 0]) }
+  tube12 = extrude(tube12_plan, 36.515 mm)
+  sketch tube13_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [276.083 mm, 0]) }
+  tube13 = extrude(tube13_plan, 36.515 mm)
+  sketch tube14_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [307.304 mm, 0]) }
+  tube14 = extrude(tube14_plan, 36.515 mm)
+  sketch tube15_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [338.525 mm, 0]) }
+  tube15 = extrude(tube15_plan, 36.515 mm)
+  sketch tube16_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [369.747 mm, 0]) }
+  tube16 = extrude(tube16_plan, 36.515 mm)
+  sketch tube17_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [400.968 mm, 0]) }
+  tube17 = extrude(tube17_plan, 36.515 mm)
+  sketch tube18_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [432.189 mm, 0]) }
+  tube18 = extrude(tube18_plan, 36.515 mm)
+  sketch tube19_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [463.411 mm, 0]) }
+  tube19 = extrude(tube19_plan, 36.515 mm)
+  sketch tube20_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [494.632 mm, 0]) }
+  tube20 = extrude(tube20_plan, 36.515 mm)
+  sketch tube21_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [525.853 mm, 0]) }
+  tube21 = extrude(tube21_plan, 36.515 mm)
+  sketch tube22_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [557.075 mm, 0]) }
+  tube22 = extrude(tube22_plan, 36.515 mm)
+  sketch tube23_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [588.296 mm, 0]) }
+  tube23 = extrude(tube23_plan, 36.515 mm)
+  sketch tube24_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [619.517 mm, 0]) }
+  tube24 = extrude(tube24_plan, 36.515 mm)
+  sketch tube25_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [650.739 mm, 0]) }
+  tube25 = extrude(tube25_plan, 36.515 mm)
+  sketch tube26_plan on xy(-675.157 mm) { outline = rect(3.394 mm, 427.118 mm, center: [681.960 mm, 0]) }
+  tube26 = extrude(tube26_plan, 36.515 mm)
+  // Fan shroud
+  sketch fan_ring0_plan on xy(-764.323 mm) { outline = circle(r: 202.242 mm, center: [70.699 mm, 0]) - circle(r: 196.586 mm, center: [70.699 mm, 0]) }
+  fan_ring0 = extrude(fan_ring0_plan, 86.267 mm)
+  // Fan shroud
+  sketch fan_ring1_plan on xy(-764.323 mm) { outline = circle(r: 202.242 mm, center: [480.800 mm, 0]) - circle(r: 196.586 mm, center: [480.800 mm, 0]) }
+  fan_ring1 = extrude(fan_ring1_plan, 86.267 mm)
+  sketch duct_plate_plan on xy(-682.228 mm) { outline = rect(818.825 mm, 493.586 mm, corner: 5.657 mm, center: [275.800 mm, 0]) - circle(r: 196.586 mm, center: [70.699 mm, 0]) - circle(r: 196.586 mm, center: [480.800 mm, 0]) }
+  duct_plate = extrude(duct_plate_plan, 7.354 mm)
+  sketch arm00_plan on xy(-764.252 mm) { outline = rect(397.414 mm, 9.899 mm, center: [70.699 mm, 0], turn: 0 deg) }
+  arm00 = extrude(arm00_plan, 5.657 mm)
+  sketch arm01_plan on xy(-764.252 mm) { outline = rect(397.414 mm, 9.899 mm, center: [70.699 mm, 0], turn: 60 deg) }
+  arm01 = extrude(arm01_plan, 5.657 mm)
+  sketch arm02_plan on xy(-764.252 mm) { outline = rect(397.414 mm, 9.899 mm, center: [70.699 mm, 0], turn: 120 deg) }
+  arm02 = extrude(arm02_plan, 5.657 mm)
+  sketch arm10_plan on xy(-764.252 mm) { outline = rect(397.414 mm, 9.899 mm, center: [480.800 mm, 0], turn: 0 deg) }
+  arm10 = extrude(arm10_plan, 5.657 mm)
+  sketch arm11_plan on xy(-764.252 mm) { outline = rect(397.414 mm, 9.899 mm, center: [480.800 mm, 0], turn: 60 deg) }
+  arm11 = extrude(arm11_plan, 5.657 mm)
+  sketch arm12_plan on xy(-764.252 mm) { outline = rect(397.414 mm, 9.899 mm, center: [480.800 mm, 0], turn: 120 deg) }
+  arm12 = extrude(arm12_plan, 5.657 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

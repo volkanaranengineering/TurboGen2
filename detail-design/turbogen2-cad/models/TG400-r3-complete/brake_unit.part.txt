@@ -1,0 +1,33 @@
+partdown 3
+part "Brake resistor and chopper" {
+  material "6061-T6"
+  color "#4f6b80"
+  made by cast then machine
+  sketch body_plan on xy(254.550 mm) { outline = rect(183.800 mm, 254.599 mm, center: [106.100 mm, 0], corner: 8.485 mm) }
+  body = extrude(body_plan, 70.699 mm)
+  sketch rib0_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [32.938 mm, -128.714 mm]) }
+  rib0 = extrude(rib0_plan, 53.729 mm)
+  sketch rib1_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [51.323 mm, -128.714 mm]) }
+  rib1 = extrude(rib1_plan, 53.729 mm)
+  sketch rib2_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [69.708 mm, -128.714 mm]) }
+  rib2 = extrude(rib2_plan, 53.729 mm)
+  sketch rib3_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [88.093 mm, -128.714 mm]) }
+  rib3 = extrude(rib3_plan, 53.729 mm)
+  sketch rib4_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [106.478 mm, -128.714 mm]) }
+  rib4 = extrude(rib4_plan, 53.729 mm)
+  sketch rib5_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [124.862 mm, -128.714 mm]) }
+  rib5 = extrude(rib5_plan, 53.729 mm)
+  sketch rib6_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [143.247 mm, -128.714 mm]) }
+  rib6 = extrude(rib6_plan, 53.729 mm)
+  sketch rib7_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [161.632 mm, -128.714 mm]) }
+  rib7 = extrude(rib7_plan, 53.729 mm)
+  sketch rib8_plan on xy(263.035 mm) { outline = rect(3.536 mm, 5.657 mm, center: [180.017 mm, -128.714 mm]) }
+  rib8 = extrude(rib8_plan, 53.729 mm)
+  frame port0_fr = place(origin: [42.400 mm, 127.230 mm, 289.900 mm], z: [0.000000, -1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 45.093 mm) }
+  port0 = extrude(port0_plan, 12.729 mm)
+  frame port1_fr = place(origin: [87.700 mm, -116.465 mm, 243.217 mm], z: [0.000000, 0.673290, 0.739378], x: [0.000000, -0.739378, 0.673290])
+  sketch port1_plan on port1_fr { outline = circle(d: 45.093 mm) }
+  port1 = extrude(port1_plan, 24.113 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

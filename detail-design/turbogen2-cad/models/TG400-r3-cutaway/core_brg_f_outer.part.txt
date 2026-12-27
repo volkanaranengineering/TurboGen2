@@ -1,0 +1,14 @@
+partdown 3
+part "Bearing outer race" {
+  material "Bearing steel M50" (density: 7850 kg/m3)
+  color "#cfd4d8"
+  bought
+  sketch race_plan on xz { ring_shape = polygon([[488.389 mm, 34.012 mm], [504.389 mm, 34.012 mm], [504.389 mm, 40.000 mm], [488.389 mm, 40.000 mm]])
+    outline = ring_shape - circle(d: 8.736 mm, center: [496.389 mm, 32.500 mm]) }
+  race = revolve(race_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

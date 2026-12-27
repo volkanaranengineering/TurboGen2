@@ -1,0 +1,23 @@
+partdown 3
+part "Bearing lock nuts and key washers" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#5d666d"
+  bought
+  // Key washer
+  sketch front_washer_plan on xz { outline = polygon([[486.692 mm, 25.000 mm], [488.389 mm, 25.000 mm], [488.389 mm, 32.354 mm], [486.692 mm, 32.354 mm]]) }
+  front_washer = revolve(front_washer_plan, axis: x)
+  sketch front_nut_plan on xz { outline = polygon([[481.035 mm, 25.000 mm], [486.692 mm, 25.000 mm], [486.692 mm, 33.485 mm], [481.035 mm, 33.485 mm]]) }
+  front_nut = revolve(front_nut_plan, axis: x)
+  // Spanner slots; the six on the aft nut are read by three speed probes
+  sketch front_slots_plan on yz(480.328 mm) { outline = spin(rect(5.657 mm, 5.657 mm, center: [34.192 mm, 0]), count: 4) }
+  front_slots = cut(front_slots_plan, depth: 7.071 mm, from: -7.071 mm)
+  // Key washer
+  sketch aft_washer_plan on xz { outline = polygon([[1227.052 mm, 25.000 mm], [1228.749 mm, 25.000 mm], [1228.749 mm, 32.354 mm], [1227.052 mm, 32.354 mm]]) }
+  aft_washer = revolve(aft_washer_plan, axis: x)
+  sketch aft_nut_plan on xz { outline = polygon([[1228.749 mm, 25.000 mm], [1240.063 mm, 25.000 mm], [1240.063 mm, 33.485 mm], [1228.749 mm, 33.485 mm]]) }
+  aft_nut = revolve(aft_nut_plan, axis: x)
+  // Spanner slots; the six on the aft nut are read by three speed probes
+  sketch aft_slots_plan on yz(1228.042 mm) { outline = spin(rect(5.657 mm, 5.657 mm, center: [34.192 mm, 0]), count: 6) }
+  aft_slots = cut(aft_slots_plan, depth: 12.728 mm, from: -12.728 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Battery plug, feed B" {
+  material "6061-T6"
+  color "#49525a"
+  bought
+  sketch body_plan on yz(-20.000 mm) { outline = circle(d: 14.000 mm, center: [175.000 mm, -100.000 mm]) }
+  body = extrude(body_plan, 17.000 mm)
+  sketch nut_plan on yz(-8.500 mm) { outline = ngon(6, across: 17.000 mm, center: [175.000 mm, -100.000 mm]) }
+  nut = extrude(nut_plan, 3.500 mm)
+  sketch body2_plan on yz(-20.000 mm) { outline = circle(d: 10.000 mm, center: [161.500 mm, -103.000 mm]) }
+  body2 = extrude(body2_plan, 17.000 mm)
+  sketch nut2_plan on yz(-7.500 mm) { outline = ngon(6, across: 12.000 mm, center: [161.500 mm, -103.000 mm]) }
+  nut2 = extrude(nut2_plan, 2.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

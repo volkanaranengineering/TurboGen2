@@ -1,0 +1,68 @@
+partdown 3
+part "Inner inlet liner and hub fairing" {
+  material "6061-T6"
+  color "#bcc7cf"
+  made by roll then spin
+  // First-pass size, not for manufacture
+  // Liner and hub fairing are separate pieces, each in two halves; the joints are not drawn
+  // Smooth inner wall over the alternator and the structural cone
+  sketch liner_plan on xz { outline = polygon([[0, 144.250 mm], [386.787 mm, 144.250 mm], [390.706 mm, 143.982 mm], [394.625 mm, 143.185 mm], [398.543 mm, 141.871 mm], [402.462 mm, 140.063 mm], [406.380 mm, 137.791 mm], [410.299 mm, 135.096 mm], [414.217 mm, 132.022 mm], [418.136 mm, 128.623 mm], [422.054 mm, 124.956 mm], [425.973 mm, 121.085 mm], [429.891 mm, 117.075 mm], [433.810 mm, 112.996 mm], [437.729 mm, 108.916 mm], [441.647 mm, 104.907 mm], [445.566 mm, 101.035 mm], [449.484 mm, 97.369 mm], [453.403 mm, 93.969 mm], [457.321 mm, 90.896 mm], [461.240 mm, 88.200 mm], [465.158 mm, 85.929 mm], [469.077 mm, 84.121 mm], [472.996 mm, 82.807 mm], [476.914 mm, 82.009 mm], [480.691 mm, 81.812 mm], [480.691 mm, 80.681 mm], [476.914 mm, 80.878 mm], [472.996 mm, 81.675 mm], [469.077 mm, 82.989 mm], [465.158 mm, 84.797 mm], [461.240 mm, 87.069 mm], [457.321 mm, 89.764 mm], [453.403 mm, 92.838 mm], [449.484 mm, 96.237 mm], [445.566 mm, 99.904 mm], [441.647 mm, 103.775 mm], [437.729 mm, 107.785 mm], [433.810 mm, 111.864 mm], [429.891 mm, 115.944 mm], [425.973 mm, 119.953 mm], [422.054 mm, 123.825 mm], [418.136 mm, 127.491 mm], [414.217 mm, 130.891 mm], [410.299 mm, 133.964 mm], [406.380 mm, 136.660 mm], [402.462 mm, 138.931 mm], [398.543 mm, 140.739 mm], [394.625 mm, 142.053 mm], [390.706 mm, 142.851 mm], [386.787 mm, 143.118 mm], [0, 143.118 mm]]) }
+  liner = revolve(liner_plan, axis: x)
+  // Ring stiffeners, 60 apart or less
+  sketch stiffener0_plan on xz { outline = polygon([[130.108 mm, 139.300 mm], [132.229 mm, 139.300 mm], [132.229 mm, 143.684 mm], [130.108 mm, 143.684 mm]]) }
+  stiffener0 = revolve(stiffener0_plan, axis: x)
+  sketch stiffener1_plan on xz { outline = polygon([[197.990 mm, 139.300 mm], [200.111 mm, 139.300 mm], [200.111 mm, 143.684 mm], [197.990 mm, 143.684 mm]]) }
+  stiffener1 = revolve(stiffener1_plan, axis: x)
+  sketch stiffener2_plan on xz { outline = polygon([[251.730 mm, 139.300 mm], [253.851 mm, 139.300 mm], [253.851 mm, 143.684 mm], [251.730 mm, 143.684 mm]]) }
+  stiffener2 = revolve(stiffener2_plan, axis: x)
+  frame oil_hole0_fr = place(origin: [73.539 mm, -0.000 mm, -134.350 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole0_plan on oil_hole0_fr { outline = circle(d: 12.021 mm) }
+  oil_hole0 = cut(oil_hole0_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame oil_hole1_fr = place(origin: [93.338 mm, -0.000 mm, -134.350 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole1_plan on oil_hole1_fr { outline = circle(d: 14.849 mm) }
+  oil_hole1 = cut(oil_hole1_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame oil_hole2_fr = place(origin: [313.955 mm, -0.000 mm, -134.350 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole2_plan on oil_hole2_fr { outline = circle(d: 14.849 mm) }
+  oil_hole2 = cut(oil_hole2_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame oil_hole3_fr = place(origin: [336.583 mm, -0.000 mm, -134.350 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole3_plan on oil_hole3_fr { outline = circle(d: 12.021 mm) }
+  oil_hole3 = cut(oil_hole3_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame coolant_hole126_fr = place(origin: [87.681 mm, -78.969 mm, 108.692 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch coolant_hole126_plan on coolant_hole126_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 20.648 mm) }
+  coolant_hole126 = cut(coolant_hole126_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame coolant_hole342_fr = place(origin: [318.198 mm, 127.775 mm, -41.517 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch coolant_hole342_plan on coolant_hole342_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 20.648 mm) }
+  coolant_hole342 = cut(coolant_hole342_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame bar_hole_fr = place(origin: [294.156 mm, 78.969 mm, 108.692 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch bar_hole_plan on bar_hole_fr { outline = rect(99.843 mm, 19.233 mm) }
+  bar_hole = cut(bar_hole_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame lead_hole0_fr = place(origin: [424.264 mm, 88.770 mm, -28.843 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole0_plan on lead_hole0_fr { outline = circle(d: 3.677 mm) }
+  lead_hole0 = cut(lead_hole0_plan, depth: 63.640 mm, from: -63.640 mm)
+  frame lead_hole1_fr = place(origin: [412.950 mm, 88.770 mm, -28.843 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole1_plan on lead_hole1_fr { outline = circle(d: 3.677 mm) }
+  lead_hole1 = cut(lead_hole1_plan, depth: 63.640 mm, from: -63.640 mm)
+  frame lead_hole2_fr = place(origin: [424.264 mm, -88.770 mm, -28.843 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole2_plan on lead_hole2_fr { outline = circle(d: 3.677 mm) }
+  lead_hole2 = cut(lead_hole2_plan, depth: 63.640 mm, from: -63.640 mm)
+  frame strut_slot0_fr = place(origin: [463.791 mm, 41.563 mm, 57.206 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch strut_slot0_plan on strut_slot0_fr { outline = rect(48.225 mm, 26.022 mm) }
+  strut_slot0 = cut(strut_slot0_plan, depth: 84.853 mm, from: -84.853 mm)
+  frame strut_slot1_fr = place(origin: [463.791 mm, -41.563 mm, 57.206 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch strut_slot1_plan on strut_slot1_fr { outline = rect(48.225 mm, 26.022 mm) }
+  strut_slot1 = cut(strut_slot1_plan, depth: 84.853 mm, from: -84.853 mm)
+  frame strut_slot2_fr = place(origin: [463.791 mm, -67.250 mm, -21.851 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch strut_slot2_plan on strut_slot2_fr { outline = rect(48.225 mm, 26.022 mm) }
+  strut_slot2 = cut(strut_slot2_plan, depth: 84.853 mm, from: -84.853 mm)
+  frame strut_slot3_fr = place(origin: [463.791 mm, -0.000 mm, -70.711 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch strut_slot3_plan on strut_slot3_fr { outline = rect(48.225 mm, 26.022 mm) }
+  strut_slot3 = cut(strut_slot3_plan, depth: 84.853 mm, from: -84.853 mm)
+  frame strut_slot4_fr = place(origin: [463.791 mm, 67.250 mm, -21.851 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch strut_slot4_plan on strut_slot4_fr { outline = rect(48.225 mm, 26.022 mm) }
+  strut_slot4 = cut(strut_slot4_plan, depth: 84.853 mm, from: -84.853 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

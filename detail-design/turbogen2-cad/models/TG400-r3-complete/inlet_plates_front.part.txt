@@ -1,0 +1,16 @@
+partdown 3
+part "Inlet service plates, front part" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#93a7b5"
+  made by form then weld
+  // First-pass size, not for manufacture
+  // Clock 54: power bars. 126 and 342: coolant. 198: sensor leads. 270: oil
+  frame plate_fr = place(origin: [183.848 mm, -0.000 mm, -84.853 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch plate_plan on plate_fr { outline = (polygon([[-155.563 mm, 0], [-155.250 mm, 1.991 mm], [-154.318 mm, 3.933 mm], [-152.789 mm, 5.778 mm], [-150.702 mm, 7.481 mm], [-148.108 mm, 9.000 mm], [-145.070 mm, 10.297 mm], [-141.664 mm, 11.341 mm], [-137.974 mm, 12.105 mm], [-134.090 mm, 12.571 mm], [-130.108 mm, 12.728 mm], [160.443 mm, 12.728 mm], [160.443 mm, -12.728 mm], [-130.108 mm, -12.728 mm], [-134.090 mm, -12.571 mm], [-137.974 mm, -12.105 mm], [-141.664 mm, -11.341 mm], [-145.070 mm, -10.297 mm], [-148.108 mm, -9.000 mm], [-150.702 mm, -7.481 mm], [-152.789 mm, -5.778 mm], [-154.318 mm, -3.933 mm], [-155.250 mm, -1.991 mm]]) - polygon([[-154.149 mm, 0], [-153.853 mm, 1.770 mm], [-152.973 mm, 3.496 mm], [-151.529 mm, 5.136 mm], [-149.558 mm, 6.650 mm], [-147.108 mm, 8.000 mm], [-144.239 mm, 9.153 mm], [-141.022 mm, 10.081 mm], [-137.537 mm, 10.760 mm], [-133.869 mm, 11.174 mm], [-130.108 mm, 11.314 mm], [160.443 mm, 11.314 mm], [160.443 mm, -11.314 mm], [-130.108 mm, -11.314 mm], [-133.869 mm, -11.174 mm], [-137.537 mm, -10.760 mm], [-141.022 mm, -10.081 mm], [-144.239 mm, -9.153 mm], [-147.108 mm, -8.000 mm], [-149.558 mm, -6.650 mm], [-151.529 mm, -5.136 mm], [-152.973 mm, -3.496 mm], [-153.853 mm, -1.770 mm]])) + rect(1.414 mm, 24.042 mm, center: [-126.572 mm, 0]) }
+  plate = extrude(plate_plan, 150.189 mm)
+  plates = spin(plate, count: 5, about: x)
+  // Follow the inner wall
+  sketch hub_trim_plan on xz { outline = polygon([[-14.142 mm, 0], [367.696 mm, 0], [367.696 mm, 144.320 mm], [-14.142 mm, 144.320 mm]]) }
+  hub_trim = cut(hub_trim_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

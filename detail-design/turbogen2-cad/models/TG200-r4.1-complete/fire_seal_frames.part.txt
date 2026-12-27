@@ -1,0 +1,44 @@
+partdown 3
+part "Fire seal frames and oil line fittings" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#a9b4bb"
+  made by machine then weld
+  frame base_fr0 = place(origin: [843.000 mm, 135.350 mm, -141.762 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  frame rail_fr0 = place(origin: [843.000 mm, 142.946 mm, -149.718 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  frame lip_fr0 = place(origin: [843.000 mm, 143.844 mm, -150.658 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  // Frame around the mount arm slot
+  sketch base0_plan on base_fr0 { outline = rect(50.000 mm, 74.000 mm, corner: 4.000 mm) - rect(22.000 mm, 42.000 mm, corner: 4.000 mm) }
+  base0 = extrude(base0_plan, 11.000 mm)
+  sketch rail0_plan on rail_fr0 { outline = rect(50.000 mm, 4.000 mm, center: [0, 35.000 mm]) + rect(50.000 mm, 4.000 mm, center: [0, -35.000 mm]) }
+  rail0 = extrude(rail0_plan, 1.300 mm)
+  sketch lip0_plan on lip_fr0 { outline = rect(50.000 mm, 8.000 mm, center: [0, 33.000 mm]) + rect(50.000 mm, 8.000 mm, center: [0, -33.000 mm]) }
+  lip0 = extrude(lip0_plan, 1.200 mm)
+  frame base_fr1 = place(origin: [843.000 mm, -135.350 mm, -141.762 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  frame rail_fr1 = place(origin: [843.000 mm, -142.946 mm, -149.718 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  frame lip_fr1 = place(origin: [843.000 mm, -143.844 mm, -150.658 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  // Frame around the mount arm slot
+  sketch base1_plan on base_fr1 { outline = rect(50.000 mm, 74.000 mm, corner: 4.000 mm) - rect(22.000 mm, 42.000 mm, corner: 4.000 mm) }
+  base1 = extrude(base1_plan, 11.000 mm)
+  sketch rail1_plan on rail_fr1 { outline = rect(50.000 mm, 4.000 mm, center: [0, 35.000 mm]) + rect(50.000 mm, 4.000 mm, center: [0, -35.000 mm]) }
+  rail1 = extrude(rail1_plan, 1.300 mm)
+  sketch lip1_plan on lip_fr1 { outline = rect(50.000 mm, 8.000 mm, center: [0, 33.000 mm]) + rect(50.000 mm, 8.000 mm, center: [0, -33.000 mm]) }
+  lip1 = extrude(lip1_plan, 1.200 mm)
+  // Closing plate for the oil line slot, with one steel fitting round the shared sleeve
+  sketch oil_plate_plan on xy(-207.000 mm) { outline = rect(46.000 mm, 40.000 mm, center: [870.500 mm, 0], corner: 4.000 mm) - slot(from: [864.000 mm, 0], to: [877.000 mm, 0], width: 16.700 mm) }
+  oil_plate = extrude(oil_plate_plan, 11.000 mm)
+  // Follow the shroud and its bead
+  sketch seat_plan on xz { outline = polygon([[800.000 mm, 0], [900.300 mm, 0], [900.300 mm, 202.050 mm], [864.600 mm, 202.050 mm], [864.600 mm, 203.700 mm], [855.400 mm, 203.700 mm], [855.400 mm, 202.050 mm], [800.000 mm, 202.050 mm]]) }
+  seat = cut(seat_plan, axis: x)
+  sketch unions_plan on xy(-215.000 mm) { outline = slot(from: [864.000 mm, 0], to: [877.000 mm, 0], width: 22.600 mm) - slot(from: [864.000 mm, 0], to: [877.000 mm, 0], width: 16.700 mm) }
+  unions = extrude(unions_plan, 8.500 mm)
+  frame air_collar_fr = place(origin: [870.000 mm, 188.309 mm, -61.185 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_collar_plan on air_collar_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 19.600 mm) - circle(d: 16.700 mm, center: [-8.000 mm, 0]) - circle(d: 10.700 mm, center: [8.000 mm, 0]) }
+  air_collar = extrude(air_collar_plan, 9.000 mm)
+  frame air_flange_fr = place(origin: [870.000 mm, 192.209 mm, -62.452 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_flange_plan on air_flange_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 23.600 mm) - circle(d: 16.700 mm, center: [-8.000 mm, 0]) - circle(d: 10.700 mm, center: [8.000 mm, 0]) }
+  air_flange = extrude(air_flange_plan, 1.600 mm)
+  // Cup that holds the exhaust seal on the aft bulkhead
+  sketch cup_plan on xz { outline = polygon([[900.450 mm, 146.015 mm], [909.550 mm, 146.015 mm], [909.550 mm, 143.615 mm], [910.550 mm, 143.615 mm], [910.550 mm, 147.015 mm], [901.350 mm, 147.015 mm], [901.350 mm, 155.415 mm], [900.450 mm, 155.415 mm]]) }
+  cup = revolve(cup_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

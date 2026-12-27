@@ -1,0 +1,13 @@
+partdown 3
+part "Main contactors and fuse" {
+  material "6061-T6"
+  color "#64879c"
+  made by cast then machine
+  sketch body_plan on xy(207.100 mm) { outline = rect(180.000 mm, 100.000 mm, center: [388.900 mm, -250.300 mm], corner: 9.899 mm) }
+  body = extrude(body_plan, 85.000 mm)
+  sketch hv0_plan on yz(477.486 mm) { outline = circle(d: 36.770 mm, center: [-250.300 mm, 232.600 mm]) }
+  hv0 = extrude(hv0_plan, 26.870 mm)
+  sketch hv1_plan on yz(477.486 mm) { outline = circle(d: 36.770 mm, center: [-250.300 mm, 266.600 mm]) }
+  hv1 = extrude(hv1_plan, 26.870 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

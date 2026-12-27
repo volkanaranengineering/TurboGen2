@@ -1,0 +1,19 @@
+partdown 3
+part "Anti-ice ring at the front lip" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#9c86b0"
+  made by bend then weld
+  // Carries bleed air to the plates and the nose; the passages in the plates are not drawn
+  sketch ring__plan on xz { outline = circle(d: 13.576 mm, center: [-42.285 mm, 243.174 mm]) - circle(d: 10.748 mm, center: [-42.285 mm, 243.174 mm]) }
+  ring_ = revolve(ring__plan, axis: x)
+  frame clip0_fr = place(origin: [-42.285 mm, 223.592 mm, 72.650 mm], z: [0, 0.951057, 0.309017], x: [1, 0, 0])
+  sketch clip0_plan on clip0_fr { outline = circle(d: 9.899 mm) }
+  clip0 = extrude(clip0_plan, 3.111 mm)
+  frame clip1_fr = place(origin: [-42.285 mm, -138.188 mm, -190.199 mm], z: [0, -0.587785, -0.809017], x: [1, 0, 0])
+  sketch clip1_plan on clip1_fr { outline = circle(d: 9.899 mm) }
+  clip1 = extrude(clip1_plan, 3.111 mm)
+  frame clip2_fr = place(origin: [-42.285 mm, 138.188 mm, -190.199 mm], z: [0, 0.587785, -0.809017], x: [1, 0, 0])
+  sketch clip2_plan on clip2_fr { outline = circle(d: 9.899 mm) }
+  clip2 = extrude(clip2_plan, 3.111 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

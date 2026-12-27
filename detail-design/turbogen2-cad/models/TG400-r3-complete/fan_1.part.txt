@@ -1,0 +1,37 @@
+partdown 3
+part "Radiator fan 1" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#3d4a52"
+  made by cast then machine
+  sketch hub_plan on xy(-758.525 mm) { outline = circle(d: 118.794 mm, center: [70.699 mm, 0]) }
+  hub = extrude(hub_plan, 50.841 mm)
+  // rough: blade shape is a placeholder
+  frame blade0_fr = place(origin: [124.439 mm, 0, -733.140 mm], z: [1.000000, 0.000000, 0], x: [-0.000000, 0.813878, 0.581035])
+  sketch blade0_plan on blade0_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade0 = extrude(blade0_plan, 138.603 mm)
+  frame blade1_fr = place(origin: [111.867 mm, 34.543 mm, -733.140 mm], z: [0.766044, 0.642788, 0], x: [-0.523151, 0.623467, 0.581035])
+  sketch blade1_plan on blade1_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade1 = extrude(blade1_plan, 138.603 mm)
+  frame blade2_fr = place(origin: [80.031 mm, 52.924 mm, -733.140 mm], z: [0.173648, 0.984808, 0], x: [-0.801514, 0.141329, 0.581035])
+  sketch blade2_plan on blade2_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade2 = extrude(blade2_plan, 138.603 mm)
+  frame blade3_fr = place(origin: [43.829 mm, 46.540 mm, -733.140 mm], z: [-0.500000, 0.866025, 0], x: [-0.704839, -0.406939, 0.581035])
+  sketch blade3_plan on blade3_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade3 = extrude(blade3_plan, 138.603 mm)
+  frame blade4_fr = place(origin: [20.200 mm, 18.380 mm, -733.140 mm], z: [-0.939693, 0.342020, 0], x: [-0.278363, -0.764796, 0.581035])
+  sketch blade4_plan on blade4_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade4 = extrude(blade4_plan, 138.603 mm)
+  frame blade5_fr = place(origin: [20.200 mm, -18.380 mm, -733.140 mm], z: [-0.939693, -0.342020, 0], x: [0.278363, -0.764796, 0.581035])
+  sketch blade5_plan on blade5_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade5 = extrude(blade5_plan, 138.603 mm)
+  frame blade6_fr = place(origin: [43.829 mm, -46.540 mm, -733.140 mm], z: [-0.500000, -0.866025, 0], x: [0.704839, -0.406939, 0.581035])
+  sketch blade6_plan on blade6_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade6 = extrude(blade6_plan, 138.603 mm)
+  frame blade7_fr = place(origin: [80.031 mm, -52.924 mm, -733.140 mm], z: [0.173648, -0.984808, 0], x: [0.801514, 0.141329, 0.581035])
+  sketch blade7_plan on blade7_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade7 = extrude(blade7_plan, 138.603 mm)
+  frame blade8_fr = place(origin: [111.867 mm, -34.543 mm, -733.140 mm], z: [0.766044, -0.642788, 0], x: [0.523151, 0.623467, 0.581035])
+  sketch blade8_plan on blade8_fr { outline = rect(65.054 mm, 3.677 mm, corner: 1.697 mm) }
+  blade8 = extrude(blade8_plan, 138.603 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Inner burner liner" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#9a6b4f"
+  made by spin then weld then drill
+  // Inner liner and transition
+  sketch liner_plan on xz { outline = polygon([[695.793 mm, 138.593 mm], [860.549 mm, 138.593 mm], [917.823 mm, 106.828 mm], [917.823 mm, 108.525 mm], [859.842 mm, 140.007 mm], [695.793 mm, 140.007 mm]]) }
+  liner = revolve(liner_plan, axis: x)
+  sketch primary_plan on xy(132.936 mm) { outline = circle(d: 9.899 mm, center: [741.048 mm, 0]) }
+  primary = cut(primary_plan, depth: 11.314 mm, from: -11.314 mm)
+  primary_row = spin(primary, count: 24, about: x)
+  sketch dilution_plan on xy(132.936 mm) { outline = circle(d: 14.142 mm, center: [817.415 mm, 0]) }
+  dilution = cut(dilution_plan, depth: 11.314 mm, from: -11.314 mm)
+  dilution_row = spin(dilution, count: 24, about: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

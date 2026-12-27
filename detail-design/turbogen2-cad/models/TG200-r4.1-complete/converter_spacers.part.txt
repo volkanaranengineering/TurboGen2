@@ -1,0 +1,9 @@
+partdown 3
+part "Heat break spacers under the converter" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#c9b98a"
+  bought
+  sketch spacers_plan on xy(260.050 mm) { outline = repeat(circle(d: 12.000 mm), at: [[296.000 mm, -145.000 mm], [296.000 mm, -45.000 mm], [456.000 mm, -145.000 mm], [456.000 mm, -45.000 mm]]) }
+  spacers = extrude(spacers_plan, 3.900 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

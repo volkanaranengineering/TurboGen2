@@ -1,0 +1,27 @@
+partdown 3
+part "Independent overspeed unit" {
+  material "6061-T6"
+  color "#b5483a"
+  made by cast then machine
+  sketch body_plan on xy(-70.000 mm) { outline = rect(90.000 mm, 70.000 mm, center: [110.000 mm, -207.000 mm], corner: 6.000 mm) }
+  body = extrude(body_plan, 80.000 mm)
+  sketch fin0_plan on xy(-62.000 mm) { outline = rect(78.000 mm, 7.500 mm, center: [110.000 mm, -245.250 mm]) }
+  fin0 = extrude(fin0_plan, 2.500 mm)
+  sketch fin1_plan on xy(-46.500 mm) { outline = rect(78.000 mm, 7.500 mm, center: [110.000 mm, -245.250 mm]) }
+  fin1 = extrude(fin1_plan, 2.500 mm)
+  sketch fin2_plan on xy(-31.000 mm) { outline = rect(78.000 mm, 7.500 mm, center: [110.000 mm, -245.250 mm]) }
+  fin2 = extrude(fin2_plan, 2.500 mm)
+  sketch fin3_plan on xy(-15.500 mm) { outline = rect(78.000 mm, 7.500 mm, center: [110.000 mm, -245.250 mm]) }
+  fin3 = extrude(fin3_plan, 2.500 mm)
+  sketch fin4_plan on xy(0) { outline = rect(78.000 mm, 7.500 mm, center: [110.000 mm, -245.250 mm]) }
+  fin4 = extrude(fin4_plan, 2.500 mm)
+  sketch connector0_plan on yz(154.000 mm) { outline = circle(d: 12.000 mm, center: [-207.000 mm, -20.000 mm]) }
+  connector0 = extrude(connector0_plan, 13.000 mm)
+  sketch connector1_plan on yz(154.000 mm) { outline = circle(d: 12.000 mm, center: [-207.000 mm, -50.000 mm]) }
+  connector1 = extrude(connector1_plan, 13.000 mm)
+  sketch connector2_plan on yz(154.000 mm) { outline = circle(d: 12.000 mm, center: [-190.000 mm, 0]) }
+  connector2 = extrude(connector2_plan, 13.000 mm)
+  sketch connector3_plan on yz(53.000 mm) { outline = circle(d: 12.000 mm, center: [-207.000 mm, -55.000 mm]) }
+  connector3 = extrude(connector3_plan, 13.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

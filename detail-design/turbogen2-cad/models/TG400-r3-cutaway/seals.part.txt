@@ -1,0 +1,23 @@
+partdown 3
+part "Bearing compartment seals" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#7b6f62"
+  made by turn
+  sketch seal0_plan on xz { body = polygon([[462.448 mm, 25.170 mm], [479.904 mm, 25.170 mm], [479.904 mm, 37.879 mm], [462.448 mm, 37.879 mm]])
+    grooves = repeat(rect(1.980 mm, 5.657 mm), at: [[466.085 mm, 25.170 mm], [469.479 mm, 25.170 mm], [472.873 mm, 25.170 mm], [476.267 mm, 25.170 mm]])
+    outline = body - grooves }
+  seal0 = revolve(seal0_plan, axis: x)
+  sketch seal1_plan on xz { body = polygon([[509.339 mm, 25.170 mm], [522.410 mm, 25.170 mm], [522.410 mm, 37.879 mm], [509.339 mm, 37.879 mm]])
+    grooves = repeat(rect(1.980 mm, 5.657 mm), at: [[512.480 mm, 25.170 mm], [515.875 mm, 25.170 mm], [519.269 mm, 25.170 mm]])
+    outline = body - grooves }
+  seal1 = revolve(seal1_plan, axis: x)
+  sketch seal2_plan on xz { body = polygon([[1182.283 mm, 25.170 mm], [1199.253 mm, 25.170 mm], [1199.253 mm, 37.879 mm], [1182.283 mm, 37.879 mm]])
+    grooves = repeat(rect(1.980 mm, 5.657 mm), at: [[1185.111 mm, 25.170 mm], [1188.929 mm, 25.170 mm], [1192.606 mm, 25.170 mm], [1196.425 mm, 25.170 mm]])
+    outline = body - grooves }
+  seal2 = revolve(seal2_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

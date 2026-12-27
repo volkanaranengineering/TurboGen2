@@ -1,0 +1,33 @@
+partdown 3
+part "Side longerons" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#8f9aa3"
+  made by fold
+  // Ring to ring, clear of the inlet shell
+  sketch left_upper_plan on yz(-7.950 mm) { outline = rect(8.500 mm, 14.000 mm, center: [165.750 mm, 59.000 mm]) - rect(8.500 mm, 11.000 mm, center: [164.250 mm, 59.000 mm]) }
+  left_upper = extrude(left_upper_plan, 251.900 mm)
+  sketch left_lower_plan on yz(-7.950 mm) { outline = rect(12.000 mm, 14.000 mm, center: [148.000 mm, -100.000 mm]) - rect(12.000 mm, 11.000 mm, center: [146.500 mm, -100.000 mm]) }
+  left_lower = extrude(left_lower_plan, 251.900 mm)
+  sketch right_lower_plan on yz(-7.950 mm) { outline = rect(12.000 mm, 14.000 mm, center: [-148.000 mm, -100.000 mm]) - rect(12.000 mm, 11.000 mm, center: [-146.500 mm, -100.000 mm]) }
+  right_lower = extrude(right_lower_plan, 251.900 mm)
+  sketch right_upper_plan on yz(-7.950 mm) { outline = rect(8.500 mm, 14.000 mm, center: [-170.750 mm, 41.000 mm]) - rect(8.500 mm, 11.000 mm, center: [-169.250 mm, 41.000 mm]) }
+  right_upper = extrude(right_upper_plan, 251.900 mm)
+  // Feet of the overspeed unit
+  sketch foot_up0_plan on xy(10.050 mm) { outline = rect(16.000 mm, 4.000 mm, center: [78.000 mm, -172.000 mm]) }
+  foot_up0 = extrude(foot_up0_plan, 24.450 mm)
+  sketch foot_low0_plan on xy(-92.950 mm) { outline = rect(16.000 mm, 4.000 mm, center: [78.000 mm, -172.000 mm]) }
+  foot_low0 = extrude(foot_low0_plan, 22.900 mm)
+  sketch foot_tab0_plan on xy(-92.950 mm) { outline = rect(16.000 mm, 28.000 mm, center: [78.000 mm, -160.000 mm]) }
+  foot_tab0 = extrude(foot_tab0_plan, 3.950 mm)
+  sketch foot_up1_plan on xy(10.050 mm) { outline = rect(16.000 mm, 4.000 mm, center: [142.000 mm, -172.000 mm]) }
+  foot_up1 = extrude(foot_up1_plan, 24.450 mm)
+  sketch foot_low1_plan on xy(-92.950 mm) { outline = rect(16.000 mm, 4.000 mm, center: [142.000 mm, -172.000 mm]) }
+  foot_low1 = extrude(foot_low1_plan, 22.900 mm)
+  sketch foot_tab1_plan on xy(-92.950 mm) { outline = rect(16.000 mm, 28.000 mm, center: [142.000 mm, -160.000 mm]) }
+  foot_tab1 = extrude(foot_tab1_plan, 3.950 mm)
+  sketch plug_plate_plan on xy(-112.000 mm) { outline = rect(2.000 mm, 36.500 mm, center: [-3.950 mm, 171.750 mm]) }
+  plug_plate = extrude(plug_plate_plan, 18.000 mm)
+  sketch plug_gap_plan on yz(-10.000 mm) { outline = circle(d: 14.100 mm, center: [175.000 mm, -100.000 mm]) + circle(d: 10.100 mm, center: [161.500 mm, -103.000 mm]) }
+  plug_gap = cut(plug_gap_plan, depth: 10.000 mm, from: -10.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

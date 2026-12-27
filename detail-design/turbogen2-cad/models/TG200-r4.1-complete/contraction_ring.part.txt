@@ -1,0 +1,50 @@
+partdown 3
+part "Inlet contraction ring" {
+  material "6061-T6"
+  color "#c3ccd2"
+  made by spin
+  // First-pass size, not for manufacture
+  // Outer wall that narrows smoothly to the impeller eye; this part comes with the shell
+  sketch front_plan on xz { outline = polygon([[273.200 mm, 163.700 mm], [279.567 mm, 163.700 mm], [285.776 mm, 163.700 mm], [291.642 mm, 163.429 mm], [297.178 mm, 162.256 mm], [302.398 mm, 160.789 mm], [307.317 mm, 159.046 mm], [310.900 mm, 157.499 mm], [310.900 mm, 158.699 mm], [307.317 mm, 160.246 mm], [302.398 mm, 161.989 mm], [297.178 mm, 163.456 mm], [291.642 mm, 164.629 mm], [285.776 mm, 164.900 mm], [279.567 mm, 164.900 mm], [273.200 mm, 164.900 mm]]) }
+  front = revolve(front_plan, axis: x)
+  // Five segments between the bearing struts, screwed inside the barrel
+  sketch rear_plan on xz { outline = polygon([[311.050 mm, 157.434 mm], [311.948 mm, 157.047 mm], [316.304 mm, 154.808 mm], [320.400 mm, 152.349 mm], [324.250 mm, 149.688 mm], [327.867 mm, 146.842 mm], [331.266 mm, 143.832 mm], [334.460 mm, 140.675 mm], [337.463 mm, 137.388 mm], [340.289 mm, 133.992 mm], [342.952 mm, 130.504 mm], [345.466 mm, 126.942 mm], [347.844 mm, 123.326 mm], [350.101 mm, 119.672 mm], [352.250 mm, 116.000 mm], [354.305 mm, 112.328 mm], [356.281 mm, 108.674 mm], [358.191 mm, 105.058 mm], [360.048 mm, 101.496 mm], [361.867 mm, 98.008 mm], [363.662 mm, 94.611 mm], [365.446 mm, 91.325 mm], [367.234 mm, 88.168 mm], [369.039 mm, 85.158 mm], [370.875 mm, 82.312 mm], [371.950 mm, 80.792 mm], [371.950 mm, 81.992 mm], [370.875 mm, 83.513 mm], [369.039 mm, 86.358 mm], [367.234 mm, 89.368 mm], [365.446 mm, 92.525 mm], [363.662 mm, 95.811 mm], [361.867 mm, 99.208 mm], [360.048 mm, 102.696 mm], [358.191 mm, 106.258 mm], [356.281 mm, 109.874 mm], [354.305 mm, 113.528 mm], [352.250 mm, 117.200 mm], [350.101 mm, 120.872 mm], [347.844 mm, 124.526 mm], [345.466 mm, 128.142 mm], [342.952 mm, 131.704 mm], [340.289 mm, 135.192 mm], [337.463 mm, 138.588 mm], [334.460 mm, 141.875 mm], [331.266 mm, 145.032 mm], [327.867 mm, 148.042 mm], [324.250 mm, 150.887 mm], [320.400 mm, 153.549 mm], [316.304 mm, 156.008 mm], [311.948 mm, 158.247 mm], [311.050 mm, 158.634 mm]]) }
+  rear = revolve(rear_plan, axis: x)
+  frame strut_slot0_fr = place(origin: [333.000 mm, 52.901 mm, 72.812 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch strut_slot0_plan on strut_slot0_fr { outline = polygon([[-22.000 mm, 9.150 mm], [-15.000 mm, 9.150 mm], [-3.000 mm, 7.600 mm], [12.000 mm, 3.700 mm], [22.000 mm, 0.900 mm], [22.000 mm, -0.900 mm], [12.000 mm, -3.700 mm], [-3.000 mm, -7.600 mm], [-15.000 mm, -9.150 mm], [-22.000 mm, -9.150 mm]]) }
+  strut_slot0 = cut(strut_slot0_plan, depth: 74.000 mm, from: -74.000 mm)
+  frame strut_slot1_fr = place(origin: [333.000 mm, -52.901 mm, 72.812 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch strut_slot1_plan on strut_slot1_fr { outline = polygon([[-22.000 mm, 9.150 mm], [-15.000 mm, 9.150 mm], [-3.000 mm, 7.600 mm], [12.000 mm, 3.700 mm], [22.000 mm, 0.900 mm], [22.000 mm, -0.900 mm], [12.000 mm, -3.700 mm], [-3.000 mm, -7.600 mm], [-15.000 mm, -9.150 mm], [-22.000 mm, -9.150 mm]]) }
+  strut_slot1 = cut(strut_slot1_plan, depth: 74.000 mm, from: -74.000 mm)
+  frame strut_slot2_fr = place(origin: [333.000 mm, -85.595 mm, -27.812 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch strut_slot2_plan on strut_slot2_fr { outline = polygon([[-22.000 mm, 9.150 mm], [-15.000 mm, 9.150 mm], [-3.000 mm, 7.600 mm], [12.000 mm, 3.700 mm], [22.000 mm, 0.900 mm], [22.000 mm, -0.900 mm], [12.000 mm, -3.700 mm], [-3.000 mm, -7.600 mm], [-15.000 mm, -9.150 mm], [-22.000 mm, -9.150 mm]]) }
+  strut_slot2 = cut(strut_slot2_plan, depth: 74.000 mm, from: -74.000 mm)
+  frame strut_slot3_fr = place(origin: [333.000 mm, -0.000 mm, -90.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch strut_slot3_plan on strut_slot3_fr { outline = polygon([[-22.000 mm, 9.150 mm], [-15.000 mm, 9.150 mm], [-3.000 mm, 7.600 mm], [12.000 mm, 3.700 mm], [22.000 mm, 0.900 mm], [22.000 mm, -0.900 mm], [12.000 mm, -3.700 mm], [-3.000 mm, -7.600 mm], [-15.000 mm, -9.150 mm], [-22.000 mm, -9.150 mm]]) }
+  strut_slot3 = cut(strut_slot3_plan, depth: 74.000 mm, from: -74.000 mm)
+  frame strut_slot4_fr = place(origin: [333.000 mm, 85.595 mm, -27.812 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch strut_slot4_plan on strut_slot4_fr { outline = polygon([[-22.000 mm, 9.150 mm], [-15.000 mm, 9.150 mm], [-3.000 mm, 7.600 mm], [12.000 mm, 3.700 mm], [22.000 mm, 0.900 mm], [22.000 mm, -0.900 mm], [12.000 mm, -3.700 mm], [-3.000 mm, -7.600 mm], [-15.000 mm, -9.150 mm], [-22.000 mm, -9.150 mm]]) }
+  strut_slot4 = cut(strut_slot4_plan, depth: 74.000 mm, from: -74.000 mm)
+  frame p2_hole0_fr = place(origin: [322.000 mm, -122.160 mm, 44.463 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch p2_hole0_plan on p2_hole0_fr { outline = circle(d: 4.200 mm) }
+  p2_hole0 = cut(p2_hole0_plan, depth: 30.000 mm, from: -30.000 mm)
+  frame p2_hole1_fr = place(origin: [322.000 mm, -33.646 mm, -125.570 mm], z: [0, -0.258819, -0.965926], x: [1, 0, 0])
+  sketch p2_hole1_plan on p2_hole1_fr { outline = circle(d: 4.200 mm) }
+  p2_hole1 = cut(p2_hole1_plan, depth: 30.000 mm, from: -30.000 mm)
+  frame t1_hole0_fr = place(origin: [330.000 mm, -32.352 mm, 120.741 mm], z: [0, -0.258819, 0.965926], x: [1, 0, 0])
+  sketch t1_hole0_plan on t1_hole0_fr { outline = circle(d: 6.200 mm) }
+  t1_hole0 = cut(t1_hole0_plan, depth: 34.000 mm, from: -34.000 mm)
+  frame t1_hole1_fr = place(origin: [330.000 mm, 80.348 mm, -95.756 mm], z: [0, 0.642788, -0.766044], x: [1, 0, 0])
+  sketch t1_hole1_plan on t1_hole1_fr { outline = circle(d: 6.200 mm) }
+  t1_hole1 = cut(t1_hole1_plan, depth: 34.000 mm, from: -34.000 mm)
+  frame lead_hole0_fr = place(origin: [300.000 mm, 142.658 mm, -46.353 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole0_plan on lead_hole0_fr { outline = circle(d: 2.600 mm) }
+  lead_hole0 = cut(lead_hole0_plan, depth: 20.000 mm, from: -20.000 mm)
+  frame lead_hole1_fr = place(origin: [292.000 mm, 142.658 mm, -46.353 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole1_plan on lead_hole1_fr { outline = circle(d: 2.600 mm) }
+  lead_hole1 = cut(lead_hole1_plan, depth: 20.000 mm, from: -20.000 mm)
+  frame lead_hole2_fr = place(origin: [300.000 mm, -142.658 mm, -46.353 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole2_plan on lead_hole2_fr { outline = circle(d: 2.600 mm) }
+  lead_hole2 = cut(lead_hole2_plan, depth: 20.000 mm, from: -20.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

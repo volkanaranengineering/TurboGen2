@@ -1,0 +1,11 @@
+partdown 3
+part "Burner flange bolts" {
+  material "A-286" (density: 7940 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch washers_plan on yz(490.400 mm) { outline = repeat(circle(d: 10.000 mm), at: [[191.744 mm, 20.153 mm], [183.364 mm, 59.578 mm], [166.970 mm, 96.400 mm], [143.278 mm, 129.008 mm], [113.325 mm, 155.978 mm], [78.419 mm, 176.132 mm], [40.085 mm, 188.587 mm], [-166.970 mm, -96.400 mm], [-143.278 mm, -129.008 mm], [-113.325 mm, -155.978 mm], [-78.419 mm, -176.132 mm], [-40.085 mm, -188.587 mm], [-0.000 mm, -192.800 mm], [40.085 mm, -188.587 mm], [78.419 mm, -176.132 mm], [113.325 mm, -155.978 mm], [143.278 mm, -129.008 mm], [166.970 mm, -96.400 mm], [183.364 mm, -59.578 mm], [191.744 mm, -20.153 mm]]) }
+  washers = extrude(washers_plan, 1.000 mm)
+  sketch heads_plan on yz(490.400 mm) { outline = repeat(ngon(6, across: 8.000 mm), at: [[191.744 mm, 20.153 mm], [183.364 mm, 59.578 mm], [166.970 mm, 96.400 mm], [143.278 mm, 129.008 mm], [113.325 mm, 155.978 mm], [78.419 mm, 176.132 mm], [40.085 mm, 188.587 mm], [-166.970 mm, -96.400 mm], [-143.278 mm, -129.008 mm], [-113.325 mm, -155.978 mm], [-78.419 mm, -176.132 mm], [-40.085 mm, -188.587 mm], [-0.000 mm, -192.800 mm], [40.085 mm, -188.587 mm], [78.419 mm, -176.132 mm], [113.325 mm, -155.978 mm], [143.278 mm, -129.008 mm], [166.970 mm, -96.400 mm], [183.364 mm, -59.578 mm], [191.744 mm, -20.153 mm]]) }
+  heads = extrude(heads_plan, 3.800 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Rotor stretch bolts" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#5d666d"
+  bought
+  // Clamps the front shaft to the impeller, nut on the shaft front face
+  sketch front_bolt_plan on xz { outline = polygon([[294.000 mm, 0], [294.000 mm, 13.000 mm], [302.000 mm, 13.000 mm], [302.000 mm, 6.950 mm], [389.500 mm, 6.950 mm], [389.500 mm, 0]]) }
+  front_bolt = revolve(front_bolt_plan, axis: x)
+  // Clamps the tunnel shaft to the impeller, head on the web
+  sketch rear_bolt_plan on xz { outline = polygon([[470.500 mm, 0], [470.500 mm, 6.950 mm], [550.000 mm, 6.950 mm], [550.000 mm, 13.000 mm], [560.000 mm, 13.000 mm], [560.000 mm, 0]]) }
+  rear_bolt = revolve(rear_bolt_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

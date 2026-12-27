@@ -1,0 +1,10 @@
+partdown 3
+part "Ceramic ball set" {
+  material "Silicon nitride" (density: 3200 kg/m3)
+  color "#ece9df"
+  bought
+  sketch ball_plan on xy { half = path([39.279 mm, 33.170 mm], arc([51.230 mm, 33.170 mm], through: [45.255 mm, 39.146 mm])) }
+  ball_axis = revolve(ball_plan, axis: x, at: 33.170 mm)
+  balls = spin(ball_axis, count: 11, about: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

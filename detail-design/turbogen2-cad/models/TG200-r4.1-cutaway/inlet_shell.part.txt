@@ -1,0 +1,76 @@
+partdown 3
+part "Air inlet shell" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#a9b9c6"
+  made by roll then weld then machine
+  // First-pass size, not for manufacture
+  // Made in two halves that join on the vertical plane; the joint is not drawn
+  // Straight duct wall outside the inlet case barrel, bolted through its flange to the compressor case; carries the front mount and the accessories
+  sketch shell_plan on xz { outline = polygon([[-40.000 mm, 165.000 mm], [365.950 mm, 165.000 mm], [365.950 mm, 181.000 mm], [360.000 mm, 181.000 mm], [360.000 mm, 166.200 mm], [-35.000 mm, 166.200 mm], [-35.000 mm, 177.000 mm], [-40.000 mm, 177.000 mm]]) }
+  shell = revolve(shell_plan, axis: x)
+  frame drain0_fr = place(origin: [20.000 mm, -28.756 mm, -163.084 mm], z: [0, -0.173648, -0.984808], x: [1, 0, 0])
+  sketch drain0_plan on drain0_fr { outline = circle(d: 6.000 mm) }
+  drain0 = extrude(drain0_plan, 8.000 mm)
+  frame drain_bore0_fr = place(origin: [20.000 mm, -27.784 mm, -157.569 mm], z: [0, -0.173648, -0.984808], x: [1, 0, 0])
+  sketch drain_bore0_plan on drain_bore0_fr { outline = circle(d: 4.000 mm) }
+  drain_bore0 = cut(drain_bore0_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame drain1_fr = place(origin: [292.000 mm, -28.756 mm, -163.084 mm], z: [0, -0.173648, -0.984808], x: [1, 0, 0])
+  sketch drain1_plan on drain1_fr { outline = circle(d: 6.000 mm) }
+  drain1 = extrude(drain1_plan, 8.000 mm)
+  frame drain_bore1_fr = place(origin: [292.000 mm, -27.784 mm, -157.569 mm], z: [0, -0.173648, -0.984808], x: [1, 0, 0])
+  sketch drain_bore1_plan on drain_bore1_fr { outline = circle(d: 4.000 mm) }
+  drain_bore1 = cut(drain_bore1_plan, depth: 25.000 mm, from: -25.000 mm)
+  frame plate_slot0_fr = place(origin: [131.675 mm, 92.870 mm, 127.825 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch plate_slot0_plan on plate_slot0_fr { outline = rect(223.750 mm, 18.500 mm) }
+  plate_slot0 = cut(plate_slot0_plan, depth: 14.000 mm, from: -14.000 mm)
+  frame plate_slot1_fr = place(origin: [131.675 mm, -92.870 mm, 127.825 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch plate_slot1_plan on plate_slot1_fr { outline = rect(223.750 mm, 18.500 mm) }
+  plate_slot1 = cut(plate_slot1_plan, depth: 14.000 mm, from: -14.000 mm)
+  frame plate_slot2_fr = place(origin: [131.675 mm, -150.267 mm, -48.825 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch plate_slot2_plan on plate_slot2_fr { outline = rect(223.750 mm, 18.500 mm) }
+  plate_slot2 = cut(plate_slot2_plan, depth: 14.000 mm, from: -14.000 mm)
+  frame plate_slot3_fr = place(origin: [131.675 mm, -0.000 mm, -158.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch plate_slot3_plan on plate_slot3_fr { outline = rect(223.750 mm, 18.500 mm) }
+  plate_slot3 = cut(plate_slot3_plan, depth: 14.000 mm, from: -14.000 mm)
+  frame plate_slot4_fr = place(origin: [131.675 mm, 150.267 mm, -48.825 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch plate_slot4_plan on plate_slot4_fr { outline = rect(223.750 mm, 18.500 mm) }
+  plate_slot4 = cut(plate_slot4_plan, depth: 14.000 mm, from: -14.000 mm)
+  frame lead_hole0_fr = place(origin: [300.000 mm, 152.169 mm, -49.443 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole0_plan on lead_hole0_fr { outline = circle(d: 2.600 mm) }
+  lead_hole0 = cut(lead_hole0_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame lead_hole1_fr = place(origin: [292.000 mm, 152.169 mm, -49.443 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole1_plan on lead_hole1_fr { outline = circle(d: 2.600 mm) }
+  lead_hole1 = cut(lead_hole1_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame lead_hole2_fr = place(origin: [300.000 mm, -152.169 mm, -49.443 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch lead_hole2_plan on lead_hole2_fr { outline = circle(d: 2.600 mm) }
+  lead_hole2 = cut(lead_hole2_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame ice_hole_fr = place(origin: [0, -150.351 mm, 54.723 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch ice_hole_plan on ice_hole_fr { outline = circle(d: 12.200 mm) }
+  ice_hole = cut(ice_hole_plan, depth: 12.000 mm, from: -12.000 mm)
+  // Openings where the pipe blocks and probes of the inlet case pass through
+  sketch manifold_gap_plan on xy(-175.000 mm) { outline = rect(36.000 mm, 60.000 mm, center: [333.500 mm, -8.000 mm], corner: 5.000 mm) }
+  manifold_gap = cut(manifold_gap_plan, depth: 15.000 mm, from: -15.000 mm)
+  frame vent_gap_fr = place(origin: [330.000 mm, 152.169 mm, -49.443 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_gap_plan on vent_gap_fr { outline = circle(d: 21.000 mm) }
+  vent_gap = cut(vent_gap_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame temp_gap_fr = place(origin: [330.000 mm, -152.169 mm, -49.443 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch temp_gap_plan on temp_gap_fr { outline = circle(d: 8.000 mm) }
+  temp_gap = cut(temp_gap_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame p2_gap0_fr = place(origin: [322.000 mm, -150.351 mm, 54.723 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch p2_gap0_plan on p2_gap0_fr { outline = circle(d: 9.000 mm) }
+  p2_gap0 = cut(p2_gap0_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame p2_gap1_fr = place(origin: [322.000 mm, -41.411 mm, -154.548 mm], z: [0, -0.258819, -0.965926], x: [1, 0, 0])
+  sketch p2_gap1_plan on p2_gap1_fr { outline = circle(d: 9.000 mm) }
+  p2_gap1 = cut(p2_gap1_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame t1_gap0_fr = place(origin: [330.000 mm, -41.411 mm, 154.548 mm], z: [0, -0.258819, 0.965926], x: [1, 0, 0])
+  sketch t1_gap0_plan on t1_gap0_fr { outline = circle(d: 13.500 mm) }
+  t1_gap0 = cut(t1_gap0_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame t1_gap1_fr = place(origin: [330.000 mm, 102.846 mm, -122.567 mm], z: [0, 0.642788, -0.766044], x: [1, 0, 0])
+  sketch t1_gap1_plan on t1_gap1_fr { outline = circle(d: 13.500 mm) }
+  t1_gap1 = cut(t1_gap1_plan, depth: 12.000 mm, from: -12.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

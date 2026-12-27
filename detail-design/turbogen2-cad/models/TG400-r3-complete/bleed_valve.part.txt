@@ -1,0 +1,21 @@
+partdown 3
+part "Handling bleed valve" {
+  material "6061-T6"
+  color "#b9a3c9"
+  made by cast then machine
+  sketch body_plan on yz(562.900 mm) { outline = circle(d: 68.112 mm, center: [-322.400 mm, 0]) }
+  body = extrude(body_plan, 69.300 mm)
+  sketch flange_plan on yz(625.129 mm) { outline = circle(d: 79.200 mm, center: [-322.400 mm, 0]) }
+  flange = extrude(flange_plan, 7.071 mm)
+  sketch flange_b_plan on yz(562.900 mm) { outline = circle(d: 79.200 mm, center: [-322.400 mm, 0]) }
+  flange_b = extrude(flange_b_plan, 5.657 mm)
+  sketch actuator_plan on yz(533.200 mm) { outline = circle(d: 55.440 mm, center: [-322.400 mm, 0]) }
+  actuator = extrude(actuator_plan, 30.690 mm)
+  frame port0_fr = place(origin: [632.129 mm, -322.400 mm, 0], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 51.327 mm) }
+  port0 = extrude(port0_plan, 12.728 mm)
+  frame port1_fr = place(origin: [554.400 mm, -361.930 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 51.327 mm) }
+  port1 = extrude(port1_plan, 12.729 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

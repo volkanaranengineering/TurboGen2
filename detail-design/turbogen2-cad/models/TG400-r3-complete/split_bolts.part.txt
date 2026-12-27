@@ -1,0 +1,11 @@
+partdown 3
+part "Turbine case split line bolts" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch heads_plan on xy(11.314 mm) { outline = repeat(ngon(6, across: 9.899 mm), at: [[950.352 mm, 197.707 mm], [950.352 mm, -197.707 mm], [981.464 mm, 197.707 mm], [981.464 mm, -197.707 mm], [1012.577 mm, 197.707 mm], [1012.577 mm, -197.707 mm], [1043.690 mm, 197.707 mm], [1043.690 mm, -197.707 mm], [1074.802 mm, 197.707 mm], [1074.802 mm, -197.707 mm], [1105.915 mm, 197.707 mm], [1105.915 mm, -197.707 mm], [1137.028 mm, 197.707 mm], [1137.028 mm, -197.707 mm]]) }
+  heads = extrude(heads_plan, 4.243 mm)
+  sketch nuts_plan on xy(-11.314 mm) { outline = repeat(ngon(6, across: 9.899 mm), at: [[950.352 mm, 197.707 mm], [950.352 mm, -197.707 mm], [981.464 mm, 197.707 mm], [981.464 mm, -197.707 mm], [1012.577 mm, 197.707 mm], [1012.577 mm, -197.707 mm], [1043.690 mm, 197.707 mm], [1043.690 mm, -197.707 mm], [1074.802 mm, 197.707 mm], [1074.802 mm, -197.707 mm], [1105.915 mm, 197.707 mm], [1105.915 mm, -197.707 mm], [1137.028 mm, 197.707 mm], [1137.028 mm, -197.707 mm]]) }
+  nuts = extrude(nuts_plan, 4.243 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

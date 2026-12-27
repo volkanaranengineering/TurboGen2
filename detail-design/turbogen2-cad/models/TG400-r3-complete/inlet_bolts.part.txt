@@ -1,0 +1,11 @@
+partdown 3
+part "Inlet flange bolts" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch washers_plan on yz(509.117 mm) { outline = repeat(circle(d: 14.142 mm), at: [[243.968 mm, 32.119 mm], [227.342 mm, 94.168 mm], [195.223 mm, 149.800 mm], [149.800 mm, 195.223 mm], [94.168 mm, 227.342 mm], [32.119 mm, 243.968 mm], [-32.119 mm, 243.968 mm], [-94.168 mm, 227.342 mm], [-149.800 mm, 195.223 mm], [-195.223 mm, 149.800 mm], [-227.342 mm, 94.168 mm], [-243.968 mm, 32.119 mm], [-243.968 mm, -32.119 mm], [-227.342 mm, -94.168 mm], [-195.223 mm, -149.800 mm], [-149.800 mm, -195.223 mm], [-94.168 mm, -227.342 mm], [-32.119 mm, -243.968 mm], [32.119 mm, -243.968 mm], [94.168 mm, -227.342 mm], [149.800 mm, -195.223 mm], [195.223 mm, -149.800 mm], [227.342 mm, -94.168 mm], [243.968 mm, -32.119 mm]]) }
+  washers = extrude(washers_plan, 1.414 mm, down: true)
+  sketch heads_plan on yz(509.117 mm) { outline = repeat(ngon(6, across: 11.314 mm), at: [[243.968 mm, 32.119 mm], [227.342 mm, 94.168 mm], [195.223 mm, 149.800 mm], [149.800 mm, 195.223 mm], [94.168 mm, 227.342 mm], [32.119 mm, 243.968 mm], [-32.119 mm, 243.968 mm], [-94.168 mm, 227.342 mm], [-149.800 mm, 195.223 mm], [-195.223 mm, 149.800 mm], [-227.342 mm, 94.168 mm], [-243.968 mm, 32.119 mm], [-243.968 mm, -32.119 mm], [-227.342 mm, -94.168 mm], [-195.223 mm, -149.800 mm], [-149.800 mm, -195.223 mm], [-94.168 mm, -227.342 mm], [-32.119 mm, -243.968 mm], [32.119 mm, -243.968 mm], [94.168 mm, -227.342 mm], [149.800 mm, -195.223 mm], [195.223 mm, -149.800 mm], [227.342 mm, -94.168 mm], [243.968 mm, -32.119 mm]]) }
+  heads = extrude(heads_plan, 6.364 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Oil to fuel heater" {
+  material "6061-T6"
+  color "#b3a878"
+  made by cast then machine
+  sketch core_plan on xy(-290.000 mm) { outline = rect(84.000 mm, 50.000 mm, center: [420.000 mm, 20.000 mm], corner: 8.000 mm) }
+  core = extrude(core_plan, 56.000 mm)
+  sketch plate0_plan on xy(-290.000 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate0 = extrude(plate0_plan, 2.000 mm)
+  sketch plate1_plan on xy(-282.286 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate1 = extrude(plate1_plan, 2.000 mm)
+  sketch plate2_plan on xy(-274.571 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate2 = extrude(plate2_plan, 2.000 mm)
+  sketch plate3_plan on xy(-266.857 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate3 = extrude(plate3_plan, 2.000 mm)
+  sketch plate4_plan on xy(-259.143 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate4 = extrude(plate4_plan, 2.000 mm)
+  sketch plate5_plan on xy(-251.429 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate5 = extrude(plate5_plan, 2.000 mm)
+  sketch plate6_plan on xy(-243.714 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate6 = extrude(plate6_plan, 2.000 mm)
+  sketch plate7_plan on xy(-236.000 mm) { outline = rect(90.000 mm, 56.000 mm, center: [420.000 mm, 20.000 mm], corner: 10.000 mm) }
+  plate7 = extrude(plate7_plan, 2.000 mm)
+  frame port0_fr = place(origin: [373.485 mm, 17.546 mm, -262.000 mm], z: [0.957826, 0.287348, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 14.500 mm) }
+  port0 = extrude(port0_plan, 10.562 mm)
+  frame port1_fr = place(origin: [440.000 mm, 47.950 mm, -250.000 mm], z: [0.000000, -1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 14.500 mm) }
+  port1 = extrude(port1_plan, 9.000 mm)
+  frame port2_fr = place(origin: [398.000 mm, 20.000 mm, -289.950 mm], z: [0.000000, 0.000000, 1.000000], x: [1.000000, 0.000000, 0.000000])
+  sketch port2_plan on port2_fr { outline = circle(d: 17.400 mm) }
+  port2 = extrude(port2_plan, 9.000 mm)
+  frame port3_fr = place(origin: [468.245 mm, 35.000 mm, -281.893 mm], z: [-0.863779, 0.000000, 0.503871], x: [0.503871, 0.000000, 0.863779])
+  sketch port3_plan on port3_fr { outline = circle(d: 17.400 mm) }
+  port3 = extrude(port3_plan, 12.288 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

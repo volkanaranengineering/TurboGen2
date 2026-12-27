@@ -1,0 +1,31 @@
+partdown 3
+part "Fuel metering pump" {
+  material "6061-T6"
+  color "#c9b458"
+  made by cast then machine
+  sketch motor_plan on yz(339.399 mm) { outline = circle(d: 73.822 mm, center: [261.600 mm, -370.500 mm]) }
+  motor = extrude(motor_plan, 82.024 mm)
+  sketch motor_fin1_plan on yz(349.703 mm) { outline = circle(d: 82.024 mm, center: [261.600 mm, -370.500 mm]) }
+  motor_fin1 = extrude(motor_fin1_plan, 2.828 mm)
+  sketch motor_fin2_plan on yz(361.421 mm) { outline = circle(d: 82.024 mm, center: [261.600 mm, -370.500 mm]) }
+  motor_fin2 = extrude(motor_fin2_plan, 2.828 mm)
+  sketch motor_fin3_plan on yz(373.138 mm) { outline = circle(d: 82.024 mm, center: [261.600 mm, -370.500 mm]) }
+  motor_fin3 = extrude(motor_fin3_plan, 2.828 mm)
+  sketch motor_fin4_plan on yz(384.856 mm) { outline = circle(d: 82.024 mm, center: [261.600 mm, -370.500 mm]) }
+  motor_fin4 = extrude(motor_fin4_plan, 2.828 mm)
+  sketch motor_fin5_plan on yz(396.574 mm) { outline = circle(d: 82.024 mm, center: [261.600 mm, -370.500 mm]) }
+  motor_fin5 = extrude(motor_fin5_plan, 2.828 mm)
+  sketch motor_fin6_plan on yz(408.292 mm) { outline = circle(d: 82.024 mm, center: [261.600 mm, -370.500 mm]) }
+  motor_fin6 = extrude(motor_fin6_plan, 2.828 mm)
+  sketch gear_head_plan on yz(420.009 mm) { outline = circle(d: 87.681 mm, center: [261.600 mm, -370.500 mm]) }
+  gear_head = extrude(gear_head_plan, 60.790 mm)
+  sketch plug_plan on yz(330.914 mm) { outline = circle(d: 19.799 mm, center: [241.801 mm, -370.500 mm]) }
+  plug = extrude(plug_plan, 9.899 mm)
+  frame port0_fr = place(origin: [480.729 mm, 261.600 mm, -370.500 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 24.648 mm) }
+  port0 = extrude(port0_plan, 12.729 mm)
+  frame port1_fr = place(origin: [339.471 mm, 282.800 mm, -370.500 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 16.384 mm) }
+  port1 = extrude(port1_plan, 12.728 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

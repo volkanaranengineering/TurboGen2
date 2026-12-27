@@ -1,0 +1,12 @@
+partdown 3
+part "Fire extinguisher line" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c23b2e"
+  made by bend then weld
+  extinguisher = tube(along: [[235.000 mm, -150.000 mm, -265.000 mm], [474.000 mm, -150.000 mm, -265.000 mm], [474.000 mm, -182.000 mm, -114.000 mm], [516.000 mm, -182.000 mm, -114.000 mm], [516.000 mm, -168.700 mm, -105.600 mm]], d: 8.000 mm, bend: 12.800 mm)
+  extinguisher_forward = tube(along: [[400.000 mm, -150.000 mm, -265.000 mm], [400.000 mm, -150.000 mm, -204.000 mm], [400.000 mm, 130.000 mm, -204.000 mm]], d: 8.000 mm, bend: 12.800 mm)
+  frame forward_outlet_fr = place(origin: [400.000 mm, 130.000 mm, -204.000 mm], z: [0.000000, -1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch forward_outlet_plan on forward_outlet_fr { outline = ngon(6, across: 13.000 mm) }
+  forward_outlet = extrude(forward_outlet_plan, 14.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

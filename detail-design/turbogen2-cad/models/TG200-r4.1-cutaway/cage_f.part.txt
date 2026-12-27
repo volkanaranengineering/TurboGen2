@@ -1,0 +1,19 @@
+partdown 3
+part "Front squirrel cage" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#c9a94a"
+  made by machine
+  // Bearing land, spring section and flange
+  sketch cage_plan on xz { outline = polygon([[359.000 mm, 31.000 mm], [323.000 mm, 31.000 mm], [323.000 mm, 47.000 mm], [327.000 mm, 47.000 mm], [327.000 mm, 33.200 mm], [342.000 mm, 33.200 mm], [342.500 mm, 34.500 mm], [359.000 mm, 34.500 mm]]) }
+  cage = revolve(cage_plan, axis: x)
+  sketch slot_plan on xy(28.000 mm) { outline = slot(from: [329.000 mm, 0], to: [340.000 mm, 0], width: 7.000 mm) }
+  slot_cut = cut(slot_plan, depth: 9.000 mm, from: -9.000 mm)
+  slots_all = spin(slot_cut, count: 16, about: x)
+  sketch flange_holes_plan on yz { outline = spin(circle(d: 4.500 mm, center: [42.000 mm, 0]), count: 10) }
+  flange_holes = cut(flange_holes_plan)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

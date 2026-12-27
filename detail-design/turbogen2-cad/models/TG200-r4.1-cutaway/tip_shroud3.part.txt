@@ -1,0 +1,15 @@
+partdown 3
+part "Stage 3 tip shroud" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#95806a"
+  made by turn then grind
+  param tip_shroud_id = 224.430 mm "Shroud inside diameter"
+  // Shroud ring at the cold build clearance
+  sketch shroud_plan on xz { outline = polygon([[789.600 mm, tip_shroud_id / 2], [816.400 mm, tip_shroud_id / 2], [816.400 mm, 115.215 mm], [812.000 mm, 115.215 mm], [812.000 mm, 115.950 mm], [809.000 mm, 115.950 mm], [809.000 mm, 115.215 mm], [797.000 mm, 115.215 mm], [797.000 mm, 115.950 mm], [794.000 mm, 115.950 mm], [794.000 mm, 115.215 mm], [789.600 mm, 115.215 mm]]) }
+  shroud = revolve(shroud_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Welded turbine drum" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#9b9288"
+  made by forge then "inertia welding" then machine
+  // Three solid discs with two sealed cavities, from the revision 2 half section
+  sketch drum_plan on xz { outline = polygon([[920.655 mm, 39.598 mm], [920.655 mm, 69.296 mm], [929.140 mm, 69.296 mm], [929.140 mm, 49.497 mm], [931.969 mm, 46.669 mm], [943.282 mm, 46.669 mm], [947.525 mm, 47.376 mm], [950.778 mm, 49.497 mm], [952.758 mm, 53.033 mm], [953.182 mm, 56.569 mm], [953.666 mm, 59.971 mm], [955.046 mm, 63.374 mm], [957.111 mm, 66.777 mm], [959.546 mm, 70.180 mm], [961.981 mm, 73.583 mm], [964.046 mm, 76.986 mm], [965.425 mm, 80.389 mm], [965.910 mm, 83.792 mm], [965.910 mm, 86.621 mm], [965.815 mm, 88.153 mm], [965.556 mm, 89.685 mm], [965.203 mm, 91.217 mm], [964.849 mm, 92.749 mm], [964.590 mm, 94.281 mm], [964.496 mm, 95.813 mm], [964.496 mm, 97.934 mm], [989.951 mm, 97.934 mm], [989.951 mm, 95.813 mm], [989.857 mm, 94.281 mm], [989.598 mm, 92.749 mm], [989.245 mm, 91.217 mm], [988.892 mm, 89.685 mm], [988.632 mm, 88.153 mm], [988.538 mm, 86.621 mm], [988.538 mm, 83.792 mm], [989.022 mm, 80.389 mm], [990.401 mm, 76.986 mm], [992.467 mm, 73.583 mm], [994.902 mm, 70.180 mm], [997.337 mm, 66.777 mm], [999.402 mm, 63.374 mm], [1000.782 mm, 59.971 mm], [1001.265 mm, 56.569 mm], [1001.690 mm, 53.033 mm], [1003.669 mm, 49.497 mm], [1006.923 mm, 47.376 mm], [1011.166 mm, 46.669 mm], [1021.065 mm, 46.669 mm], [1025.308 mm, 47.376 mm], [1028.561 mm, 49.497 mm], [1030.540 mm, 53.033 mm], [1030.965 mm, 56.569 mm], [1031.492 mm, 59.627 mm], [1032.994 mm, 62.685 mm], [1035.242 mm, 65.743 mm], [1037.894 mm, 68.801 mm], [1040.546 mm, 71.860 mm], [1042.794 mm, 74.918 mm], [1044.296 mm, 77.976 mm], [1044.824 mm, 81.034 mm], [1044.824 mm, 83.863 mm], [1044.748 mm, 85.395 mm], [1044.541 mm, 86.927 mm], [1044.258 mm, 88.459 mm], [1043.975 mm, 89.991 mm], [1043.768 mm, 91.523 mm], [1043.693 mm, 93.055 mm], [1043.693 mm, 95.177 mm], [1069.148 mm, 95.177 mm], [1069.148 mm, 93.055 mm], [1069.073 mm, 91.523 mm], [1068.866 mm, 89.991 mm], [1068.583 mm, 88.459 mm], [1068.300 mm, 86.927 mm], [1068.093 mm, 85.395 mm], [1068.017 mm, 83.863 mm], [1068.017 mm, 81.034 mm], [1068.545 mm, 77.976 mm], [1070.047 mm, 74.918 mm], [1072.295 mm, 71.860 mm], [1074.947 mm, 68.801 mm], [1077.599 mm, 65.743 mm], [1079.847 mm, 62.685 mm], [1081.349 mm, 59.627 mm], [1081.876 mm, 56.569 mm], [1082.301 mm, 53.033 mm], [1084.281 mm, 49.497 mm], [1087.533 mm, 47.376 mm], [1091.776 mm, 46.669 mm], [1097.433 mm, 46.669 mm], [1101.675 mm, 47.376 mm], [1104.928 mm, 49.497 mm], [1106.908 mm, 53.033 mm], [1107.332 mm, 56.569 mm], [1107.849 mm, 59.848 mm], [1109.320 mm, 63.127 mm], [1111.523 mm, 66.406 mm], [1114.120 mm, 69.685 mm], [1116.718 mm, 72.965 mm], [1118.920 mm, 76.244 mm], [1120.392 mm, 79.523 mm], [1120.909 mm, 82.802 mm], [1120.909 mm, 84.924 mm], [1120.871 mm, 85.159 mm], [1120.767 mm, 85.395 mm], [1120.626 mm, 85.631 mm], [1120.484 mm, 85.866 mm], [1120.381 mm, 86.102 mm], [1120.343 mm, 86.338 mm], [1120.343 mm, 88.459 mm], [1150.890 mm, 88.459 mm], [1150.890 mm, 86.338 mm], [1150.852 mm, 86.102 mm], [1150.749 mm, 85.866 mm], [1150.607 mm, 85.631 mm], [1150.466 mm, 85.395 mm], [1150.362 mm, 85.159 mm], [1150.324 mm, 84.924 mm], [1150.324 mm, 82.802 mm], [1150.841 mm, 79.523 mm], [1152.313 mm, 76.244 mm], [1154.515 mm, 72.965 mm], [1157.113 mm, 69.685 mm], [1159.710 mm, 66.406 mm], [1161.913 mm, 63.127 mm], [1163.384 mm, 59.848 mm], [1163.901 mm, 56.569 mm], [1163.901 mm, 52.326 mm], [1165.315 mm, 36.770 mm], [1168.143 mm, 27.577 mm], [1175.214 mm, 25.000 mm], [1245.925 mm, 25.000 mm], [1245.925 mm, 12.728 mm], [1186.528 mm, 12.728 mm], [1179.457 mm, 8.485 mm], [1178.043 mm, 0], [1107.332 mm, 0], [1107.332 mm, 26.870 mm], [1105.635 mm, 35.355 mm], [1100.261 mm, 39.598 mm], [1088.947 mm, 39.598 mm], [1083.573 mm, 35.355 mm], [1081.876 mm, 26.870 mm], [1081.876 mm, 0], [1030.965 mm, 0], [1030.965 mm, 26.870 mm], [1029.268 mm, 35.355 mm], [1023.894 mm, 39.598 mm], [1008.337 mm, 39.598 mm], [1002.963 mm, 35.355 mm], [1001.265 mm, 26.870 mm], [1001.265 mm, 0], [953.182 mm, 0], [953.182 mm, 26.870 mm], [951.485 mm, 35.355 mm], [946.111 mm, 39.598 mm]]) }
+  drum = revolve(drum_plan, axis: x)
+  // rough: seal land on the first disc; revision 2 gives its radius only
+  sketch seal_land_plan on xz { outline = polygon([[944.695 mm, 74.246 mm], [967.322 mm, 74.246 mm], [967.322 mm, 78.489 mm], [944.695 mm, 78.489 mm]]) }
+  seal_land = revolve(seal_land_plan, axis: x)
+  // Shoulder for the aft bearing
+  sketch bearing_shoulder_plan on xz { outline = polygon([[1205.395 mm, 24.293 mm], [1211.052 mm, 24.293 mm], [1211.052 mm, 29.243 mm], [1205.395 mm, 29.243 mm]]) }
+  bearing_shoulder = revolve(bearing_shoulder_plan, axis: x)
+  // Fir tree slots for the blade roots
+  sketch posts1_plan on yz(964.494 mm) { band = circle(r: 102.743 mm) - circle(r: 97.086 mm)
+    slot_shape = polygon([[2.348 mm, 98.005 mm], [4.752 mm, 98.582 mm], [4.752 mm, 99.640 mm], [2.913 mm, 100.410 mm], [5.600 mm, 101.179 mm], [5.600 mm, 102.045 mm], [3.479 mm, 102.910 mm], [-3.479 mm, 102.910 mm], [-5.600 mm, 102.045 mm], [-5.600 mm, 101.179 mm], [-2.913 mm, 100.410 mm], [-4.752 mm, 99.640 mm], [-4.752 mm, 98.582 mm], [-2.348 mm, 98.005 mm]])
+    outline = band - spin(turn(slot_shape, 0 deg), count: 31) }
+  posts1 = extrude(posts1_plan, 25.456 mm)
+  // Fir tree slots for the blade roots
+  sketch posts2_plan on yz(1043.695 mm) { band = circle(r: 99.985 mm) - circle(r: 94.329 mm)
+    slot_shape = polygon([[2.348 mm, 95.248 mm], [4.752 mm, 95.825 mm], [4.752 mm, 96.883 mm], [2.913 mm, 97.652 mm], [5.600 mm, 98.421 mm], [5.600 mm, 99.287 mm], [3.479 mm, 100.152 mm], [-3.479 mm, 100.152 mm], [-5.600 mm, 99.287 mm], [-5.600 mm, 98.421 mm], [-2.913 mm, 97.652 mm], [-4.752 mm, 96.883 mm], [-4.752 mm, 95.825 mm], [-2.348 mm, 95.248 mm]])
+    outline = band - spin(turn(slot_shape, 0 deg), count: 31) }
+  posts2 = extrude(posts2_plan, 25.456 mm)
+  // Fir tree slots for the blade roots
+  sketch posts3_plan on yz(1120.339 mm) { band = circle(r: 93.267 mm) - circle(r: 87.611 mm)
+    slot_shape = polygon([[2.348 mm, 88.530 mm], [4.752 mm, 89.107 mm], [4.752 mm, 90.165 mm], [2.913 mm, 90.934 mm], [5.600 mm, 91.703 mm], [5.600 mm, 92.569 mm], [3.479 mm, 93.434 mm], [-3.479 mm, 93.434 mm], [-5.600 mm, 92.569 mm], [-5.600 mm, 91.703 mm], [-2.913 mm, 90.934 mm], [-4.752 mm, 90.165 mm], [-4.752 mm, 89.107 mm], [-2.348 mm, 88.530 mm]])
+    outline = band - spin(turn(slot_shape, 0 deg), count: 31) }
+  posts3 = extrude(posts3_plan, 30.547 mm)
+  // Holes for the flange bolts
+  sketch flange_holes_plan on yz(919.241 mm) { outline = spin(circle(d: 7.354 mm, center: [57.983 mm, 0]), count: 12) }
+  flange_holes = cut(flange_holes_plan, depth: 10.748 mm, from: -10.748 mm)
+  frame blade1_seats = spin(place(origin: [977.222 mm, 0, 0], z: [0, 0.000000, 1.000000], x: [1, 0, 0]), count: 31, step: 11.612903 deg, about: x)
+  frame blade2_seats = spin(place(origin: [1056.423 mm, 0, 0], z: [0, 0.000000, 1.000000], x: [1, 0, 0]), count: 31, step: 11.612903 deg, about: x)
+  frame blade3_seats = spin(place(origin: [1135.613 mm, 0, 0], z: [0, 0.000000, 1.000000], x: [1, 0, 0]), count: 31, step: 11.612903 deg, about: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

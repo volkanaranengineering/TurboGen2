@@ -1,0 +1,11 @@
+partdown 3
+part "High voltage links to the contactor box" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#d97a2b"
+  bought
+  sketch link0_plan on xy(292.171 mm) { outline = circle(d: 33.941 mm, center: [353.553 mm, -206.475 mm]) }
+  link0 = extrude(link0_plan, 21.714 mm)
+  sketch link1_plan on xy(292.171 mm) { outline = circle(d: 33.941 mm, center: [424.264 mm, -206.475 mm]) }
+  link1 = extrude(link1_plan, 21.714 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

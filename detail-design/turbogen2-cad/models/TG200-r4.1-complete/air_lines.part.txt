@@ -1,0 +1,15 @@
+partdown 3
+part "Bleed and anti-ice air lines" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#9c86b0"
+  made by bend then weld
+  bleed_neck = tube(along: [[469.000 mm, -194.100 mm, 0], [469.000 mm, -228.000 mm, 0], [447.000 mm, -228.000 mm, 0]], d: 25.000 mm, bend: 21.120 mm)
+  bleed_discharge = tube(along: [[392.000 mm, -256.000 mm, 0], [392.000 mm, -290.000 mm, 0]], d: 25.000 mm)
+  anti_ice_supply = tube(along: [[469.000 mm, -223.000 mm, 12.200 mm], [469.000 mm, -215.000 mm, 62.000 mm], [450.000 mm, -215.000 mm, 62.000 mm]], d: 10.000 mm, bend: 16.000 mm)
+  anti_ice_feed = tube(along: [[386.238 mm, -213.388 mm, 58.775 mm], [376.000 mm, -209.000 mm, 50.000 mm], [-29.900 mm, -209.000 mm, 50.000 mm], [-29.900 mm, -171.900 mm, 44.000 mm]], d: 10.000 mm, bend: 16.000 mm)
+  // Outlet flange: the aircraft connects its overboard duct here
+  frame overboard_flange_fr = place(origin: [392.000 mm, -290.000 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch overboard_flange_plan on overboard_flange_fr { outline = circle(d: 44.000 mm) }
+  overboard_flange = extrude(overboard_flange_plan, 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

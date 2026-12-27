@@ -1,0 +1,22 @@
+partdown 3
+part "Fire extinguisher bottle" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c23b2e"
+  made by cast then machine
+  sketch body_plan on yz(97.000 mm) { outline = circle(d: 90.000 mm, center: [-150.000 mm, -265.000 mm]) }
+  body = extrude(body_plan, 118.000 mm)
+  sketch dome0_plan on yz(85.000 mm) { outline = circle(d: 49.500 mm, center: [-150.000 mm, -265.000 mm]) }
+  dome0 = extrude(dome0_plan, 6.000 mm)
+  sketch dome1_plan on yz(90.000 mm) { outline = circle(d: 75.600 mm, center: [-150.000 mm, -265.000 mm]) }
+  dome1 = extrude(dome1_plan, 8.000 mm)
+  sketch dome2_plan on yz(214.000 mm) { outline = circle(d: 75.600 mm, center: [-150.000 mm, -265.000 mm]) }
+  dome2 = extrude(dome2_plan, 8.000 mm)
+  sketch dome3_plan on yz(221.000 mm) { outline = circle(d: 49.500 mm, center: [-150.000 mm, -265.000 mm]) }
+  dome3 = extrude(dome3_plan, 6.000 mm)
+  sketch dome4_plan on yz(226.000 mm) { outline = circle(d: 27.000 mm, center: [-150.000 mm, -265.000 mm]) }
+  dome4 = extrude(dome4_plan, 9.000 mm)
+  frame port0_fr = place(origin: [234.950 mm, -150.000 mm, -265.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 11.600 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

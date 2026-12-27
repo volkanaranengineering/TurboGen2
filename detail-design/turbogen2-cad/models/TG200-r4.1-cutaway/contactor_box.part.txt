@@ -1,0 +1,22 @@
+partdown 3
+part "Main contactors and fuse" {
+  material "6061-T6"
+  color "#64879c"
+  made by cast then machine
+  sketch body_plan on xy(210.000 mm) { outline = rect(180.000 mm, 100.000 mm, center: [376.000 mm, 105.000 mm], corner: 7.000 mm) }
+  body = extrude(body_plan, 85.000 mm)
+  // Terminals for the aircraft
+  frame hv0_fr = place(origin: [345.000 mm, 154.000 mm, 256.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch hv0_plan on hv0_fr { outline = circle(d: 26.000 mm) }
+  hv0 = extrude(hv0_plan, 19.000 mm)
+  frame hv1_fr = place(origin: [407.000 mm, 154.000 mm, 256.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch hv1_plan on hv1_fr { outline = circle(d: 26.000 mm) }
+  hv1 = extrude(hv1_plan, 19.000 mm)
+  frame port0_fr = place(origin: [465.950 mm, 75.000 mm, 234.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 14.500 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [465.950 mm, 75.000 mm, 250.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 14.500 mm) }
+  port1 = extrude(port1_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

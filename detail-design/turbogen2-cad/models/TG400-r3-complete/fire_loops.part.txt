@@ -1,0 +1,17 @@
+partdown 3
+part "Fire detection loops" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d23b2a"
+  bought
+  sketch loop0_plan on xz { outline = circle(d: 3.677 mm, center: [774.989 mm, 282.772 mm]) }
+  loop0 = revolve(loop0_plan, axis: x)
+  sketch loop1_plan on xz { outline = circle(d: 3.677 mm, center: [1131.371 mm, 282.772 mm]) }
+  loop1 = revolve(loop1_plan, axis: x)
+  forward0 = tube(along: [[347.897 mm, 226.274 mm, -428.507 mm], [636.396 mm, 226.274 mm, -428.507 mm]], d: 3.677 mm)
+  post00 = tube(along: [[429.921 mm, 226.274 mm, -428.507 mm], [429.921 mm, 238.769 mm, -408.015 mm]], d: 3.394 mm)
+  post01 = tube(along: [[622.254 mm, 226.274 mm, -428.507 mm], [622.254 mm, 240.978 mm, -404.393 mm]], d: 3.394 mm)
+  forward1 = tube(along: [[356.382 mm, -19.799 mm, -432.749 mm], [517.602 mm, -19.799 mm, -432.749 mm]], d: 3.677 mm)
+  post10 = tube(along: [[412.950 mm, -19.799 mm, -432.749 mm], [412.950 mm, -47.150 mm, -416.124 mm]], d: 3.394 mm)
+  post11 = tube(along: [[485.075 mm, -19.799 mm, -432.749 mm], [485.075 mm, -47.150 mm, -416.124 mm]], d: 3.394 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,4168 @@
+{
+ "machine": "TG400",
+ "revision": "Design Revision 3",
+ "builds_on": "Design Revision 3 core machine (turbogen2-design-r3-core): Revision 2 with sea-level speed 92%, turbine flow capacity +4% and stiffer core bearing cages",
+ "status": "first-pass concept; not checked by a qualified engineer; not for manufacture",
+ "units": "mm, kg; x aft from the front face, y left, z up; clock degrees from +y toward +z",
+ "size_note": "box size = x, y, z; cylinder size = diameter, length along axis",
+ "components": [
+  {
+   "tag": "oil_tank",
+   "name": "Oil tank",
+   "system": "oil",
+   "shape": "box",
+   "centre": [
+    154.1,
+    0.0,
+    -398.8
+   ],
+   "size": [
+    250,
+    214,
+    170
+   ],
+   "axis": null,
+   "mass_kg": 4.0,
+   "mount": "four struts to the inlet cowl",
+   "fireproof": true,
+   "scales_from_TG200": false,
+   "spec": "8.4 L stainless, 6.3 L oil, deaerator, heater, level and temperature sensor",
+   "reference_part": ""
+  },
+  {
+   "tag": "oil_pump",
+   "name": "Oil pump pack",
+   "system": "oil",
+   "shape": "cyl",
+   "centre": [
+    495.0,
+    -91.9,
+    -388.9
+   ],
+   "size": [
+    113.1,
+    297.0
+   ],
+   "axis": "x",
+   "mass_kg": 5.92,
+   "mount": "cooler rails",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "electric; 1 pressure and 4 scavenge gerotor elements on one shaft; 3536 rpm",
+   "reference_part": "Parker electric lubrication and scavenge pump family"
+  },
+  {
+   "tag": "oil_filter",
+   "name": "Oil filter",
+   "system": "oil",
+   "shape": "cyl",
+   "centre": [
+    431.3,
+    21.2,
+    -370.5
+   ],
+   "size": [
+    84.9,
+    169.7
+   ],
+   "axis": "x",
+   "mass_kg": 1.04,
+   "mount": "cooler rails",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "10 micron absolute, bypass 2.5 bar, warning at 1.7 bar",
+   "reference_part": ""
+  },
+  {
+   "tag": "oil_cooler",
+   "name": "Oil to coolant cooler",
+   "system": "oil",
+   "shape": "box",
+   "centre": [
+    487.9,
+    116.0,
+    -403.1
+   ],
+   "size": [
+    282.8,
+    87.7,
+    141.4
+   ],
+   "axis": null,
+   "mass_kg": 3.2,
+   "mount": "cooler rails",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "stacked plate, 7.0 kW, thermostatic bypass",
+   "reference_part": ""
+  },
+  {
+   "tag": "vent_separator",
+   "name": "Air and oil separator",
+   "system": "oil",
+   "shape": "cyl",
+   "centre": [
+    183.8,
+    192.3,
+    -410.1
+   ],
+   "size": [
+    113.1,
+    183.8
+   ],
+   "axis": "x",
+   "mass_kg": 1.39,
+   "mount": "oil tank",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "cyclone and coalescing element, 484 L/min of air at 20,000 ft; assumed oil loss 2 g per m3 of air",
+   "reference_part": ""
+  },
+  {
+   "tag": "fire_bottle",
+   "name": "Fire extinguisher bottle",
+   "system": "fire",
+   "shape": "cyl",
+   "centre": [
+    226.3,
+    -212.1,
+    -374.8
+   ],
+   "size": [
+    127.3,
+    212.1
+   ],
+   "axis": "x",
+   "mass_kg": 2.96,
+   "mount": "cooler rails",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "one shot, outlets in the hot section and in the forward zone near the fuel and oil parts; 0.5 kg of agent on TG200 is a first estimate, quantity, split and agent open",
+   "reference_part": ""
+  },
+  {
+   "tag": "fuel_inlet_valve",
+   "name": "Upstream fuel shut-off valve",
+   "system": "fuel",
+   "shape": "cyl",
+   "centre": [
+    622.3,
+    28.3,
+    -459.6
+   ],
+   "size": [
+    62.2,
+    99.0
+   ],
+   "axis": "x",
+   "mass_kg": 0.79,
+   "mount": "cooler rails",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "motor-driven ball valve, stays where it is without power; closed by the fire command, ahead of every other fuel part",
+   "reference_part": ""
+  },
+  {
+   "tag": "fuel_heater",
+   "name": "Oil to fuel heater",
+   "system": "fuel",
+   "shape": "box",
+   "centre": [
+    594.0,
+    28.3,
+    -370.5
+   ],
+   "size": [
+    127.3,
+    79.2,
+    79.2
+   ],
+   "axis": null,
+   "mass_kg": 1.0,
+   "mount": "cooler rails",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "keeps fuel above 0 C ahead of the filter",
+   "reference_part": ""
+  },
+  {
+   "tag": "fuel_filter",
+   "name": "Fuel filter",
+   "system": "fuel",
+   "shape": "cyl",
+   "centre": [
+    565.7,
+    261.6,
+    -370.5
+   ],
+   "size": [
+    79.2,
+    127.3
+   ],
+   "axis": "x",
+   "mass_kg": 0.78,
+   "mount": "cooler rails, clear of the hot case",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "10 micron absolute, bypass, blockage warning",
+   "reference_part": ""
+  },
+  {
+   "tag": "fuel_pump",
+   "name": "Fuel metering pump",
+   "system": "fuel",
+   "shape": "cyl",
+   "centre": [
+    410.1,
+    261.6,
+    -370.5
+   ],
+   "size": [
+    87.7,
+    141.4
+   ],
+   "axis": "x",
+   "mass_kg": 2.79,
+   "mount": "cooler rails, clear of the hot case",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "electric gear pump, speed-controlled; 282 kg/h at 13 bar, relief 20 bar",
+   "reference_part": "Parker smart fuel metering pump (larger), Cascon UAV metering pumps (smaller)"
+  },
+  {
+   "tag": "flow_meter",
+   "name": "Fuel flow meter",
+   "system": "fuel",
+   "shape": "cyl",
+   "centre": [
+    388.9,
+    282.8,
+    -466.7
+   ],
+   "size": [
+    42.4,
+    99.0
+   ],
+   "axis": "x",
+   "mass_kg": 0.35,
+   "mount": "cooler rails",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "turbine type, temperature corrected",
+   "reference_part": "FTI onboard turbine meters"
+  },
+  {
+   "tag": "fuel_valves",
+   "name": "Shut-off and staging block",
+   "system": "fuel",
+   "shape": "box",
+   "centre": [
+    526.1,
+    282.8,
+    -466.7
+   ],
+   "size": [
+    118.8,
+    42.4,
+    94.8
+   ],
+   "axis": null,
+   "mass_kg": 1.59,
+   "mount": "cooler rails, clear of the hot case",
+   "fireproof": true,
+   "scales_from_TG200": true,
+   "spec": "two spring-closed shut-off valves in series, each with one coil fed through two switches in series (controller, overspeed unit), one staging valve; closes in 25 ms. The 1.5 bar pressurising valve is a separate body in the main fuel pipe ahead of the bulkhead",
+   "reference_part": "CIRCOR V4000 class"
+  },
+  {
+   "tag": "bleed_valve",
+   "name": "Handling bleed valve",
+   "system": "air",
+   "shape": "cyl",
+   "centre": [
+    582.7,
+    -322.4,
+    0.0
+   ],
+   "size": [
+    79.2,
+    99.0
+   ],
+   "axis": "x",
+   "mass_kg": 1.4,
+   "mount": "compressor case",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "28 mm, spring-open, for starting and surge protection; outlet ducted overboard by the aircraft, air up to 238 C",
+   "reference_part": "Parker handling bleed valve (type, larger)"
+  },
+  {
+   "tag": "anti_ice_valve",
+   "name": "Inlet anti-ice valve",
+   "system": "air",
+   "shape": "cyl",
+   "centre": [
+    594.0,
+    -304.1,
+    87.7
+   ],
+   "size": [
+    56.6,
+    84.9
+   ],
+   "axis": "x",
+   "mass_kg": 0.7,
+   "mount": "compressor case",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "11 mm, spring-closed",
+   "reference_part": ""
+  },
+  {
+   "tag": "coolant_pump",
+   "name": "Coolant pump",
+   "system": "cooling",
+   "shape": "cyl",
+   "centre": [
+    101.8,
+    -212.1,
+    -206.5
+   ],
+   "size": [
+    104.7,
+    155.6
+   ],
+   "axis": "x",
+   "mass_kg": 2.26,
+   "mount": "inlet cowl, lower right",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "70 L/min at 1.03 bar",
+   "reference_part": "Pierburg CWA100-2 class, one size larger"
+  },
+  {
+   "tag": "coolant_tank",
+   "name": "Coolant reservoir",
+   "system": "cooling",
+   "shape": "box",
+   "centre": [
+    282.8,
+    -285.7,
+    -52.3
+   ],
+   "size": [
+    118.8,
+    84.9,
+    147.1
+   ],
+   "axis": null,
+   "mass_kg": 0.7,
+   "mount": "inlet cowl, right side",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "1.2 L, 1.0 bar cap, level switch",
+   "reference_part": ""
+  },
+  {
+   "tag": "radiator",
+   "name": "Radiator module",
+   "system": "cooling",
+   "shape": "box",
+   "centre": [
+    275.8,
+    0.0,
+    -656.9
+   ],
+   "size": [
+    820.24,
+    495,
+    45
+   ],
+   "axis": null,
+   "mass_kg": 13.4,
+   "mount": "aircraft structure; reference position",
+   "fireproof": false,
+   "scales_from_TG200": false,
+   "spec": "aluminium core 820 x 424 x 45, own air duct",
+   "reference_part": ""
+  },
+  {
+   "tag": "fan_1",
+   "name": "Radiator fan 1",
+   "system": "cooling",
+   "shape": "cyl",
+   "centre": [
+    70.7,
+    0.0,
+    -738.2
+   ],
+   "size": [
+    396.0,
+    99.0
+   ],
+   "axis": "z",
+   "mass_kg": 4.29,
+   "mount": "radiator shroud",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "two fans share 6154 m3/h at 163 Pa",
+   "reference_part": ""
+  },
+  {
+   "tag": "fan_2",
+   "name": "Radiator fan 2",
+   "system": "cooling",
+   "shape": "cyl",
+   "centre": [
+    480.8,
+    0.0,
+    -738.2
+   ],
+   "size": [
+    396.0,
+    99.0
+   ],
+   "axis": "z",
+   "mass_kg": 4.29,
+   "mount": "radiator shroud",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "as fan 1",
+   "reference_part": ""
+  },
+  {
+   "tag": "controller",
+   "name": "Engine controller, two channels",
+   "system": "control",
+   "shape": "box",
+   "centre": [
+    171.8,
+    287.1,
+    0.0
+   ],
+   "size": [
+    175,
+    60,
+    230
+   ],
+   "axis": null,
+   "mass_kg": 3.0,
+   "mount": "inlet cowl, left side",
+   "fireproof": false,
+   "scales_from_TG200": false,
+   "spec": "two independent channels in one housing, one 28 V feed each",
+   "reference_part": ""
+  },
+  {
+   "tag": "overspeed_unit",
+   "name": "Independent overspeed unit",
+   "system": "control",
+   "shape": "box",
+   "centre": [
+    127.3,
+    216.4,
+    234.8
+   ],
+   "size": [
+    90,
+    70,
+    80
+   ],
+   "axis": null,
+   "mass_kg": 0.5,
+   "mount": "inlet cowl, upper left",
+   "fireproof": false,
+   "scales_from_TG200": false,
+   "spec": "2 out of 3 speed vote, own power, own series switch in the supply of each shut-off valve; opens both at 107% at either end and, whenever fuel is on, at 3% difference between front and rear speed or loss of two signals at one end",
+   "reference_part": ""
+  },
+  {
+   "tag": "exciter_1",
+   "name": "Ignition exciter 1",
+   "system": "ignition",
+   "shape": "box",
+   "centre": [
+    87.7,
+    -222.0,
+    207.9
+   ],
+   "size": [
+    84,
+    70,
+    34
+   ],
+   "axis": null,
+   "mass_kg": 0.64,
+   "mount": "inlet cowl, upper right",
+   "fireproof": false,
+   "scales_from_TG200": false,
+   "spec": "1.4 J stored, 28 V",
+   "reference_part": "Champion CH92133"
+  },
+  {
+   "tag": "exciter_2",
+   "name": "Ignition exciter 2",
+   "system": "ignition",
+   "shape": "box",
+   "centre": [
+    87.7,
+    -216.4,
+    261.6
+   ],
+   "size": [
+    84,
+    70,
+    34
+   ],
+   "axis": null,
+   "mass_kg": 0.64,
+   "mount": "inlet cowl, upper right",
+   "fireproof": false,
+   "scales_from_TG200": false,
+   "spec": "1.4 J stored, 28 V",
+   "reference_part": "Champion CH92133"
+  },
+  {
+   "tag": "converter",
+   "name": "28 V power converter",
+   "system": "electrical",
+   "shape": "box",
+   "centre": [
+    106.1,
+    0.0,
+    381.8
+   ],
+   "size": [
+    183.8,
+    254.6,
+    70.7
+   ],
+   "axis": null,
+   "mass_kg": 4.69,
+   "mount": "rectifier frame",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "3.0 kW, from the main bus; two outputs isolated from the bus and from each other",
+   "reference_part": ""
+  },
+  {
+   "tag": "brake_unit",
+   "name": "Brake resistor and chopper",
+   "system": "electrical",
+   "shape": "box",
+   "centre": [
+    106.1,
+    0.0,
+    289.9
+   ],
+   "size": [
+    183.8,
+    254.6,
+    70.7
+   ],
+   "axis": null,
+   "mass_kg": 5.6,
+   "mount": "rectifier frame",
+   "fireproof": false,
+   "scales_from_TG200": true,
+   "spec": "480 kW peak, 400 kJ, coolant cooled",
+   "reference_part": ""
+  },
+  {
+   "tag": "contactor_box",
+   "name": "Main contactors and fuse",
+   "system": "electrical",
+   "shape": "box",
+   "centre": [
+    388.9,
+    -250.3,
+    249.6
+   ],
+   "size": [
+    180,
+    100,
+    85
+   ],
+   "axis": null,
+   "mass_kg": 3.82,
+   "mount": "rectifier frame, below the rectifier",
+   "fireproof": false,
+   "scales_from_TG200": false,
+   "spec": "two 600 A contactors, 1,000 V class or higher: magnet voltage reaches 863 V at 120% speed, fuse, precharge, current sensors",
+   "reference_part": "to be selected"
+  }
+ ],
+ "lines": [
+  {
+   "tag": "oil_tank_to_pump",
+   "system": "oil",
+   "od": 19.8,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     279.2,
+     -91.9,
+     -452.5
+    ],
+    [
+     325.3,
+     -91.9,
+     -452.5
+    ],
+    [
+     325.3,
+     -91.9,
+     -388.9
+    ],
+    [
+     346.5,
+     -91.9,
+     -388.9
+    ]
+   ],
+   "length_mm": 131
+  },
+  {
+   "tag": "oil_pump_to_filter",
+   "system": "oil",
+   "od": 14.1,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     370.5,
+     -36.8,
+     -370.5
+    ],
+    [
+     370.5,
+     -21.2,
+     -370.5
+    ]
+   ],
+   "length_mm": 16
+  },
+  {
+   "tag": "oil_filter_to_heater",
+   "system": "oil",
+   "od": 14.1,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     516.2,
+     21.2,
+     -370.5
+    ],
+    [
+     530.3,
+     25.5,
+     -370.5
+    ]
+   ],
+   "length_mm": 15
+  },
+  {
+   "tag": "oil_heater_to_cooler",
+   "system": "oil",
+   "od": 14.1,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     622.3,
+     67.9,
+     -353.6
+    ],
+    [
+     622.3,
+     72.1,
+     -353.6
+    ]
+   ],
+   "length_mm": 4
+  },
+  {
+   "tag": "oil_feed_core_front",
+   "system": "oil",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     346.5,
+     106.1,
+     -339.4
+    ],
+    [
+     325.3,
+     106.1,
+     -339.4
+    ],
+    [
+     325.3,
+     106.1,
+     -277.2
+    ],
+    [
+     325.3,
+     17.0,
+     -277.2
+    ],
+    [
+     470.9,
+     17.0,
+     -277.2
+    ],
+    [
+     470.9,
+     17.0,
+     -237.7
+    ]
+   ],
+   "length_mm": 358
+  },
+  {
+   "tag": "oil_feed_alternator_rear",
+   "system": "oil",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     336.6,
+     17.0,
+     -277.2
+    ],
+    [
+     336.6,
+     0.0,
+     -268.7
+    ],
+    [
+     336.6,
+     0.0,
+     -127.3
+    ]
+   ],
+   "length_mm": 160
+  },
+  {
+   "tag": "oil_feed_alternator_front",
+   "system": "oil",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     325.3,
+     28.3,
+     -277.2
+    ],
+    [
+     73.5,
+     28.3,
+     -277.2
+    ],
+    [
+     73.5,
+     0.0,
+     -261.6
+    ],
+    [
+     73.5,
+     0.0,
+     -127.3
+    ]
+   ],
+   "length_mm": 418
+  },
+  {
+   "tag": "oil_feed_core_aft",
+   "system": "oil",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     381.8,
+     159.8,
+     -339.4
+    ],
+    [
+     381.8,
+     178.2,
+     -339.4
+    ],
+    [
+     1219.1,
+     178.2,
+     -339.4
+    ],
+    [
+     1219.1,
+     0.0,
+     -339.4
+    ],
+    [
+     1219.1,
+     0.0,
+     -82.2
+    ]
+   ],
+   "length_mm": 1291
+  },
+  {
+   "tag": "oil_scavenge_alternator_front",
+   "system": "oil",
+   "od": 14.1,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     93.3,
+     0.0,
+     -127.3
+    ],
+    [
+     93.3,
+     0.0,
+     -254.6
+    ],
+    [
+     93.3,
+     -17.0,
+     -282.8
+    ],
+    [
+     424.3,
+     -17.0,
+     -282.8
+    ],
+    [
+     424.3,
+     -175.4,
+     -282.8
+    ],
+    [
+     424.3,
+     -175.4,
+     -388.9
+    ],
+    [
+     424.3,
+     -148.5,
+     -388.9
+    ]
+   ],
+   "length_mm": 783
+  },
+  {
+   "tag": "oil_scavenge_alternator_rear",
+   "system": "oil",
+   "od": 14.1,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     314.0,
+     0.0,
+     -127.3
+    ],
+    [
+     314.0,
+     0.0,
+     -246.1
+    ],
+    [
+     314.0,
+     -42.4,
+     -254.6
+    ],
+    [
+     314.0,
+     -178.2,
+     -254.6
+    ],
+    [
+     466.7,
+     -178.2,
+     -254.6
+    ],
+    [
+     466.7,
+     -178.2,
+     -388.9
+    ],
+    [
+     466.7,
+     -148.5,
+     -388.9
+    ]
+   ],
+   "length_mm": 615
+  },
+  {
+   "tag": "oil_scavenge_core_front",
+   "system": "oil",
+   "od": 14.1,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     460.3,
+     -17.0,
+     -237.7
+    ],
+    [
+     460.3,
+     -17.0,
+     -265.9
+    ],
+    [
+     496.4,
+     -17.0,
+     -294.2
+    ],
+    [
+     496.4,
+     -175.4,
+     -294.2
+    ],
+    [
+     520.4,
+     -175.4,
+     -294.2
+    ],
+    [
+     520.4,
+     -175.4,
+     -388.9
+    ],
+    [
+     520.4,
+     -148.5,
+     -388.9
+    ]
+   ],
+   "length_mm": 378
+  },
+  {
+   "tag": "oil_scavenge_core_aft",
+   "system": "oil",
+   "od": 17.0,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     1240.3,
+     0.0,
+     -82.2
+    ],
+    [
+     1240.3,
+     0.0,
+     -362.0
+    ],
+    [
+     1240.3,
+     178.2,
+     -362.0
+    ],
+    [
+     537.4,
+     178.2,
+     -362.0
+    ],
+    [
+     537.4,
+     178.2,
+     -495.0
+    ],
+    [
+     537.4,
+     -84.9,
+     -495.0
+    ],
+    [
+     537.4,
+     -84.9,
+     -445.5
+    ]
+   ],
+   "length_mm": 1606
+  },
+  {
+   "tag": "oil_scavenge_return",
+   "system": "oil",
+   "od": 19.8,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     346.5,
+     -56.6,
+     -424.3
+    ],
+    [
+     314.0,
+     -56.6,
+     -424.3
+    ],
+    [
+     279.2,
+     -56.6,
+     -424.3
+    ]
+   ],
+   "length_mm": 67
+  },
+  {
+   "tag": "buffer_air_aft",
+   "system": "air",
+   "od": 8.5,
+   "wall": 0.8,
+   "material": "321 stainless",
+   "fireproof": false,
+   "points": [
+    [
+     674.6,
+     132.1,
+     -229.4
+    ],
+    [
+     674.6,
+     145.7,
+     -254.6
+    ],
+    [
+     674.6,
+     145.7,
+     -384.7
+    ],
+    [
+     674.6,
+     178.2,
+     -384.7
+    ],
+    [
+     1258.7,
+     178.2,
+     -384.7
+    ],
+    [
+     1241.7,
+     289.2,
+     -93.9
+    ],
+    [
+     1241.7,
+     78.1,
+     -25.3
+    ]
+   ],
+   "length_mm": 1309
+  },
+  {
+   "tag": "buffer_air_front",
+   "system": "air",
+   "od": 8.5,
+   "wall": 0.8,
+   "material": "321 stainless",
+   "fireproof": false,
+   "points": [
+    [
+     674.6,
+     -132.1,
+     -229.4
+    ],
+    [
+     674.6,
+     -142.8,
+     -261.6
+    ],
+    [
+     511.9,
+     -142.8,
+     -261.6
+    ],
+    [
+     511.9,
+     -42.4,
+     -261.6
+    ],
+    [
+     483.7,
+     -42.4,
+     -261.6
+    ],
+    [
+     483.7,
+     -42.4,
+     -237.7
+    ]
+   ],
+   "length_mm": 349
+  },
+  {
+   "tag": "vent_core_front",
+   "system": "oil",
+   "od": 17.0,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     466.7,
+     219.3,
+     -71.3
+    ],
+    [
+     466.7,
+     236.2,
+     -76.8
+    ],
+    [
+     496.4,
+     233.3,
+     -212.1
+    ],
+    [
+     496.4,
+     206.5,
+     -261.6
+    ],
+    [
+     496.4,
+     206.5,
+     -434.2
+    ]
+   ],
+   "length_mm": 385
+  },
+  {
+   "tag": "vent_core_aft",
+   "system": "oil",
+   "od": 17.0,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     1219.1,
+     78.1,
+     -25.3
+    ],
+    [
+     1219.1,
+     309.3,
+     -100.6
+    ],
+    [
+     1234.6,
+     206.5,
+     -420.0
+    ],
+    [
+     275.8,
+     206.5,
+     -438.4
+    ]
+   ],
+   "length_mm": 1538
+  },
+  {
+   "tag": "vent_tank",
+   "system": "oil",
+   "od": 17.0,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     154.1,
+     107.1,
+     -332.2
+    ],
+    [
+     154.1,
+     192.3,
+     -332.2
+    ],
+    [
+     154.1,
+     192.3,
+     -353.6
+    ]
+   ],
+   "length_mm": 107
+  },
+  {
+   "tag": "vent_drain",
+   "system": "oil",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     154.1,
+     151.9,
+     -449.7
+    ],
+    [
+     154.1,
+     107.1,
+     -449.7
+    ]
+   ],
+   "length_mm": 45
+  },
+  {
+   "tag": "vent_overboard",
+   "system": "oil",
+   "od": 19.8,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     91.9,
+     192.3,
+     -410.1
+    ],
+    [
+     42.4,
+     192.3,
+     -410.1
+    ],
+    [
+     42.4,
+     325.3,
+     -410.1
+    ]
+   ],
+   "length_mm": 182
+  },
+  {
+   "tag": "extinguisher",
+   "system": "fire",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     332.3,
+     -212.1,
+     -374.8
+    ],
+    [
+     653.4,
+     -212.1,
+     -374.8
+    ],
+    [
+     653.4,
+     -257.4,
+     -161.2
+    ],
+    [
+     729.7,
+     -257.4,
+     -161.2
+    ],
+    [
+     729.7,
+     -238.6,
+     -149.3
+    ]
+   ],
+   "length_mm": 638
+  },
+  {
+   "tag": "extinguisher_forward",
+   "system": "fire",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     565.7,
+     -212.1,
+     -374.8
+    ],
+    [
+     565.7,
+     -212.1,
+     -520.4
+    ],
+    [
+     565.7,
+     183.8,
+     -520.4
+    ]
+   ],
+   "length_mm": 542
+  },
+  {
+   "tag": "fuel_from_aircraft",
+   "system": "fuel",
+   "od": 17.0,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     749.5,
+     28.3,
+     -459.6
+    ],
+    [
+     671.8,
+     28.3,
+     -459.6
+    ]
+   ],
+   "length_mm": 78
+  },
+  {
+   "tag": "fuel_inlet",
+   "system": "fuel",
+   "od": 17.0,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     572.8,
+     28.3,
+     -459.6
+    ],
+    [
+     562.9,
+     28.3,
+     -459.6
+    ],
+    [
+     562.9,
+     28.3,
+     -410.1
+    ]
+   ],
+   "length_mm": 59
+  },
+  {
+   "tag": "fuel_heater_to_filter",
+   "system": "fuel",
+   "od": 17.0,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     657.6,
+     49.5,
+     -396.0
+    ],
+    [
+     674.6,
+     49.5,
+     -405.9
+    ],
+    [
+     674.6,
+     261.6,
+     -405.9
+    ],
+    [
+     674.6,
+     261.6,
+     -370.5
+    ],
+    [
+     629.3,
+     261.6,
+     -370.5
+    ]
+   ],
+   "length_mm": 312
+  },
+  {
+   "tag": "fuel_filter_to_pump",
+   "system": "fuel",
+   "od": 17.0,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     502.0,
+     261.6,
+     -370.5
+    ],
+    [
+     480.8,
+     261.6,
+     -370.5
+    ]
+   ],
+   "length_mm": 21
+  },
+  {
+   "tag": "fuel_pump_to_meter",
+   "system": "fuel",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     339.4,
+     282.8,
+     -370.5
+    ],
+    [
+     319.6,
+     282.8,
+     -370.5
+    ],
+    [
+     319.6,
+     282.8,
+     -466.7
+    ],
+    [
+     339.4,
+     282.8,
+     -466.7
+    ]
+   ],
+   "length_mm": 136
+  },
+  {
+   "tag": "fuel_meter_to_valves",
+   "system": "fuel",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     438.4,
+     282.8,
+     -466.7
+    ],
+    [
+     466.7,
+     282.8,
+     -466.7
+    ]
+   ],
+   "length_mm": 28
+  },
+  {
+   "tag": "fuel_feed_main",
+   "system": "fuel",
+   "od": 11.3,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     585.5,
+     282.8,
+     -449.7
+    ],
+    [
+     639.2,
+     282.8,
+     -449.7
+    ],
+    [
+     639.2,
+     319.6,
+     -282.8
+    ],
+    [
+     639.2,
+     311.1,
+     0.0
+    ],
+    [
+     707.2,
+     311.1,
+     0.0
+    ],
+    [
+     707.2,
+     281.6,
+     0.0
+    ]
+   ],
+   "length_mm": 605
+  },
+  {
+   "tag": "fuel_feed_pilot",
+   "system": "fuel",
+   "od": 8.5,
+   "wall": 1.03,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     585.5,
+     282.8,
+     -485.1
+    ],
+    [
+     661.9,
+     282.8,
+     -485.1
+    ],
+    [
+     661.9,
+     319.6,
+     -282.8
+    ],
+    [
+     661.9,
+     307.9,
+     -45.3
+    ],
+    [
+     716.4,
+     307.9,
+     -45.3
+    ],
+    [
+     716.4,
+     281.6,
+     -45.3
+    ]
+   ],
+   "length_mm": 601
+  },
+  {
+   "tag": "bleed_neck",
+   "system": "air",
+   "od": 35.4,
+   "wall": 1.15,
+   "material": "321 stainless",
+   "fireproof": false,
+   "points": [
+    [
+     663.3,
+     -274.5,
+     0.0
+    ],
+    [
+     663.3,
+     -322.4,
+     0.0
+    ],
+    [
+     632.2,
+     -322.4,
+     0.0
+    ]
+   ],
+   "length_mm": 79
+  },
+  {
+   "tag": "bleed_discharge",
+   "system": "air",
+   "od": 35.4,
+   "wall": 1.15,
+   "material": "321 stainless",
+   "fireproof": false,
+   "points": [
+    [
+     554.4,
+     -362.0,
+     0.0
+    ],
+    [
+     554.4,
+     -410.1,
+     0.0
+    ]
+   ],
+   "length_mm": 48
+  },
+  {
+   "tag": "anti_ice_supply",
+   "system": "air",
+   "od": 14.1,
+   "wall": 0.8,
+   "material": "321 stainless",
+   "fireproof": false,
+   "points": [
+    [
+     663.3,
+     -315.4,
+     17.3
+    ],
+    [
+     663.3,
+     -304.1,
+     87.7
+    ],
+    [
+     636.4,
+     -304.1,
+     87.7
+    ]
+   ],
+   "length_mm": 98
+  },
+  {
+   "tag": "anti_ice_feed",
+   "system": "air",
+   "od": 14.1,
+   "wall": 0.8,
+   "material": "321 stainless",
+   "fireproof": false,
+   "points": [
+    [
+     551.5,
+     -304.1,
+     87.7
+    ],
+    [
+     531.7,
+     -295.6,
+     70.7
+    ],
+    [
+     -42.3,
+     -295.6,
+     70.7
+    ],
+    [
+     -42.3,
+     -243.1,
+     62.2
+    ]
+   ],
+   "length_mm": 655
+  },
+  {
+   "tag": "coolant_radiator_to_pump",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     84.9,
+     -229.1,
+     -625.1
+    ],
+    [
+     84.9,
+     -229.1,
+     -282.8
+    ],
+    [
+     84.9,
+     -212.1,
+     -258.8
+    ]
+   ],
+   "length_mm": 372
+  },
+  {
+   "tag": "coolant_pump_to_rectifier",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     155.6,
+     -215.0,
+     -151.3
+    ],
+    [
+     195.2,
+     -258.8,
+     -120.2
+    ],
+    [
+     195.2,
+     -258.8,
+     322.4
+    ],
+    [
+     195.2,
+     -217.8,
+     322.4
+    ]
+   ],
+   "length_mm": 550
+  },
+  {
+   "tag": "coolant_rectifier_to_converter",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     195.2,
+     158.4,
+     322.4
+    ],
+    [
+     161.2,
+     158.4,
+     322.4
+    ],
+    [
+     161.2,
+     158.4,
+     381.8
+    ],
+    [
+     161.2,
+     127.3,
+     381.8
+    ]
+   ],
+   "length_mm": 124
+  },
+  {
+   "tag": "coolant_converter_to_brake",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     42.4,
+     127.3,
+     381.8
+    ],
+    [
+     42.4,
+     161.2,
+     381.8
+    ],
+    [
+     42.4,
+     161.2,
+     289.9
+    ],
+    [
+     42.4,
+     127.3,
+     289.9
+    ]
+   ],
+   "length_mm": 160
+  },
+  {
+   "tag": "coolant_brake_to_alternator",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     87.7,
+     -106.1,
+     254.6
+    ],
+    [
+     87.7,
+     -149.9,
+     206.5
+    ],
+    [
+     87.7,
+     -75.0,
+     103.2
+    ]
+   ],
+   "length_mm": 193
+  },
+  {
+   "tag": "coolant_alternator_to_cooler",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     318.2,
+     121.6,
+     -39.6
+    ],
+    [
+     318.2,
+     268.7,
+     -87.7
+    ],
+    [
+     318.2,
+     268.7,
+     -212.1
+    ],
+    [
+     318.2,
+     147.1,
+     -304.1
+    ],
+    [
+     318.2,
+     147.1,
+     -438.4
+    ],
+    [
+     346.5,
+     121.6,
+     -438.4
+    ]
+   ],
+   "length_mm": 604
+  },
+  {
+   "tag": "coolant_cooler_to_radiator",
+   "system": "cooling",
+   "od": 31.1,
+   "wall": 1.72,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     629.3,
+     117.4,
+     -445.5
+    ],
+    [
+     661.9,
+     117.4,
+     -445.5
+    ],
+    [
+     661.9,
+     117.4,
+     -554.4
+    ],
+    [
+     661.9,
+     229.1,
+     -554.4
+    ],
+    [
+     84.9,
+     229.1,
+     -554.4
+    ],
+    [
+     84.9,
+     229.1,
+     -625.1
+    ]
+   ],
+   "length_mm": 901
+  },
+  {
+   "tag": "coolant_fill",
+   "system": "cooling",
+   "od": 17.0,
+   "wall": 1.15,
+   "material": "6061 aluminium",
+   "fireproof": false,
+   "points": [
+    [
+     282.8,
+     -285.7,
+     -125.9
+    ],
+    [
+     282.8,
+     -285.7,
+     -149.9
+    ],
+    [
+     141.4,
+     -285.7,
+     -176.8
+    ],
+    [
+     141.4,
+     -258.8,
+     -190.9
+    ]
+   ],
+   "length_mm": 198
+  },
+  {
+   "tag": "ignition_lead_1",
+   "system": "ignition",
+   "od": 9.9,
+   "wall": 0.0,
+   "material": "shielded cable",
+   "fireproof": true,
+   "points": [
+    [
+     728.3,
+     -213.1,
+     -213.1
+    ],
+    [
+     728.3,
+     -222.0,
+     -222.0
+    ],
+    [
+     594.0,
+     -222.0,
+     -222.0
+    ],
+    [
+     487.9,
+     -282.8,
+     -339.4
+    ],
+    [
+     371.9,
+     -322.4,
+     -339.4
+    ],
+    [
+     371.9,
+     -322.4,
+     106.1
+    ],
+    [
+     176.8,
+     -291.3,
+     106.1
+    ],
+    [
+     166.9,
+     -291.3,
+     207.9
+    ],
+    [
+     113.1,
+     -291.3,
+     207.9
+    ],
+    [
+     113.1,
+     -257.1,
+     207.9
+    ]
+   ],
+   "length_mm": 1272
+  },
+  {
+   "tag": "ignition_lead_2",
+   "system": "ignition",
+   "od": 9.9,
+   "wall": 0.0,
+   "material": "shielded cable",
+   "fireproof": true,
+   "points": [
+    [
+     728.3,
+     213.1,
+     213.1
+    ],
+    [
+     728.3,
+     222.0,
+     222.0
+    ],
+    [
+     668.9,
+     222.0,
+     222.0
+    ],
+    [
+     643.5,
+     222.0,
+     294.2
+    ],
+    [
+     219.2,
+     222.0,
+     294.2
+    ],
+    [
+     219.2,
+     -212.1,
+     294.2
+    ],
+    [
+     113.1,
+     -212.1,
+     294.2
+    ],
+    [
+     113.1,
+     -212.1,
+     278.6
+    ]
+   ],
+   "length_mm": 1129
+  },
+  {
+   "tag": "main_harness",
+   "system": "control",
+   "od": 17.0,
+   "wall": 0.0,
+   "material": "shielded cable",
+   "fireproof": true,
+   "points": [
+    [
+     260.1,
+     287.1,
+     110.3
+    ],
+    [
+     316.8,
+     287.1,
+     110.3
+    ],
+    [
+     424.3,
+     289.9,
+     127.3
+    ],
+    [
+     537.4,
+     289.9,
+     127.3
+    ],
+    [
+     1315.2,
+     289.9,
+     127.3
+    ],
+    [
+     1315.2,
+     217.8,
+     79.2
+    ]
+   ],
+   "length_mm": 1143
+  },
+  {
+   "tag": "p3_tube_a",
+   "system": "control",
+   "od": 5.7,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     674.6,
+     140.7,
+     243.7
+    ],
+    [
+     674.6,
+     152.7,
+     264.5
+    ],
+    [
+     622.3,
+     289.9,
+     186.7
+    ],
+    [
+     424.3,
+     316.8,
+     141.4
+    ],
+    [
+     325.3,
+     316.8,
+     59.4
+    ],
+    [
+     259.4,
+     316.8,
+     59.4
+    ]
+   ],
+   "length_mm": 589
+  },
+  {
+   "tag": "p3_tube_b",
+   "system": "control",
+   "od": 5.7,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     674.6,
+     -140.7,
+     243.7
+    ],
+    [
+     674.6,
+     -148.5,
+     257.2
+    ],
+    [
+     659.0,
+     -141.4,
+     296.3
+    ],
+    [
+     659.0,
+     169.7,
+     296.3
+    ],
+    [
+     565.7,
+     212.1,
+     254.6
+    ],
+    [
+     339.4,
+     263.0,
+     67.9
+    ],
+    [
+     259.4,
+     263.0,
+     67.9
+    ]
+   ],
+   "length_mm": 858
+  },
+  {
+   "tag": "p2_tube_a",
+   "system": "control",
+   "od": 5.7,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     455.4,
+     -212.4,
+     77.4
+    ],
+    [
+     455.4,
+     -246.1,
+     89.1
+    ],
+    [
+     455.4,
+     -158.4,
+     206.5
+    ],
+    [
+     455.4,
+     -84.9,
+     268.7
+    ],
+    [
+     455.4,
+     84.9,
+     268.7
+    ],
+    [
+     455.4,
+     233.3,
+     141.4
+    ],
+    [
+     339.4,
+     297.0,
+     14.1
+    ],
+    [
+     259.4,
+     297.0,
+     14.1
+    ]
+   ],
+   "length_mm": 907
+  },
+  {
+   "tag": "p2_tube_b",
+   "system": "control",
+   "od": 5.7,
+   "wall": 0.92,
+   "material": "321 stainless",
+   "fireproof": true,
+   "points": [
+    [
+     455.4,
+     -58.5,
+     -218.5
+    ],
+    [
+     455.4,
+     -65.1,
+     -243.2
+    ],
+    [
+     455.4,
+     -155.6,
+     -205.1
+    ],
+    [
+     455.4,
+     -251.7,
+     -84.9
+    ],
+    [
+     480.8,
+     -260.2,
+     0.0
+    ],
+    [
+     480.8,
+     -248.9,
+     90.5
+    ],
+    [
+     480.8,
+     -171.1,
+     181.0
+    ],
+    [
+     480.8,
+     -152.7,
+     209.3
+    ],
+    [
+     480.8,
+     -84.9,
+     274.4
+    ],
+    [
+     480.8,
+     84.9,
+     274.4
+    ],
+    [
+     480.8,
+     226.3,
+     141.4
+    ],
+    [
+     339.4,
+     268.7,
+     11.3
+    ],
+    [
+     259.4,
+     268.7,
+     11.3
+    ]
+   ],
+   "length_mm": 1346
+  }
+ ],
+ "sensors": [
+  {
+   "tag": "NS",
+   "measures": "Core front speed",
+   "count": 3,
+   "type": "variable reluctance, two coils each, 6-tooth wheel on the core half of the coupling",
+   "range": "0 to 125% speed (5.6 kHz)",
+   "x": 446.2,
+   "clock_deg": [
+    0,
+    240,
+    300
+   ],
+   "at": "coupling",
+   "used_by": "controller (coil 1), overspeed unit (coil 2)",
+   "mass_g": 45,
+   "ref": "Honeywell VRS high temperature: 40-70 kHz, up to 205-230 C"
+  },
+  {
+   "tag": "NR",
+   "measures": "Core rear speed",
+   "count": 3,
+   "type": "variable reluctance, one coil each, 3.6 mm mineral-insulated stem, coil in the last 12 mm at the tip; six slots in the 8 mm wide rear lock nut",
+   "range": "0 to 125% speed (5.6 kHz)",
+   "x": 1236.3,
+   "clock_deg": [
+    54,
+    126,
+    198
+   ],
+   "at": "turbine rear frame",
+   "used_by": "overspeed unit, 2 out of 3 vote; isolated repeat to the controller",
+   "mass_g": 45,
+   "ref": "made to order: coil estimated at 190 to 240 C, above the 205 to 230 C of standard types, so a ceramic-insulated coil is specified"
+  },
+  {
+   "tag": "RP",
+   "measures": "Rotor angle for starting",
+   "count": 1,
+   "type": "triple Hall sensor",
+   "range": "one turn",
+   "x": 347.9,
+   "clock_deg": [
+    210
+   ],
+   "at": "alternator rear end bell",
+   "used_by": "rectifier/starter",
+   "mass_g": 30,
+   "ref": ""
+  },
+  {
+   "tag": "EGT",
+   "measures": "Exhaust temperature",
+   "count": 6,
+   "type": "type K, two junctions each",
+   "range": "-50 to 1,100 C",
+   "x": 1329.4,
+   "clock_deg": [
+    20,
+    80,
+    140,
+    200,
+    260,
+    320
+   ],
+   "at": "exhaust duct",
+   "used_by": "controller A and B: limit, light-off, spread",
+   "mass_g": 60,
+   "ref": ""
+  },
+  {
+   "tag": "T3",
+   "measures": "Compressor exit temperature",
+   "count": 2,
+   "type": "type K",
+   "range": "-50 to 400 C",
+   "x": 674.6,
+   "clock_deg": [
+    315,
+    330
+   ],
+   "at": "compressor case",
+   "used_by": "controller A, B",
+   "mass_g": 30,
+   "ref": ""
+  },
+  {
+   "tag": "P3",
+   "measures": "Compressor exit pressure, steady",
+   "count": 2,
+   "type": "piezoresistive, each on its own 2.4 mm bore tube",
+   "range": "0 to 7 bar abs",
+   "x": 674.6,
+   "clock_deg": [
+    60,
+    120
+   ],
+   "at": "two separate taps in the top half of the compressor case, sensors in the controller",
+   "used_by": "controller A (tap 60), B (tap 120): fuel limit in acceleration, start fuel, case pressure limit",
+   "mass_g": 40,
+   "ref": ""
+  },
+  {
+   "tag": "P3F",
+   "measures": "Compressor exit pressure, fast",
+   "count": 1,
+   "type": "silicon-on-insulator, up to 538 C, 12 mm passage",
+   "range": "0 to 7 bar abs, up to 2 kHz used",
+   "x": 674.6,
+   "clock_deg": [
+    105
+   ],
+   "at": "compressor case, screwed in",
+   "used_by": "controller A and B: surge detection, opens the bleed valve",
+   "mass_g": 20,
+   "ref": "Kulite XTEH-10L-190 (M), 100 psi range"
+  },
+  {
+   "tag": "P2",
+   "measures": "Compressor inlet total pressure",
+   "count": 2,
+   "type": "differential to ambient, piezoresistive, each on its own electrically heated pitot head (about 40 W)",
+   "range": "-10 to +10 kPa against P0",
+   "x": 455.4,
+   "clock_deg": [
+    160,
+    255
+   ],
+   "at": "contraction ring of the inlet, sensors in the controller",
+   "used_by": "controller A, B: corrected speed, blocked duct or ice",
+   "mass_g": 40,
+   "ref": ""
+  },
+  {
+   "tag": "IC",
+   "measures": "Ice at the inlet",
+   "count": 1,
+   "type": "optical or vibrating probe, 28 V",
+   "range": "ice from about 0.3 mm",
+   "x": 0.0,
+   "clock_deg": [
+    160
+   ],
+   "at": "inlet shell, flush with the inner wall",
+   "used_by": "controller: opens the anti-ice valve",
+   "mass_g": 250,
+   "ref": "New Avionics Ice*Meister 9732 (type)"
+  },
+  {
+   "tag": "TL",
+   "measures": "Inlet front lip and nose dome temperature",
+   "count": 2,
+   "type": "platinum resistance",
+   "range": "-60 to 250 C",
+   "x": -26.9,
+   "clock_deg": [],
+   "at": "one in the front lip, one in the nose dome",
+   "used_by": "controller: proves the anti-ice heat, overheat",
+   "mass_g": 15,
+   "ref": ""
+  },
+  {
+   "tag": "TY",
+   "measures": "Air temperature near the fuel parts",
+   "count": 2,
+   "type": "platinum resistance",
+   "range": "-60 to 200 C",
+   "x": 466.7,
+   "clock_deg": [],
+   "at": "cooler rails beside the fuel pump and the valve block",
+   "used_by": "controller: 85 C limit, also after shutdown",
+   "mass_g": 15,
+   "ref": ""
+  },
+  {
+   "tag": "T1",
+   "measures": "Inlet air temperature",
+   "count": 2,
+   "type": "platinum resistance",
+   "range": "-60 to 80 C",
+   "x": 466.7,
+   "clock_deg": [
+    105,
+    310
+   ],
+   "at": "inlet case",
+   "used_by": "controller A, B",
+   "mass_g": 30,
+   "ref": ""
+  },
+  {
+   "tag": "P0",
+   "measures": "Ambient pressure",
+   "count": 2,
+   "type": "piezoresistive",
+   "range": "0.3 to 1.2 bar abs",
+   "x": null,
+   "clock_deg": [],
+   "at": "controller",
+   "used_by": "controller A, B",
+   "mass_g": 0,
+   "ref": ""
+  },
+  {
+   "tag": "VF",
+   "measures": "Vibration, core front bearing",
+   "count": 2,
+   "type": "piezoelectric charge",
+   "range": "10 Hz to 5 kHz",
+   "x": 418.6,
+   "clock_deg": [
+    60,
+    120
+   ],
+   "at": "structural cone, ahead of the hub ring",
+   "used_by": "controller: warning and trip",
+   "mass_g": 20,
+   "ref": "PCB 357B01, up to 260 C"
+  },
+  {
+   "tag": "VR",
+   "measures": "Vibration, core aft bearing",
+   "count": 2,
+   "type": "piezoelectric charge, 480 C class",
+   "range": "10 Hz to 5 kHz",
+   "x": [
+    1212.0,
+    1219.1
+   ],
+   "clock_deg": [
+    54,
+    324
+   ],
+   "at": "turbine rear frame",
+   "used_by": "controller: warning and trip",
+   "mass_g": 40,
+   "ref": "type to be selected; PCB 357B01 stops at 260 C"
+  },
+  {
+   "tag": "VA1",
+   "measures": "Vibration, alternator front bearing",
+   "count": 1,
+   "type": "piezoelectric",
+   "range": "10 Hz to 5 kHz",
+   "x": 45.3,
+   "clock_deg": [
+    60
+   ],
+   "at": "end bell",
+   "used_by": "controller: warning",
+   "mass_g": 15,
+   "ref": "PCB 357B01"
+  },
+  {
+   "tag": "VA2",
+   "measures": "Vibration, alternator rear bearing",
+   "count": 1,
+   "type": "piezoelectric",
+   "range": "10 Hz to 5 kHz",
+   "x": 336.6,
+   "clock_deg": [
+    70
+   ],
+   "at": "end bell",
+   "used_by": "controller: warning",
+   "mass_g": 15,
+   "ref": "PCB 357B01"
+  },
+  {
+   "tag": "TB1",
+   "measures": "Bearing outer ring temperature, alternator front",
+   "count": 1,
+   "type": "platinum resistance, two elements",
+   "range": "-60 to 250 C",
+   "x": 45.3,
+   "clock_deg": [
+    45
+   ],
+   "at": "bearing housing",
+   "used_by": "controller",
+   "mass_g": 20,
+   "ref": ""
+  },
+  {
+   "tag": "TB2",
+   "measures": "Bearing outer ring temperature, alternator rear",
+   "count": 1,
+   "type": "platinum resistance, two elements",
+   "range": "-60 to 250 C",
+   "x": 336.6,
+   "clock_deg": [
+    60
+   ],
+   "at": "bearing housing",
+   "used_by": "controller",
+   "mass_g": 20,
+   "ref": ""
+  },
+  {
+   "tag": "TB3",
+   "measures": "Bearing outer ring temperature, core front",
+   "count": 1,
+   "type": "platinum resistance, two elements",
+   "range": "-60 to 250 C",
+   "x": 466.7,
+   "clock_deg": [
+    198
+   ],
+   "at": "bearing housing",
+   "used_by": "controller",
+   "mass_g": 20,
+   "ref": ""
+  },
+  {
+   "tag": "TB4",
+   "measures": "Bearing outer ring temperature, core aft",
+   "count": 1,
+   "type": "platinum resistance, two elements",
+   "range": "-60 to 250 C",
+   "x": 1219.1,
+   "clock_deg": [
+    40
+   ],
+   "at": "bearing housing",
+   "used_by": "controller",
+   "mass_g": 20,
+   "ref": ""
+  },
+  {
+   "tag": "TS",
+   "measures": "Scavenge oil temperature",
+   "count": 2,
+   "type": "platinum resistance",
+   "range": "-60 to 250 C",
+   "x": null,
+   "clock_deg": [],
+   "at": "core front and core aft scavenge ports at the pump",
+   "used_by": "controller: early seal or bearing failure",
+   "mass_g": 25,
+   "ref": ""
+  },
+  {
+   "tag": "PO",
+   "measures": "Oil supply pressure",
+   "count": 2,
+   "type": "piezoresistive",
+   "range": "0 to 7 bar",
+   "x": null,
+   "clock_deg": [],
+   "at": "after the oil cooler",
+   "used_by": "controller A, B: start permit, shutdown",
+   "mass_g": 80,
+   "ref": "Kulite ETMT-712 (with temperature element)"
+  },
+  {
+   "tag": "DO",
+   "measures": "Oil filter pressure difference",
+   "count": 1,
+   "type": "switch with indicator",
+   "range": "warning at 1.7 bar",
+   "x": null,
+   "clock_deg": [],
+   "at": "oil filter",
+   "used_by": "controller",
+   "mass_g": 60,
+   "ref": ""
+  },
+  {
+   "tag": "LO",
+   "measures": "Oil level and temperature",
+   "count": 1,
+   "type": "capacitive with resistance element",
+   "range": "0 to 100%",
+   "x": null,
+   "clock_deg": [],
+   "at": "oil tank",
+   "used_by": "controller",
+   "mass_g": 120,
+   "ref": ""
+  },
+  {
+   "tag": "CH",
+   "measures": "Metal particles in oil",
+   "count": 1,
+   "type": "magnetic chip detector, burn-off",
+   "range": "particles above about 0.4 mm",
+   "x": null,
+   "clock_deg": [],
+   "at": "common scavenge return",
+   "used_by": "controller: maintenance",
+   "mass_g": 110,
+   "ref": "Eaton Tedeco Zapper"
+  },
+  {
+   "tag": "FF",
+   "measures": "Fuel flow",
+   "count": 1,
+   "type": "turbine meter",
+   "range": "8 to 150 kg/h (TG400 16 to 300)",
+   "x": null,
+   "clock_deg": [],
+   "at": "after the fuel pump",
+   "used_by": "controller A, B",
+   "mass_g": 0,
+   "ref": ""
+  },
+  {
+   "tag": "PF",
+   "measures": "Fuel pressure: inlet and manifold",
+   "count": 2,
+   "type": "piezoresistive",
+   "range": "0 to 25 bar",
+   "x": null,
+   "clock_deg": [],
+   "at": "pump inlet; shut-off block",
+   "used_by": "controller",
+   "mass_g": 80,
+   "ref": ""
+  },
+  {
+   "tag": "TF",
+   "measures": "Fuel temperature",
+   "count": 1,
+   "type": "platinum resistance",
+   "range": "-60 to 150 C",
+   "x": null,
+   "clock_deg": [],
+   "at": "after the fuel heater",
+   "used_by": "controller",
+   "mass_g": 25,
+   "ref": ""
+  },
+  {
+   "tag": "DF",
+   "measures": "Fuel filter pressure difference",
+   "count": 1,
+   "type": "switch with indicator",
+   "range": "warning at 0.35 bar",
+   "x": null,
+   "clock_deg": [],
+   "at": "fuel filter",
+   "used_by": "controller",
+   "mass_g": 60,
+   "ref": ""
+  },
+  {
+   "tag": "VP",
+   "measures": "Valve position",
+   "count": 5,
+   "type": "proximity switch",
+   "range": "open or closed",
+   "x": null,
+   "clock_deg": [],
+   "at": "both shut-off valves, upstream shut-off valve, bleed valve, anti-ice valve",
+   "used_by": "controller",
+   "mass_g": 15,
+   "ref": ""
+  },
+  {
+   "tag": "TC",
+   "measures": "Coolant temperature",
+   "count": 2,
+   "type": "platinum resistance",
+   "range": "-60 to 150 C",
+   "x": null,
+   "clock_deg": [],
+   "at": "radiator outlet; alternator outlet",
+   "used_by": "controller",
+   "mass_g": 25,
+   "ref": ""
+  },
+  {
+   "tag": "LC",
+   "measures": "Coolant level",
+   "count": 1,
+   "type": "float switch",
+   "range": "low",
+   "x": null,
+   "clock_deg": [],
+   "at": "reservoir",
+   "used_by": "controller",
+   "mass_g": 20,
+   "ref": ""
+  },
+  {
+   "tag": "TW",
+   "measures": "Winding temperature",
+   "count": 6,
+   "type": "platinum resistance",
+   "range": "-60 to 250 C",
+   "x": 304.1,
+   "clock_deg": [],
+   "at": "stator end winding, two per phase",
+   "used_by": "controller, rectifier",
+   "mass_g": 5,
+   "ref": ""
+  },
+  {
+   "tag": "IV",
+   "measures": "Bus voltage and current, phase currents",
+   "count": 7,
+   "type": "isolated Hall and dividers",
+   "range": "TG200: 0 to 500 V, +/-800 A; TG400: 0 to 1,000 V, +/-800 A",
+   "x": null,
+   "clock_deg": [],
+   "at": "rectifier and contactor box",
+   "used_by": "rectifier, controller",
+   "mass_g": 20,
+   "ref": ""
+  },
+  {
+   "tag": "PH",
+   "measures": "Aft bearing housing pressure",
+   "count": 1,
+   "type": "piezoresistive on a tube",
+   "range": "0 to 1.5 bar abs",
+   "x": null,
+   "clock_deg": [],
+   "at": "aft vent line at the separator",
+   "used_by": "controller: blocked vent or worn seal",
+   "mass_g": 60,
+   "ref": ""
+  },
+  {
+   "tag": "FF2",
+   "measures": "Fire detection, forward zone",
+   "count": 2,
+   "type": "thermal loop",
+   "range": "alarm at 200 C",
+   "x": 424.3,
+   "clock_deg": [],
+   "at": "cooler rails near the fuel parts, and above the oil units",
+   "used_by": "controller, aircraft",
+   "mass_g": 150,
+   "ref": ""
+  },
+  {
+   "tag": "FD",
+   "measures": "Fire detection",
+   "count": 2,
+   "type": "thermal loop",
+   "range": "alarm at 350 C",
+   "x": 792.0,
+   "clock_deg": [],
+   "at": "inside the fire shroud, x 560 and 800",
+   "used_by": "controller, aircraft",
+   "mass_g": 150,
+   "ref": ""
+  }
+ ],
+ "sensor_count": 77,
+ "actuators": [
+  {
+   "name": "Fuel metering pump",
+   "drive": "28 V brushless motor, two windings",
+   "on_failure": "stops, fuel stops"
+  },
+  {
+   "name": "Shut-off valve 1",
+   "drive": "28 V solenoid, energised to stay open; controller switch and overspeed unit switch in series",
+   "on_failure": "closes"
+  },
+  {
+   "name": "Shut-off valve 2",
+   "drive": "28 V solenoid, energised to stay open; its own controller switch and overspeed unit switch in series",
+   "on_failure": "closes"
+  },
+  {
+   "name": "Upstream fuel shut-off valve",
+   "drive": "28 V motor, aircraft fire command",
+   "on_failure": "stays in position"
+  },
+  {
+   "name": "Fuel staging valve",
+   "drive": "28 V solenoid",
+   "on_failure": "closes: pilots only"
+  },
+  {
+   "name": "Handling bleed valve",
+   "drive": "28 V solenoid with compressor-air piston",
+   "on_failure": "opens"
+  },
+  {
+   "name": "Inlet anti-ice valve",
+   "drive": "28 V solenoid",
+   "on_failure": "closes; the controller then reports no ice protection"
+  },
+  {
+   "name": "Oil pump pack",
+   "drive": "28 V brushless motor, two windings",
+   "on_failure": "oil stops: controlled shutdown"
+  },
+  {
+   "name": "Coolant pump",
+   "drive": "28 V brushless motor",
+   "on_failure": "cooling stops: load reduced, then shutdown"
+  },
+  {
+   "name": "Radiator fans, two",
+   "drive": "28 V brushless motors",
+   "on_failure": "one fan left: load reduced on the ground"
+  },
+  {
+   "name": "Rectifier used as starter",
+   "drive": "main bus",
+   "on_failure": "no start"
+  },
+  {
+   "name": "Brake chopper",
+   "drive": "rectifier, 5 ms",
+   "on_failure": "stays off: fuel cut takes over"
+  },
+  {
+   "name": "Main contactors, two",
+   "drive": "28 V coils",
+   "on_failure": "open"
+  }
+ ],
+ "model_notes": [
+  "Pilot manifold: second ring beside the main one, 8 tips in alternate injectors starting at the injector nearest clock 45",
+  "Five exhaust struts at clock 54, 126, 198, 270, 342; leading edge at x 859 (TG200), and at x 850 for the two pipe struts. The 270 strut, 17 mm thick and streamlined, carries oil feed and scavenge in line along x; the 342 strut, equally thick, carries the 6 mm buffer air pipe (x 878) and the vent (x 862). Pipes need an air gap and heat shield",
+  "The 1.5 bar pressurising valve is its own body in the main fuel pipe, x 460 to 482 (TG200)",
+  "Core bearing housings: floating carbon ring seals on the oil side of the existing labyrinths, radial clearance about 0.035 mm (TG200)",
+  "Rear speed: three probes at clock 54, 126 and 198 read six even slots in the 8 mm wide rear lock nut, x 874.2 (TG200)",
+  "Bleed port boss: keep the full 5 mm blade ring from x 428 to 456, port between two deswirl vanes",
+  "Alternator bearing oil runs through flat galleries on the outer faces of the end bells",
+  "Forward bulkhead needs fittings for: main fuel, pilot fuel, two igniter leads, sensor harness. Oil and buffer air lines pass outside it",
+  "Radiator module is at a reference position; the aircraft design fixes the final one. Its warm air must not reach the engine inlet",
+  "Squeeze film dampers: radial clearance 0.15 mm (TG200) and 0.212 mm (TG400), piston-ring seals at both ends; ring gap sets the oil flow"
+ ],
+ "inlet_duct_TG200_mm": {
+  "version": "second design, replaces the two side ducts and the plenum",
+  "layout": "straight annular duct round the alternator, from the front flange to the impeller",
+  "shell": "carries load: Ti-6Al-4V, 165 inner radius, 1.2 thick, x -40 to 366. It passes outside the inlet case barrel (outer radius 162) and bolts through the barrel flange to the titanium compressor case, so the path from the front mounts to the compressor case is titanium all the way and does not depend on the aluminium inlet case. Resistance to fire under mount load must be shown by test, or analysis supported by test (CS-E 130)",
+  "flow_path": "hub and outer wall radius, plate thickness and flow area by station: results.inlet.flow_path_TG200_mm",
+  "nose": "half-ellipse dome 60 long on the alternator front face, x -60 to 0, radius 102, heated",
+  "liner": "0.8 aluminium sheet at radius 102 over the alternator, x 0 to 273.5, then the hub curve. Sealed at both ends and at each plate, with its own 6 mm drains through the bottom plate at x 95 and x 205 and a 6 mm vent through the plate at 342, all led overboard, so leaking oil or coolant cannot reach the engine air",
+  "hub_curve": "radius 102 at x 273.5, cosine down to 57.8 at x 340, then cubic Bezier curve through (340, 57.8), (355, 57.8), (364, 22), (394, 22). Hub ring of the inlet case and damper housing follow it aft of x 340; damper housing nose cut back to x 367 at radius 31.8; the centrebody fairing starts near x 370",
+  "contraction_ring": "1.2 sheet insert from x 273 to 372 inside the shell and barrel. Outer wall: cubic Bezier curve through control points (273, 165), (363, 165), (354, 67), (394, 67), ending axial at the eye; the shroud lip is recut to it from x 372 to 394",
+  "service_plates": {
+   "count": 5,
+   "clock": [
+    54,
+    126,
+    198,
+    270,
+    342
+   ],
+   "x": [
+    20,
+    355
+   ],
+   "thickness": 18,
+   "taper_from": 318,
+   "note": "five equal hollow plates from the liner to the shell, x 20 to 355, 18 thick, round front edge, 0.6 titanium skin. The five bearing struts are now also 18 thick, x 311 to 355, and form their tails. All five have the same outside shape"
+  },
+  "plate_support": "fixed to the shell only; they slide radially and along x in keys at the liner and alternator. This carries torque and allows heat growth. Total radial stiffness to the alternator below 100 MN/m (141 on TG400), because between about 200 and 400 the alternator resonates near full speed",
+  "plate_use": {
+   "54": "three power bars, 16 x 4 each with insulation, one behind another at x 184, 208 and 232, inside an earthed metal sleeve 70 x 13, x 173 to 243, along the plate to y 98.1 and then straight up to the rectifier floor at z 222",
+   "126": "coolant into the alternator at x 62, pipe flattened to 14 wide, x 49 to 75, behind the heated nose",
+   "198": "starter angle, winding and front bearing sensor leads",
+   "270": "oil: feeds at x 52 and 238, drains at x 66 and 222, all behind the heated nose; galleries in the front end bell lead to the bearing at x 32; also the bottom bearing strut",
+   "342": "coolant out of the alternator at x 225, flattened to 14 wide; front bearing vent at x 330"
+  },
+  "plate_nose": "the heated space is x 20 to 40, closed by a wall at x 40; the first pipe starts at x 48",
+  "pipe_joints": "none inside the plates: each pipe runs in one piece from its port under the sealed liner to a joint outside the shell",
+  "alternator_ports": "oil and coolant ports of the alternator move to these clock positions; phase bars leave the winding at clock 54",
+  "split": "shell, flanges and mount ring in two halves, joined on the plane through clock 90 and clock 270; each ring half is welded to its shell half. The ring joints carry the full ring bending moment, 0.145 x arm load x radius: two M8 bolts per joint on TG200, two M10 on TG400, first size",
+  "assembly": [
+   "five segments of the contraction ring aft of x 311 are screwed inside the barrel, between the struts, before the alternator is fitted",
+   "after the alternator is on: the hub fairing closes round the structural cone in two halves and slides aft over the strut roots; slots for the struts are open at the rear",
+   "liner halves close round the alternator; each pipe and the power bars are fitted to their alternator ports",
+   "shell halves close from the sides. They carry the contraction ring ahead of x 311 and the rear part of each plate, x 243.5 to 311",
+   "the front part of each plate, x 20 to 243.5, slides in from outside over its pipes through a slot in the shell and is bolted to the shell. No long slide of the shell is needed"
+  ],
+  "slot_note": "five slots about 224 long in the shell ahead of the mount ring; the bolted plates close them, but the frame analysis must include them. Further openings: oil manifold block 36 x 60 at x 333.5, vent boss, P2, T1 and front bearing temperature sensors",
+  "aircraft_joint": "flat flange at x -40, bore radius 165, outside radius 177, bolted with a rubber seal. For test bed running a bellmouth with at least 40 lip radius fits here",
+  "front_mount": "the arms at x 252 no longer cross the air: they end on a titanium ring outside the shell, 16 wide and 13 high, x 244 to 260, sized as a free ring without help from the plates: 211 MPa on TG200 and 298 MPa on TG400 at 6 g, 317 and 448 MPa with a factor of 1.5. Aircraft mounting points do not move",
+  "accessories": "boxes that sat on the alternator now sit on the shell: controller, overspeed unit, exciters, coolant pump and reservoir. The struts of the rectifier, brake unit and oil tank also end on the shell instead of the alternator, so nothing but the five plates crosses the air",
+  "anti_ice": "bleed air runs along the outside of the shell to a ring round the front lip, tube 9.6 at radius 171.9 and x -29.9,, then through the front edges of the five plates into the nose dome, and leaves through a 2 mm gap round the back of the dome at x 0. Lip ring, plate noses and dome are titanium or stainless steel, because the air reaches 190 C in use and 238 C if the valve sticks open on a hot day. One metering orifice behind the valve, size in results.inlet.icing. The flow is 1.0% of engine air; fuel figures keep the earlier 1.5%",
+  "drains": "6 mm at the lowest point of the shell, x 20 and x 292, with flap, piped overboard",
+  "stones_and_birds": "the straight duct has no stone pocket: anything that enters reaches the impeller. The aircraft intake must keep stones and large ice out; a removable 8 mm mesh is for ground runs only",
+  "partly_blocked": "half of the front opening blocked: loss estimated at 1.5 to 2% and strong 1 and 2 per turn unevenness, because the plates keep the five channels apart. Limit by sensor_logic.inlet_blockage",
+  "surge_pulse": "30 kPa from inside gives about 4 MPa in the shell; the 0.8 liner needs ring stiffeners at 60 spacing, because it sees the pulse from outside",
+  "keep_clear": "aircraft intake opening away from the oil vent outlet (30, 230, -290), bleed outlet (392, -290, 0), radiator warm air and all fuel and oil drains",
+  "power_bar_safety": "live parts pass through the air duct wall: earthed sleeve, no joints inside the plate, insulation monitoring as for the rest of the bus"
+ },
+ "inlet_choice": {
+  "goal": "lower loss and smaller width",
+  "options": [
+   {
+    "name": "two side ducts and plenum (first design)",
+    "loss_pct": "1.7 to 2.1 at the worst point",
+    "engine_width_mm": 538,
+    "for_": "pocket catches stones; one duct can feed alone",
+    "against": "widest; turns and lip cause the loss; 2, 4 and 6 per turn reach the blades"
+   },
+   {
+    "name": "side ducts with a larger lip and more area",
+    "loss_pct": "about 1.2, rough estimate",
+    "engine_width_mm": "about 600, rough estimate",
+    "for_": "keeps the stone pocket",
+    "against": "gets wider for every gain in loss"
+   },
+   {
+    "name": "straight annular duct (chosen)",
+    "loss_pct": "0.63, range 0.38 to 1.11, at the worst point",
+    "engine_width_mm": 489,
+    "for_": "lowest loss, evenest flow, front of the engine inside the width of the hot section",
+    "against": "no stone pocket; services and power bars must pass through five plates; about 2.3 kg heavier on TG200"
+   }
+  ],
+  "loss_counted": "from the front flange to the impeller eye at x 394, the same for all three. Earlier figures stopped at x 372 and left out the fast flow into the eye",
+  "reason": "loss and width improve together, so there is no trade between the two goals. The price is stone protection, which moves to the aircraft intake"
+ },
+ "pressure_tubes_TG200": {
+  "size": "4 outside, 2.4 bore, 321 stainless",
+  "lengths_mm": "see lines",
+  "water": "all four tubes now rise without a dip from the tap to one high point and then fall to the controller. P3 tubes: 0.4 mm bleed hole at the controller end blows them dry, error about 0.1%. P2 tubes: small drain pot with plug at the controller end, 0.5 mm weep hole in each probe body"
+ },
+ "structural_cone_joint": {
+  "part": "structural cone to hub ring of the inlet case; TG400 sizes are its own, not scaled",
+  "screws": {
+   "TG200": "15 x M5",
+   "TG400": "15 x M8"
+  },
+  "x_TG200_mm": 319.5,
+  "x_TG400_in_TG200_scale_mm": 317.2,
+  "seat_radius_TG200_mm": 59.9,
+  "clock": [
+   70,
+   90,
+   110,
+   142,
+   162,
+   182,
+   214,
+   229,
+   254,
+   286,
+   312,
+   326,
+   10,
+   24,
+   38
+  ],
+  "spacing_note": "three between each pair of struts, moved off the speed probes at clock 0, 240 and 300",
+  "seat": "cone land radius 57 over x 307.5 to 328, hub ring radius 53 to 57 from x 310.5; spot-faced flats with steel washers, 10 mm on M5 and 16 mm on M8",
+  "nuts": "steel nut plates inside the hub ring, radius 47.6 to 53, x 313 to 326, scalloped at the speed probes, clear of the toothed wheel at radius 42 and the damper housing at x 327",
+  "screw_material": "yield at least 900 MPa, preload 60% of yield: 7.7 kN (M5) and 19.8 kN (M8)",
+  "load_per_screw_N": {
+   "TG200": 1030,
+   "TG400": 2690
+  },
+  "holds_by_friction_N": {
+   "TG200": 1150,
+   "TG400": 2960
+  },
+  "margin_on_slip": {
+   "TG200": 1.11,
+   "TG400": 1.1
+  },
+  "fitted_screws": "all 15 are close-fitting shank screws in reamed holes, so they also carry the full load in shear if preload scatter of 25 to 30% lets the joint slip: about 53 MPa shear and 70 to 80 MPa bearing pressure in the aluminium. In normal running the load is about 15% of what the clamping holds",
+  "basis": "6 g on the alternator plus short-circuit torque, friction 0.15, calculated by the independent reviewer. The joint must not slip: slip cuts its rocking stiffness from 3.6 to about 0.7 MN m/rad",
+  "edge_distance": "at least 1.5 diameters; about 1.3 to the notch edges and 1.2 to the front edge of the hub ring on TG400, where shear-out stress is only about 45 MPa",
+  "head_room": "about 0.2 mm under the hub fairing on TG200",
+  "status": "hand calculation; preload scatter, embedding and heat still to be checked"
+ },
+ "inlet_struts_TG200_mm": {
+  "clock": [
+   54,
+   126,
+   198,
+   270,
+   342
+  ],
+  "x": [
+   311,
+   355
+  ],
+  "thickness": 18,
+  "shape": "five identical, the tails of the service plates: full thickness to x 318, tapered to x 355",
+  "use": "270: oil drain 6.2 at x 325.5, oil feed 8.2 at x 333, seal air 4.6 at x 342; hub ends of the drillings slant aft to the bearing. 342: front bearing vent, oval 14 x 7.5, long side along x, at x 330",
+  "material": "2618-T61 aluminium, inlet case and struts machined from one forged or rolled ring (AMS 4132), not cast; yield must be at least 240 MPa at working temperature, to be confirmed from the material standard",
+  "strength": "hand check only, with the real tapered section and the oil drillings: 106 MPa on TG200 and 120 MPa on TG400 (independent reviewer; own check 90 and 106), so a factor of at least 2.0 on 240 MPa, before heat stress and stress concentration at the drillings. The earlier 97 and 112 MPa wrongly used a full section; a strut starting at x 320 would reach about 180 and 206 MPa",
+  "stiffness_MN_m": {
+   "TG200": 755,
+   "TG400": 1070
+  }
+ },
+ "impeller_excitation": {
+  "modes_per_turn": {
+   "first": [
+    3.4,
+    3.6
+   ],
+   "second": [
+    5.9,
+    6.4
+   ],
+   "third": [
+    7.7,
+    8.3
+   ]
+  },
+  "struts": "five identical service plates with the bearing struts as their tails, evenly spaced: 5, 10, 15 per turn only; 5 is at least 16% from the nearest mode",
+  "disturbance_limits_pct_of_mean_axial_velocity": {
+   "3, 4 and 6 per turn": "1.0, target 0.5",
+   "2, 5 and 7 per turn": 3.0
+  },
+  "avoid_holding_speed_rpm_TG200": [
+   37000,
+   28500,
+   23500
+  ],
+  "probes": "inlet temperature at 105 and 310, inlet pressure at 160 and 255: together they add about 3% of the strut disturbance or less at 3, 4 and 6 per turn (sum of widths)",
+  "front_speed_probe_leads": "run forward under the hub fairing at x 292 and 300 and out through the plates at 342 (two) and 198 (one); probe tips end at radius 65",
+  "open": "10 per turn touches the fourth mode, for the final blade analysis"
+ },
+ "sensor_logic": {
+  "P3": "two separate taps, so one blocked or frozen tube cannot mislead both channels; if A and B differ by more than 3%, the controller uses the value nearest its speed and temperature model",
+  "acceleration_limit": "fuel limited by the ratio of fuel to P3, scheduled on corrected speed (speed and inlet temperature): the steady ratio runs from 17 to 29.5 kg/h per bar. First setting 15% above the steady value at that speed, always below the exhaust temperature limit; final curve from engine test",
+  "surge": "event = fast P3 falls more than 5% in 5 ms without a fuel cut or load loss, and a steady P3 sensor shows the same fall within 20 ms. Then open the bleed valve and cut fuel to the lower limit for 0.5 s. The fast sensor alone gives a fault message only. Three confirmed events in 10 s: shut down. Limits are first settings",
+  "surge_load": "during the 0.5 s the rectifier stops power export within 20 ms and only holds speed: it takes load above 100.5% speed and none below 97%. Fuel returns first; load follows in a ramp of about 1 s, only while speed is above 97%. The brake resistor takes any excess. The aircraft battery carries the bus meanwhile. To be proven with the rotor model and on test",
+  "inlet_blockage": "each channel measures the pressure difference from ambient to P2 directly, zeroed at standstill before each start. Clean value at the P2 heads about 0.2%, plus the aircraft intake, learned on the first runs. More than 0.8% of ambient above the learned value at full power: warning and faster acceleration blocked. Power is limited to 75% only if both channels agree and the P2 found from speed, P3 and T1 also shows it. In flight ram pressure must be added from aircraft data; without it the check only advises",
+  "P2_fault": "P2 heads are electrically heated whenever anti-ice is on. If P2 disagrees with the value from speed, P3 and T1, the controller uses ambient pressure and reports a fault. A P2 fault alone never reduces power",
+  "ice": "anti-ice is on in flight whenever the total temperature of the inlet air is +10 C or lower, and on the ground below the same limit when the aircraft reports visible moisture. The ice detector switches it on as well, but cannot keep it off",
+  "rear_speed": "2 out of 3 vote; one failed probe gives a fault message and no shutdown",
+  "coupling": "core speed against alternator speed: more than 3% difference counts as a broken coupling only if the rotor angle sensor and the electrical frequency of the phase currents agree; then load off and fuel cut. Without agreement: fault message only",
+  "separation": "each controller channel has its own P3, P2, T1, T3 and speed coil; the overspeed unit uses no sensor that the controller drives (CS-E 60(c) used as guidance)"
+ },
+ "rear_speed_target_TG200_mm": {
+  "nut_x": [
+   870.2,
+   878.2
+  ],
+  "width": 8,
+  "slots": 6,
+  "material": "magnetic martensitic steel, for example AISI 410 or 17-4PH, to be confirmed at about 200 C",
+  "probe_centre_x": 874.2,
+  "probe_diameter": 3.6,
+  "rotor_travel_against_case_mm": [
+   -1.5,
+   1.5
+  ],
+  "left_each_side_mm": "0.7 of full target beyond the probe edge at the end of travel",
+  "rear_cover": "the aft labyrinth is replaced by a closed bolted cover, inner face at x 886, because the wider nut and the movement do not fit in front of the seal",
+  "basis": "values from the rotor work, scripts/axial.py"
+ },
+ "detail_near_hot_parts_TG200_mm": {
+  "pipe_struts": "the struts at clock 270 and 342 are 39 long (x 850 to 889) and 17 thick; limits: not ahead of x 850, not thicker than 17, rounded leading edge, tapered tail",
+  "vent_in_strut": "flattened tube 14 x 9 outside, 0.8 wall, long side along x, centred at x 862; strut space around it filled with microporous insulation",
+  "vent_entry": "drilling or slot of at least 80 mm2 from the top of the rear bearing cavity to the vent at x 862, away from the oil jets; not drawn yet",
+  "sleeves_aft_of_x_832": "2 mm microporous insulation in a 0.3 mm 321 steel sleeve: vent 16.6 outside, oil feed 12.6, oil scavenge 16.6, buffer air 10.6. On the vertical run below the bottom strut the feed and scavenge share one oblong sleeve, x 855.7 to 885.3",
+  "estimated_vent_wall_C": {
+   "insulated_in_strut": "190 to 203",
+   "sleeve_outside": "204 to 219",
+   "bare_with_1_mm_air_gap": "about 350 to 390"
+  },
+  "estimate_basis": "exhaust gas 495 C sea level hot day to 561 C at 20,000 ft; inside heat transfer 50 W/m2K; target below 220 C to limit coking, to be confirmed by test",
+  "fuel_line_shroud_seal": "formed 321 bellows, 3 mm travel each way, one end welded to the pipe and the other to a flange on the shroud; shroud holes 14 (main) and 12 (pilot); fireproof; a made-to-order part, not selected from a catalogue",
+  "fuel_line_bulkhead_passage": "sliding, not clamped, at x 490: one floating plate per pipe, 1.5 thick, 22 wide (main) and 20 wide (pilot), in guide rings with a front lip; bulkhead holes 14 and 12, 3 movement each way, at least 1 mm overlap left at full travel; guide rings end at radius 235.4",
+  "fuel_line_free_length": "no clamp between the valve block and the manifold, about 425 free; a clamp added later must leave at least 250",
+  "fuel_line_bending": "main pipe, hand estimate for 1 mm movement: about 75 MPa with 250 free, less with 425; at the full 3 mm travel about 220 MPa with 250 free and about 75 MPa with 425. Vibration of the unclamped pipes is not checked",
+  "aft_cage": "15 slots instead of 16, 24 degrees apart starting at clock 6, so slots centre exactly on the speed probes at 126 and 198; slot 7 wide, probe 3.6: at least 1.1 clearance against 0.75 for cage movement, tolerance and heat growth. Stiffness about 5% higher, inside the range the rotor model covers; bar thickness sets the final value"
+ },
+ "protection_logic": {
+  "valves": "Each shut-off valve is held open by one coil. Its supply passes through two switches in series, one worked by the controller and one by the overspeed unit: four switches in all. Any one switch opening closes that valve, so either unit alone closes both valves",
+  "single_failures": {
+   "a switch stuck closed": "that unit cannot close that valve, but still closes the other one, and the other unit still closes both; found by the test before each start",
+   "a switch, coil or wire open, or a coil fuse blown": "that valve closes: engine shuts down, safe side",
+   "one 28 V feed lost": "no effect, each valve supply is joined from both feeds through diodes",
+   "both feeds lost": "both valves close: engine shuts down",
+   "overspeed unit or controller without power": "its switches open: engine shuts down; both units are fed from both feeds",
+   "a valve stuck open": "the other valve stops the fuel; found by the stop test"
+  },
+  "tests": [
+   "before each start, before ignition: open the four switches one at a time; coil current must fall and the position switch must show closed",
+   "at each stop: one valve closes first, alternating, and fuel flow must stop",
+   "a failed test blocks the next start"
+  ],
+  "trips": [
+   "107% at the front or rear",
+   "3% of rated speed between front and rear",
+   "loss of two of the three signals at one end",
+   "core and alternator speed differ by more than 3% (controller)"
+  ],
+  "arming": "The 107% trip is always active. The difference and lost-signal trips are active whenever the shut-off valves are open. The valves can open only when at least two front and two rear signals read above 10% speed and agree within 3%, so standstill and early cranking cannot trip them",
+  "below_arming": "No fuel is admitted, so only the starter turns the rotor; the rectifier limits its torque and stops it if the rotor angle sensor disagrees with the speed probes or 10% is not reached in 5 s",
+  "upstream_valve": "closes only on the fire command, after the shut-off valves",
+  "bleed_valve": "opens in starting, fast load changes and any trip"
+ },
+ "limits_set_for_the_aircraft": [
+  "Fuel at the inlet: Jet A-1 or JP-8, 1.2 to 4.0 bar absolute, down to -45 C",
+  "Air around the fuel parts below 85 C, also after shutdown; compressor exit air is up to 238 C",
+  "Forward zone and hot section each ventilated and drained; extinguisher bottle quantity is a first estimate",
+  "Bleed valve outlet ducted overboard, clear of the bay, the inlets and people: 8% of the air at up to 238 C",
+  "Vent outlet clear of the inlets and of ignition sources",
+  "Coolant 60% ethylene glycol, freezes near -52 C"
+ ],
+ "items_for_blade_analysis": [
+  "Pilot tips, 8 per turn, cross the second rotor first mode near 29,000 rpm (TG200) and 20,000 rpm (TG400) during start: do not dwell there",
+  "24 per turn is about 4% above the second rotor second mode, inside the error of the beam model",
+  "Five exhaust struts: 5 per turn is about 4% below the second rotor first mode, 3 and 4 per turn, excited by two thick struts of five, about 14% and 8% from the third rotor first mode"
+ ],
+ "items_for_later_checks": [
+  "Rear speed probe: supplier for a 3.6 mm stem with a ceramic-insulated coil; signal at 10% speed over a 0.9 mm gap must be measured",
+  "Inlet duct: flow calculation of the annulus, plates and contraction together with the aircraft intake, against the limits per turn at the impeller",
+  "Icing test of front lip, nose dome and plate edges, also at idle on the ground, when the bleed air is cooler; ice shed from the nose goes straight to the impeller",
+  "Inlet shell: frame analysis with the alternator, rectifier and accessories on it at flight loads, local bending of the mount ring, and its natural frequencies against running speed",
+  "Power bars inside the plate at clock 54: insulation, cooling and arc protection",
+  "Front mount path: fire resistance under load (CS-E 130)",
+  "Cone to hub ring screws: slip margin is only 1.1 with nominal preload and friction, so close-fitting screws are planned; check load sharing, preload scatter and heat",
+  "TG400 cone screws: only about 1.2 diameters to the front edge of the hub ring",
+  "Tolerance check: cone screw heads have only about 0.2 mm under the hub fairing on TG200",
+  "Structural cone: five notches for the strut roots take about a quarter of its circumference near x 310 to 328",
+  "Total inlet allowance in the cycle is 1.0%: about 0.4% is left for the aircraft intake at the best estimate and nothing at the high end",
+  "Bird, hail and stone ingestion with the straight duct",
+  "Extinguishing agent, quantity and split between the two zones",
+  "Oil coking in the bottom strut after hot shutdown",
+  "Strength of the two thick exhaust struts and of the bleed port boss",
+  "Inlet struts, detailed frame analysis: heat stress from the warm bearing housing and the anti-ice air, stress around the drillings, fatigue, load after a blade is lost, and the yield strength of the chosen alloy at working temperature"
+ ],
+ "electrical_supply": {
+  "feeds": [
+   "A: the engine's own converter, output 1, with converter output 2 kept for the overspeed unit",
+   "B: a 28 V battery that belongs to this engine alone"
+  ],
+  "split": "each controller channel, each winding of the fuel and oil pumps on its own protected feed; overspeed unit and each shut-off valve fed from both feeds through blocking diodes, each with its own fuse",
+  "shared_with_other_engine": "nothing",
+  "ride_through": "loss of one feed: no effect. Loss of both feeds: the shut-off valves close in about 25 ms and the engine shuts down. 10 mF at the controller and 3 mF at the overspeed unit keep both running for 50 ms, to record the event and avoid a reset; they do not hold the valves. Restart is from the 28 V battery feed once it returns",
+  "essential_load_W": 1128.281922921331,
+  "battery_kJ": {
+   "two_starts_28V": 236.06000000000003,
+   "five_minutes_without_converter": 338.4845768763993,
+   "five_minute_oil_and_coolant_run_on": 108.19482604064405,
+   "total": 682.7394029170434
+  },
+  "battery_Wh_at_70pct_usable": 270.9283344908903,
+  "voltage": "22 to 29 V, 18 V during start"
+ },
+ "results": {
+  "fuel": {
+   "max_new_engine_kg_h": 210.66689053672394,
+   "max_worn_engine_kg_h": 234.77297909663415,
+   "min_flight_idle_kg_h": 52.0,
+   "P3_max_kPa": 458.2264904115125,
+   "design_flow_kg_h": 281.727574915961,
+   "start_flow_kg_h": 24.0,
+   "pump_L_min_hot": 6.066485247975042,
+   "pump_rpm": 4242.640687119285,
+   "pump_cc_rev": 1.6248685063679194,
+   "pressure_build_up_bar": {
+    "burner": 3.5692649041151245,
+    "main_injector": 6.0,
+    "injector_check_valve": 0.3,
+    "pressurising_valve": 1.5,
+    "manifold_and_feed": 0.4,
+    "shutoff_and_staging": 0.9,
+    "flow_meter": 0.3
+   },
+   "pump_discharge_bar_g": 12.969264904115125,
+   "relief_bar_g": 20.0,
+   "pump_input_W": 302.6336920069718,
+   "lowest_flow_valid_point_kg_h": 61.78918243866764,
+   "staging": {
+    "main_opens_rising_kg_h": 44.0,
+    "main_closes_falling_kg_h": 36.0,
+    "lowest_flight_flow_set_by_controller_kg_h": 52.0,
+    "ring_fill_extra_kg_h": 40.0,
+    "ring_fill_s": 7.002335515715108
+   },
+   "inlet": {
+    "fuel": "Jet A-1 (freezing point -47 C) or JP-8; not Jet A",
+    "min_abs_bar": 1.2,
+    "max_abs_bar": 4.0,
+    "pump_inlet_abs_bar_with_blocked_filter": 0.75
+   },
+   "shutoff_bore_mm": 4.561503412677986,
+   "pilot_nozzles": 8,
+   "pilot_orifice_mm": 0.39597979746446665,
+   "pilot_dp_at_start_bar": 2.336197512202502,
+   "pilot_only_max_kg_h": 52.07782114455292,
+   "pilot_flow_at_max_kg_h": 44.13366648942314,
+   "main_metering_orifice_mm": 0.4952146526193737,
+   "split": {
+    "52": {
+     "main_dp_bar": 0.09454101413085059,
+     "pilot_share_pct": 42.645636926724805,
+     "main_unevenness_from_head_pct": 11.361009305896166
+    },
+    "70": {
+     "main_dp_bar": 0.23533721373724092,
+     "pilot_share_pct": 32.77869487137832,
+     "main_unevenness_from_head_pct": 4.564009764000561
+    },
+    "100": {
+     "main_dp_bar": 0.6005784654960336,
+     "pilot_share_pct": 24.829999256520203,
+     "main_unevenness_from_head_pct": 1.7884113451226435
+    },
+    "150": {
+     "main_dp_bar": 1.5517154287033783,
+     "pilot_share_pct": 19.448347060263885,
+     "main_unevenness_from_head_pct": 0.6921896382940284
+    },
+    "200": {
+     "main_dp_bar": 2.9130528227059145,
+     "pilot_share_pct": 17.22410964722024,
+     "main_unevenness_from_head_pct": 0.3687133075505812
+    },
+    "282": {
+     "main_dp_bar": 5.999999999999998,
+     "pilot_share_pct": 15.66536981784199,
+     "main_unevenness_from_head_pct": 0.17901355688824247
+    }
+   },
+   "main_manifold_velocity_m_s": 0.7481450810107356,
+   "feed_velocity_m_s": 1.4962901620214712,
+   "inlet_velocity_m_s": 0.6387227372246076,
+   "fuel_in_manifolds_mL": 142.25716784543897,
+   "heater_UA_W_K": 40.0,
+   "heater_cold": {
+    "flow": 146.36412211059198,
+    "fuel_in_C": -44.6,
+    "fuel_out_C": 12.03580266822621,
+    "kW": 4.605249743090919
+   },
+   "heater_cold_idle": {
+    "flow": 52.0,
+    "fuel_out_C": 57.15683274734868,
+    "kW": 2.9396418349234064
+   },
+   "heater_hot": {
+    "flow": 208.01291789737374,
+    "fuel_in_C": 50,
+    "fuel_out_C": 67.7987294622513,
+    "kW": 2.0568698057271377
+   },
+   "heater_hot_idle": {
+    "flow": 52.0,
+    "fuel_out_C": 97.37961410155921,
+    "kW": 1.368744407378377
+   }
+  },
+  "oil": {
+   "bearing_flow_L_min": {
+    "pma_front": 1.08,
+    "pma_rear": 1.08,
+    "core_front": 1.62,
+    "core_aft": 2.16
+   },
+   "damper_flow_L_min": 0.4,
+   "bearing_loss_kW": {
+    "pma_front": 0.976264688804414,
+    "pma_rear": 0.976264688804414,
+    "core_front": 1.003630189066001,
+    "core_aft": 1.1025987047520962
+   },
+   "hot_sump_extra_kW": {
+    "wall_kW": 0.7350000000000001,
+    "seal_air_kW": 0.19266912,
+    "shaft_kW": 0.21213203435596426
+   },
+   "heat_kW": {
+    "pma_front": 0.976264688804414,
+    "pma_rear": 0.976264688804414,
+    "core_front": 1.196299309066001,
+    "core_aft": 2.2423998591080605
+   },
+   "heat_total_kW": 5.391228545782889,
+   "heat_design_kW": 7.008597109517756,
+   "total_flow_L_min": 7.540000000000001,
+   "total_mass_flow_kg_s": 0.1128486666666667,
+   "supply_C": 90,
+   "return_C_nominal": 113.88698380330689,
+   "return_C_design": 121.05307894429895,
+   "aft_sump_out_C_design": 128.0418266743868,
+   "jet_dp_bar": 1.9900277008310254,
+   "jet_mm": {
+    "pma_front": 0.9179242849164879,
+    "pma_rear": 0.9179242849164879,
+    "core_front": 1.1242230602772605,
+    "core_aft": 1.2981409729605224
+   },
+   "pressure_element_L_min": 11.310000000000002,
+   "scavenge_L_min": {
+    "pma_front": 4.4399999999999995,
+    "pma_rear": 4.4399999999999995,
+    "core_front": 6.0600000000000005,
+    "core_aft": 10.24
+   },
+   "pump_rpm": 3535.5339059327375,
+   "pump_cc_rev": {
+    "pressure": 3.5543900867643794,
+    "pma_front": 1.4774372275144803,
+    "pma_rear": 1.4774372275144803,
+    "core_front": 2.0165021618778725,
+    "core_aft": 3.4074227949883515
+   },
+   "pump_input_W": 314.36111111111114,
+   "aft_feed_dp_bar": {
+    "90": 0.017210764538526196,
+    "40": 0.05871180403778852,
+    "0": 0.332384329432692,
+    "-20": 1.3100179976459152,
+    "-30": 3.1909376426080107,
+    "-40": 9.344780229609544
+   },
+   "coldest_start_C_at_30pct_flow_2bar": -37.0,
+   "tank_internal_L": 8.448825,
+   "oil_fill_L": 6.2521305,
+   "dwell_s": 49.75170159151193,
+   "expansion_and_foam_pct": 26.0,
+   "usable_L": 2.813458725,
+   "hours_at_consumption": 14.067293624999998,
+   "oil_growth_-40_to_120_pct": 13.1446827932451,
+   "damper_clearance_mm": 0.212,
+   "damper_open_end_flow_L_min_each": 102.62913232204527,
+   "damper_ring_gap_mm": 1.2416517547675194,
+   "vent_bore_mm": 14.70782104868019,
+   "vent": {
+    "sea level": {
+     "air_L_min": 111.35005181347151,
+     "velocity_m_s": 10.923268712803656,
+     "housing_pressure_above_ambient_kPa": 0.5037136766771381
+    },
+    "20,000 ft": {
+     "air_L_min": 242.114678111588,
+     "velocity_m_s": 23.75107730310795,
+     "housing_pressure_above_ambient_kPa": 1.0952529675817817
+    },
+    "20,000 ft, rings worn to 3 x flow": {
+     "air_L_min": 726.344034334764,
+     "velocity_m_s": 71.25323190932384,
+     "housing_pressure_above_ambient_kPa": 9.857276708236032
+    }
+   },
+   "seal_supply_kPa_above_ambient": 15,
+   "seal_supply_air_kg_s": 0.01376,
+   "oil_loss_at_2_g_m3_L_h": 0.06456391416309014,
+   "tank_heater_kJ_-45_to_-30": 213.84663113371627,
+   "tank_heater_W": 522.3303379776745,
+   "tank_heater_min": 9.747828309720541,
+   "shaft_loss_kW": 4.0587582714269255,
+   "shaft_loss_in_cycle_kW": 2.666666
+  },
+  "cooling": {
+   "coolant_flow_L_min": 70.0,
+   "points": [
+    {
+     "ft": 0,
+     "dC": 20,
+     "heat_kW": 40.33829167277955,
+     "air_C": 35.0,
+     "air_out_C": 57.526309028663704,
+     "air_m3_s": 1.5539340900809342,
+     "face_m_s": 4.465327845060156,
+     "static_Pa": 135.6555304966039,
+     "effectiveness": 0.4519697377700608,
+     "fan_W": 526.9993833667164,
+     "coolant_in_C": 84.84030377742658
+    },
+    {
+     "ft": 0,
+     "dC": 0,
+     "heat_kW": 42.14864626822586,
+     "air_C": 15.0,
+     "air_out_C": 55.082405298287405,
+     "air_m3_s": 0.8532797465508237,
+     "face_m_s": 2.4519532946862754,
+     "static_Pa": 76.85263650804538,
+     "effectiveness": 0.5703088320766985,
+     "fan_W": 163.94199550336884,
+     "coolant_in_C": 85.28192979641022
+    },
+    {
+     "ft": 10000,
+     "dC": 20,
+     "heat_kW": 39.83470991844893,
+     "air_C": 15.187999999999988,
+     "air_out_C": 56.01499707366787,
+     "air_m3_s": 1.1520128028816106,
+     "face_m_s": 3.3103816174758927,
+     "static_Pa": 87.35871592828101,
+     "effectiveness": 0.5871899245844769,
+     "fan_W": 251.59589798169353,
+     "coolant_in_C": 84.7174577858417
+    },
+    {
+     "ft": 20000,
+     "dC": 20,
+     "heat_kW": 39.55096287416109,
+     "air_C": -4.624000000000024,
+     "air_out_C": 55.689763502593784,
+     "air_m3_s": 1.0790544802956403,
+     "face_m_s": 3.1007312652173575,
+     "static_Pa": 74.19900814774755,
+     "effectiveness": 0.6756161154128653,
+     "fan_W": 200.1619304382993,
+     "coolant_in_C": 84.64823925932626
+    },
+    {
+     "ft": 0,
+     "dC": -20,
+     "heat_kW": 44.09816178791005,
+     "air_C": -5.0,
+     "air_out_C": 53.55509559733793,
+     "air_m3_s": 0.5686912569915579,
+     "face_m_s": 1.6341702787113732,
+     "static_Pa": 59.72668682413236,
+     "effectiveness": 0.6451818685235334,
+     "fan_W": 84.91511151489236,
+     "coolant_in_C": 85.75750335535315
+    }
+   ],
+   "coolant_rise_K": 9.840303777426584,
+   "fan_design": {
+    "total_m3_h": 6153.5789967205,
+    "static_Pa": 162.78663659592465,
+    "input_W": 685.0991983767314
+   },
+   "loop_dp_bar": {
+    "lines": 0.3517054340107339,
+    "alternator_jacket": 0.2,
+    "rectifier_plate": 0.18,
+    "converter_and_brake_plate": 0.1,
+    "oil_cooler": 0.08,
+    "radiator": 0.12
+   },
+   "loop_dp_total_bar": 1.031705434010734,
+   "line_velocity_m_s": 2.057404619839829,
+   "pump_W": 412.6821736042936,
+   "oil_cooler": {
+    "heat_kW": 7.008597109517756,
+    "oil_in_C": 121.05307894429895,
+    "oil_out_C": 90,
+    "coolant_in_C": 82.38022783306994,
+    "coolant_out_C": 84.08993644370472,
+    "lmtd_K": 18.58145809935196,
+    "UA_W_K": 377.1823003363867
+   }
+  },
+  "protection": {
+   "start": {
+    "time_s": 40.68800000000376,
+    "light_off_s": 3.765999999999807,
+    "peak_shaft_kW": 30.000000000000004,
+    "battery_kJ": 723.5140948143438,
+    "start_torque_Nm": 33.941125496954285
+   },
+   "start_cold_oil": {
+    "time_s": 54.42400000002055,
+    "light_off_s": 3.891999999999793,
+    "peak_shaft_kW": 30.000000000000004,
+    "battery_kJ": 874.5635390773521,
+    "start_torque_Nm": 33.941125496954285
+   },
+   "start_half_torque": {
+    "time_s": 53.06600000001889,
+    "light_off_s": 6.853999999999467,
+    "peak_shaft_kW": 30.000000000000004,
+    "battery_kJ": 811.772991386236,
+    "start_torque_Nm": 19.798989873223334
+   },
+   "crank_at_15pct": {
+    "Nm": 8.8929818142043,
+    "kW": 4.444928681814103
+   },
+   "crank_at_20pct": {
+    "Nm": 14.708523871419578,
+    "kW": 9.80223746307376
+   },
+   "overspeed": {
+    "brake_then_controller_cut": {
+     "peak_pct": 100.06629965335891,
+     "brake_kJ": 181.056,
+     "cut_time_s": null
+    },
+    "brake_then_shutoff_at_200ms": {
+     "peak_pct": 100.06629965335891,
+     "brake_kJ": 96.432,
+     "cut_time_s": 0.2
+    },
+    "brake_failed_controller_cut_100ms": {
+     "peak_pct": 101.53166278721366,
+     "brake_kJ": 0.0,
+     "cut_time_s": 0.1
+    },
+    "brake_and_controller_failed_trip_107": {
+     "peak_pct": 107.97114069594762,
+     "brake_kJ": 0.0,
+     "cut_time_s": 0.7555999999999441
+    },
+    "coupling_failed_trip_107": {
+     "peak_pct": 108.09471766292423,
+     "brake_kJ": 0.0,
+     "cut_time_s": 0.6784999999999526
+    },
+    "trip_107_slow_valve_200ms": {
+     "peak_pct": 108.96707694480902,
+     "brake_kJ": 0.0,
+     "cut_time_s": 0.7784999999999527
+    }
+   },
+   "shaft_break": {
+    "ms_to_3pct_difference": 23.395388353537808,
+    "peak_pct_cut_on_difference": 107.3621531674539,
+    "peak_pct_trip_107_only": 112.90895933170289
+   },
+   "magnet_line_voltage_peak_V": {
+    "100": 719.1666666666666,
+    "110": 791.0833333333334,
+    "120": 863.0
+   },
+   "brake_ohm": 1.3333333333333333,
+   "handling_bleed": {
+    "flow_kg_s": 0.3309239332537527,
+    "bore_mm": 25.88739739287496,
+    "air_C": 205.48854543384215
+   },
+   "anti_ice": {
+    "flow_kg_s": 0.06204823748507863,
+    "bore_mm": 11.20957189004638,
+    "heat_kW": 12.523963724434214
+   },
+   "buffer_air": {
+    "flow_kg_s": 0.01376,
+    "share_pct": 0.33264442047952625,
+    "orifice_mm": 5.278779466537169
+   }
+  },
+  "inlet": {
+   "layout": "straight annular inlet round the alternator",
+   "flow_path_TG200_mm": [
+    {
+     "x": -40,
+     "hub_r": 76.0,
+     "outer_r": 165.0,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 67371
+    },
+    {
+     "x": -20,
+     "hub_r": 96.2,
+     "outer_r": 165.0,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 56491
+    },
+    {
+     "x": 0,
+     "hub_r": 102.0,
+     "outer_r": 165.0,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 52847
+    },
+    {
+     "x": 20,
+     "hub_r": 102.0,
+     "outer_r": 165.0,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 51827
+    },
+    {
+     "x": 30,
+     "hub_r": 102.0,
+     "outer_r": 165.0,
+     "plate_thickness": 15.6,
+     "flow_area_mm2": 47953
+    },
+    {
+     "x": 40,
+     "hub_r": 102.0,
+     "outer_r": 165.0,
+     "plate_thickness": 18,
+     "flow_area_mm2": 47180
+    },
+    {
+     "x": 150,
+     "hub_r": 102.0,
+     "outer_r": 165.0,
+     "plate_thickness": 18,
+     "flow_area_mm2": 47175
+    },
+    {
+     "x": 273,
+     "hub_r": 102.0,
+     "outer_r": 165.0,
+     "plate_thickness": 18,
+     "flow_area_mm2": 47175
+    },
+    {
+     "x": 285,
+     "hub_r": 98.8,
+     "outer_r": 164.4,
+     "plate_thickness": 18,
+     "flow_area_mm2": 47066
+    },
+    {
+     "x": 300,
+     "hub_r": 86.8,
+     "outer_r": 161.5,
+     "plate_thickness": 18,
+     "flow_area_mm2": 45480
+    },
+    {
+     "x": 315,
+     "hub_r": 71.5,
+     "outer_r": 155.5,
+     "plate_thickness": 18,
+     "flow_area_mm2": 40019
+    },
+    {
+     "x": 330,
+     "hub_r": 60.2,
+     "outer_r": 145.0,
+     "plate_thickness": 14.7,
+     "flow_area_mm2": 31622
+    },
+    {
+     "x": 345,
+     "hub_r": 56.5,
+     "outer_r": 127.6,
+     "plate_thickness": 6.8,
+     "flow_area_mm2": 29087
+    },
+    {
+     "x": 360,
+     "hub_r": 41.5,
+     "outer_r": 101.6,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 15205
+    },
+    {
+     "x": 369,
+     "hub_r": 32.1,
+     "outer_r": 85.2,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 13164
+    },
+    {
+     "x": 372,
+     "hub_r": 29.7,
+     "outer_r": 80.7,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 13241
+    },
+    {
+     "x": 378,
+     "hub_r": 25.9,
+     "outer_r": 73.7,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 14011
+    },
+    {
+     "x": 384,
+     "hub_r": 23.4,
+     "outer_r": 69.4,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 14018
+    },
+    {
+     "x": 390,
+     "hub_r": 22.2,
+     "outer_r": 67.3,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 14018
+    },
+    {
+     "x": 394,
+     "hub_r": 22.0,
+     "outer_r": 67.0,
+     "plate_thickness": 0.0,
+     "flow_area_mm2": 14018
+    }
+   ],
+   "loss_pct": {
+    "sea_level_ISA": {
+     "at": [
+      0,
+      0
+     ],
+     "low": 0.28714287708783753,
+     "best": 0.4894770989773677,
+     "high": 0.869439029424094,
+     "eye_dynamic_pressure": 11.985119410805128,
+     "eye_Mach": 0.4425634317506182,
+     "first_design_best": 1.3749234519182436,
+     "first_design_with_reviewers_lip_factor": 1.725219076233693
+    },
+    "highest": {
+     "at": [
+      20000,
+      20
+     ],
+     "low": 0.36662685734408773,
+     "best": 0.6178719359457193,
+     "high": 1.0879873079973401,
+     "eye_dynamic_pressure": 14.769547986542154,
+     "eye_Mach": 0.5003398152769042,
+     "first_design_best": 1.6697481624493786,
+     "first_design_with_reviewers_lip_factor": 2.0903150692830974
+    }
+   },
+   "parts_pct_at_highest": {
+    "front_lip_and_nose": 0.03719371761260461,
+    "plate_form_drag": 0.018596858806302304,
+    "friction": 0.1923029645707603,
+    "contraction_to_the_eye": 0.29539095973084306,
+    "sensor_stems": 0.027895288209453452,
+    "steps_joints_dirt": 0.046492147015755755
+   },
+   "velocity_beside_alternator_highest_m_s": 37.860970641942814,
+   "allowance_in_cycle_pct": 1.0,
+   "left_for_the_aircraft_intake_pct_at_highest": {
+    "best": 0.3821280640542807,
+    "at_the_high_end": -0.08798730799734011
+   },
+   "wall_speed": {
+    "outer_wall_peak_over_mean_at_eye": 1.5,
+    "hub_peak_over_mean_at_eye": 1.0,
+    "smallest_passage_over_eye_area_without_struts": 1.05,
+    "smallest_with_struts": 1.0452962789273745,
+    "method": "axisymmetric frictionless solution by the independent reviewer"
+   },
+   "uneven_flow_at_the_impeller": {
+    "contraction_area_ratio": 3.7493590375375545,
+    "wake_momentum_thickness_mm": 2.09375,
+    "harmonic_of_axial_velocity_pct_of_mean": {
+     "5 per turn": 0.2310219333218612,
+     "10 per turn, upper limit": 0.2310219333218612,
+     "2, 3, 4, 6 and 7 per turn, if one plate differs by 10%": 0.004620438666437224
+    },
+    "limits_from_rotor_work_pct": {
+     "3, 4 and 6 per turn": 1.0,
+     "2, 5 and 7 per turn": 3.0
+    },
+    "target_3_4_6_pct": 0.5,
+    "note": "hand estimate for even flow from the aircraft; the aircraft intake must meet the same limits together with this inlet"
+   },
+   "icing": {
+    "air_C": -14.906000000000006,
+    "liquid_water_g_m3": 0.6,
+    "heat_needed_kW": {
+     "front lip": 0.34138656924169963,
+     "nose dome": 0.2663400000000004,
+     "plate front edges": 0.11410005600000019,
+     "inlet pressure probes": 0.021307200000000033,
+     "water caught, warmed": 0.07348168122581931
+    },
+    "heat_needed_total_kW": 0.8166155064675196,
+    "bleed_kg_s": 0.03735430039613568,
+    "bleed_C": 164.4575075911555,
+    "heat_in_bleed_kW": 5.997798944742759,
+    "share_of_bleed_heat_needed_pct": 13.615253095192633,
+    "metering_orifice_mm": 11.096624073613734
+   },
+   "shell": {
+    "material": "Ti-6Al-4V",
+    "thickness_mm": 1.697056274847714,
+    "buckling_pressure_kPa": 353.35176748476346,
+    "surge_hoop_MPa": 4.140000000000001,
+    "bending_6g_MPa": 12.882597991641017,
+    "mount_arm_load_6g_kN": 11.204064317481816,
+    "mount_ring_bending_free_ring_MPa": 298.48224007918634,
+    "mount_ring_with_1_5_factor_MPa": 447.72336011877945,
+    "note": "loads assumed; frame analysis and proof of fire resistance under mount load needed"
+   },
+   "mass_kg": {
+    "shell": 6.351791008308346,
+    "mount_ring": 2.8329442377393583,
+    "plates": 1.6126022693299178,
+    "liner": 1.1746271627220617,
+    "nose_and_lip_ring": 0.7893857262454143,
+    "contraction_insert": 0.9500660874957851,
+    "flanges_joints_anti_ice": 2.6847551100900815
+   },
+   "P3_tube": {
+    "length_m": 0.848528137423857,
+    "bore_mm": 2.4,
+    "viscous_lag_ms": 0.10741391597031086,
+    "first_resonance_Hz": 97.16827480452861
+   },
+   "fast_P3_passage_resonance_kHz": 9.130940322910645,
+   "rear_probe": {
+    "gas_C": 561.0,
+    "oil_mist_C": 130.0,
+    "coil_C": 192.6239316239316,
+    "coil_C_with_half_the_oil_cooling": 239.35820895522386
+   },
+   "speed_signals": {
+    "teeth": 6,
+    "frequency_Hz_at_100pct": 3181.9805153394636,
+    "frequency_Hz_at_125pct": 3977.47564417433,
+    "frequency_Hz_at_10pct": 318.1980515339464,
+    "rear_surface_speed_m_s": {
+     "10": 11.074114103904021,
+     "100": 110.74114103904022
+    }
+   },
+   "fuel_over_P3_kg_h_bar": {
+    "0 ft +0 C load 100%": 45.17601184272556,
+    "0 ft +20 C load 100%": 46.38982002819394,
+    "20000 ft +20 C load 100%": 58.92636891419315,
+    "0 ft +0 C load 50%": 34.404608721675714
+   }
+  },
+  "electrical_load_W": {
+   "fuel_pump": 257.238638205926,
+   "oil_pump": 314.36111111111114,
+   "coolant_pump": 412.6821736042936,
+   "fans_sea_level_hot": 526.9993833667164,
+   "controller": 45.0,
+   "overspeed_unit": 10.0,
+   "shutoff_valves": 28.0,
+   "staging_valve": 12.0,
+   "bleed_and_anti_ice_valves": 16.0,
+   "contactor_coils": 8.0,
+   "sensors_and_fire_loops": 25.0
+  },
+  "electrical_load_total_W": 1655.2813062880473,
+  "electrical_load_peak_W": 2198.8289528768855,
+  "heater_before_start_W": 522.3303379776745,
+  "overspeed_voltage_limits": "contactors, bus capacitors and converter input must stand the magnet voltage at 120% speed: 432 V on TG200, 863 V on TG400; 1,200 V semiconductors and 1,000 V capacitors on TG400",
+  "converter_efficiency": 0.92,
+  "extra_shaft_drag_W": 1392.0922714269252,
+  "fuel_burn": {
+   "sea level ISA": {
+    "core_only": 203.01133995671017,
+    "plus_buffer_air": 203.74976695081057,
+    "plus_bearing_drag": 204.06722950081152,
+    "revision_3": 204.58837259443004,
+    "valid": true,
+    "with_anti_ice": 208.04642133111085,
+    "T4_K": 1002.2359118113757,
+    "line_A": 509.523832855658,
+    "six_points_worse": 228.04354408036008,
+    "worse_valid": true
+   },
+   "sea level ISA+20": {
+    "core_only": 208.01291789737374,
+    "plus_buffer_air": 208.79022622753564,
+    "plus_bearing_drag": 209.13471752738457,
+    "revision_3": 209.66048409975375,
+    "valid": true,
+    "with_anti_ice": 213.20509975335872,
+    "T4_K": 1056.3699948215046,
+    "line_A": 492.1331695884861,
+    "six_points_worse": 233.63331242400568,
+    "worse_valid": true
+   },
+   "20,000 ft ISA+20": {
+    "core_only": 151.78966786690268,
+    "plus_buffer_air": 152.25409176970777,
+    "plus_bearing_drag": 152.61180622497847,
+    "revision_3": 153.14091467404822,
+    "valid": true,
+    "with_anti_ice": 155.26659829635813,
+    "T4_K": 1205.5863859139845,
+    "line_A": 484.73981599700875,
+    "six_points_worse": 170.29296875450515,
+    "worse_valid": true
+   }
+  },
+  "envelope_points_not_valid": "0 of 110"
+ },
+ "mass": {
+  "items": [
+   {
+    "name": "Oil tank",
+    "system": "oil",
+    "kg": 4.0
+   },
+   {
+    "name": "Oil pump pack",
+    "system": "oil",
+    "kg": 5.92
+   },
+   {
+    "name": "Oil filter",
+    "system": "oil",
+    "kg": 1.04
+   },
+   {
+    "name": "Oil to coolant cooler",
+    "system": "oil",
+    "kg": 3.2
+   },
+   {
+    "name": "Air and oil separator",
+    "system": "oil",
+    "kg": 1.39
+   },
+   {
+    "name": "Fire extinguisher bottle",
+    "system": "fire",
+    "kg": 2.96
+   },
+   {
+    "name": "Upstream fuel shut-off valve",
+    "system": "fuel",
+    "kg": 0.79
+   },
+   {
+    "name": "Oil to fuel heater",
+    "system": "fuel",
+    "kg": 1.0
+   },
+   {
+    "name": "Fuel filter",
+    "system": "fuel",
+    "kg": 0.78
+   },
+   {
+    "name": "Fuel metering pump",
+    "system": "fuel",
+    "kg": 2.79
+   },
+   {
+    "name": "Fuel flow meter",
+    "system": "fuel",
+    "kg": 0.35
+   },
+   {
+    "name": "Shut-off and staging block",
+    "system": "fuel",
+    "kg": 1.59
+   },
+   {
+    "name": "Handling bleed valve",
+    "system": "air",
+    "kg": 1.4
+   },
+   {
+    "name": "Inlet anti-ice valve",
+    "system": "air",
+    "kg": 0.7
+   },
+   {
+    "name": "Coolant pump",
+    "system": "cooling",
+    "kg": 2.26
+   },
+   {
+    "name": "Coolant reservoir",
+    "system": "cooling",
+    "kg": 0.7
+   },
+   {
+    "name": "Radiator module",
+    "system": "cooling",
+    "kg": 13.4
+   },
+   {
+    "name": "Radiator fan 1",
+    "system": "cooling",
+    "kg": 4.29
+   },
+   {
+    "name": "Radiator fan 2",
+    "system": "cooling",
+    "kg": 4.29
+   },
+   {
+    "name": "Engine controller, two channels",
+    "system": "control",
+    "kg": 3.0
+   },
+   {
+    "name": "Independent overspeed unit",
+    "system": "control",
+    "kg": 0.5
+   },
+   {
+    "name": "Ignition exciter 1",
+    "system": "ignition",
+    "kg": 0.64
+   },
+   {
+    "name": "Ignition exciter 2",
+    "system": "ignition",
+    "kg": 0.64
+   },
+   {
+    "name": "28 V power converter",
+    "system": "electrical",
+    "kg": 4.69
+   },
+   {
+    "name": "Brake resistor and chopper",
+    "system": "electrical",
+    "kg": 5.6
+   },
+   {
+    "name": "Main contactors and fuse",
+    "system": "electrical",
+    "kg": 3.82
+   },
+   {
+    "name": "Pilot and main manifolds, 16 injectors, drain valve",
+    "system": "fuel",
+    "kg": 7.2
+   },
+   {
+    "name": "Oil lines and fittings",
+    "system": "oil",
+    "kg": 2.6
+   },
+   {
+    "name": "Fuel lines and fittings",
+    "system": "fuel",
+    "kg": 1.04
+   },
+   {
+    "name": "Air ducts and lines",
+    "system": "air",
+    "kg": 1.2
+   },
+   {
+    "name": "Coolant lines and hoses",
+    "system": "cooling",
+    "kg": 2.6
+   },
+   {
+    "name": "Housing drains, forward fire tray, extinguisher nozzles",
+    "system": "fire",
+    "kg": 1.6
+   },
+   {
+    "name": "Oil tank heater, 300 W",
+    "system": "oil",
+    "kg": 0.35
+   },
+   {
+    "name": "Fuel line sleeves and heat shield",
+    "system": "fuel",
+    "kg": 0.8
+   },
+   {
+    "name": "Radiator shroud",
+    "system": "cooling",
+    "kg": 2.0
+   },
+   {
+    "name": "Harness and connectors",
+    "system": "control",
+    "kg": 4.22
+   },
+   {
+    "name": "Igniters and leads",
+    "system": "ignition",
+    "kg": 0.7
+   },
+   {
+    "name": "Brackets",
+    "system": "structure",
+    "kg": 4.0
+   },
+   {
+    "name": "Air inlet: shell, liner, plates, contraction ring",
+    "system": "air",
+    "kg": 16.4
+   },
+   {
+    "name": "Sensors",
+    "system": "control",
+    "kg": 3.22
+   }
+  ],
+  "removed_allowances_kg": 37.05,
+  "systems_on_engine_kg": 95.7,
+  "radiator_module_kg": 24.0,
+  "dry_core_machine_kg": 331.5,
+  "dry_engine_kg": 390.2,
+  "dry_with_radiator_kg": 414.1,
+  "fluids_kg": 18.5
+ }
+}

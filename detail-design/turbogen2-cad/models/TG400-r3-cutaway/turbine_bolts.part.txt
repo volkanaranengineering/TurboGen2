@@ -1,0 +1,11 @@
+partdown 3
+part "Turbine flange bolts" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch washers_plan on yz(916.410 mm) { outline = repeat(circle(d: 11.314 mm), at: [[190.688 mm, 25.104 mm], [177.693 mm, 73.603 mm], [152.588 mm, 117.085 mm], [117.085 mm, 152.588 mm], [73.603 mm, 177.693 mm], [25.104 mm, 190.688 mm], [-177.693 mm, -73.603 mm], [-152.588 mm, -117.085 mm], [-117.085 mm, -152.588 mm], [-73.603 mm, -177.693 mm], [-25.104 mm, -190.688 mm], [25.104 mm, -190.688 mm], [73.603 mm, -177.693 mm], [117.085 mm, -152.588 mm], [152.588 mm, -117.085 mm], [177.693 mm, -73.603 mm], [190.688 mm, -25.104 mm]]) }
+  washers = extrude(washers_plan, 1.131 mm)
+  sketch heads_plan on yz(916.410 mm) { outline = repeat(ngon(6, across: 9.051 mm), at: [[190.688 mm, 25.104 mm], [177.693 mm, 73.603 mm], [152.588 mm, 117.085 mm], [117.085 mm, 152.588 mm], [73.603 mm, 177.693 mm], [25.104 mm, 190.688 mm], [-177.693 mm, -73.603 mm], [-152.588 mm, -117.085 mm], [-117.085 mm, -152.588 mm], [-73.603 mm, -177.693 mm], [-25.104 mm, -190.688 mm], [25.104 mm, -190.688 mm], [73.603 mm, -177.693 mm], [117.085 mm, -152.588 mm], [152.588 mm, -117.085 mm], [177.693 mm, -73.603 mm], [190.688 mm, -25.104 mm]]) }
+  heads = extrude(heads_plan, 5.657 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

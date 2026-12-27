@@ -1,0 +1,1639 @@
+{
+ "machine": "TG200",
+ "revision": "Design Revision 4.1, core machine",
+ "replaces": "turbogen2-design-r3-core (TG200 only)",
+ "rated_speed_range_rpm": [
+  41368,
+  45000
+ ],
+ "status": "first-pass detail concept; not released for manufacture",
+ "units": "mm, x positive aft from front face",
+ "speed_rpm": 45000.0,
+ "scale_from_TG200": 1.0,
+ "turbine_rows": [
+  {
+   "row": "V1",
+   "x_mid": 663.0,
+   "count": 34,
+   "hub_dia": 153.47,
+   "tip_dia": 188.41,
+   "span": 17.47,
+   "chord": 20.0,
+   "gas_in_deg": 0.0,
+   "gas_out_deg": 61.8,
+   "cooled": true,
+   "tip_to_root_area_ratio": null,
+   "material": "MAR-M 247 cast, cooled (1.3% air)",
+   "build": "cast in one piece with its half-ring, 17 vanes per half"
+  },
+  {
+   "row": "R1",
+   "x_mid": 691.0,
+   "count": 31,
+   "hub_dia": 150.54,
+   "tip_dia": 191.35,
+   "span": 20.41,
+   "chord": 22.0,
+   "gas_in_deg": 12.8,
+   "gas_out_deg": -53.9,
+   "cooled": false,
+   "tip_to_root_area_ratio": 0.2,
+   "material": "MAR-M 247 cast, solid"
+  },
+  {
+   "row": "V2",
+   "x_mid": 719.0,
+   "count": 34,
+   "hub_dia": 151.94,
+   "tip_dia": 199.06,
+   "span": 23.56,
+   "chord": 20.0,
+   "gas_in_deg": 11.6,
+   "gas_out_deg": 54.2,
+   "cooled": false,
+   "tip_to_root_area_ratio": null,
+   "material": "MAR-M 247 cast, solid",
+   "build": "cast in one piece with its half-ring, 17 vanes per half"
+  },
+  {
+   "row": "R2",
+   "x_mid": 747.0,
+   "count": 31,
+   "hub_dia": 146.64,
+   "tip_dia": 204.36,
+   "span": 28.86,
+   "chord": 22.0,
+   "gas_in_deg": -10.8,
+   "gas_out_deg": -54.3,
+   "cooled": false,
+   "tip_to_root_area_ratio": 0.35,
+   "material": "MAR-M 247 cast, solid"
+  },
+  {
+   "row": "V3",
+   "x_mid": 775.0,
+   "count": 34,
+   "hub_dia": 145.04,
+   "tip_dia": 214.96,
+   "span": 34.96,
+   "chord": 20.0,
+   "gas_in_deg": 6.6,
+   "gas_out_deg": 51.4,
+   "cooled": false,
+   "tip_to_root_area_ratio": null,
+   "material": "MAR-M 247 cast, solid",
+   "build": "cast in one piece with its half-ring, 17 vanes per half"
+  },
+  {
+   "row": "R3",
+   "x_mid": 803.0,
+   "count": 31,
+   "hub_dia": 137.11,
+   "tip_dia": 222.89,
+   "span": 42.89,
+   "chord": 22.0,
+   "gas_in_deg": -20.6,
+   "gas_out_deg": -54.2,
+   "cooled": false,
+   "tip_to_root_area_ratio": 0.22,
+   "material": "MAR-M 247 cast, solid"
+  }
+ ],
+ "turbine_drum": {
+  "material": "Inconel 718 forged, three discs inertia-welded at the spacers",
+  "profile_x_r": [
+   [
+    651.0,
+    28.0
+   ],
+   [
+    651.0,
+    49.0
+   ],
+   [
+    657.0,
+    49.0
+   ],
+   [
+    657.0,
+    35.0
+   ],
+   [
+    659.0,
+    33.0
+   ],
+   [
+    667.0,
+    33.0
+   ],
+   [
+    670.0,
+    33.5
+   ],
+   [
+    672.3,
+    35.0
+   ],
+   [
+    673.7,
+    37.5
+   ],
+   [
+    674.0,
+    40.0
+   ],
+   [
+    674.343,
+    42.406
+   ],
+   [
+    675.318,
+    44.812
+   ],
+   [
+    676.778,
+    47.219
+   ],
+   [
+    678.5,
+    49.625
+   ],
+   [
+    680.222,
+    52.031
+   ],
+   [
+    681.682,
+    54.438
+   ],
+   [
+    682.657,
+    56.844
+   ],
+   [
+    683.0,
+    59.25
+   ],
+   [
+    683.0,
+    61.25
+   ],
+   [
+    682.933,
+    62.333
+   ],
+   [
+    682.75,
+    63.417
+   ],
+   [
+    682.5,
+    64.5
+   ],
+   [
+    682.25,
+    65.583
+   ],
+   [
+    682.067,
+    66.667
+   ],
+   [
+    682.0,
+    67.75
+   ],
+   [
+    682.0,
+    69.25
+   ],
+   [
+    700.0,
+    69.25
+   ],
+   [
+    700.0,
+    67.75
+   ],
+   [
+    699.933,
+    66.667
+   ],
+   [
+    699.75,
+    65.583
+   ],
+   [
+    699.5,
+    64.5
+   ],
+   [
+    699.25,
+    63.417
+   ],
+   [
+    699.067,
+    62.333
+   ],
+   [
+    699.0,
+    61.25
+   ],
+   [
+    699.0,
+    59.25
+   ],
+   [
+    699.343,
+    56.844
+   ],
+   [
+    700.318,
+    54.438
+   ],
+   [
+    701.778,
+    52.031
+   ],
+   [
+    703.5,
+    49.625
+   ],
+   [
+    705.222,
+    47.219
+   ],
+   [
+    706.682,
+    44.812
+   ],
+   [
+    707.657,
+    42.406
+   ],
+   [
+    708.0,
+    40.0
+   ],
+   [
+    708.3,
+    37.5
+   ],
+   [
+    709.7,
+    35.0
+   ],
+   [
+    712.0,
+    33.5
+   ],
+   [
+    715.0,
+    33.0
+   ],
+   [
+    722.0,
+    33.0
+   ],
+   [
+    725.0,
+    33.5
+   ],
+   [
+    727.3,
+    35.0
+   ],
+   [
+    728.7,
+    37.5
+   ],
+   [
+    729.0,
+    40.0
+   ],
+   [
+    729.373,
+    42.163
+   ],
+   [
+    730.435,
+    44.325
+   ],
+   [
+    732.025,
+    46.487
+   ],
+   [
+    733.9,
+    48.65
+   ],
+   [
+    735.775,
+    50.812
+   ],
+   [
+    737.365,
+    52.975
+   ],
+   [
+    738.427,
+    55.137
+   ],
+   [
+    738.8,
+    57.3
+   ],
+   [
+    738.8,
+    59.3
+   ],
+   [
+    738.746,
+    60.383
+   ],
+   [
+    738.6,
+    61.467
+   ],
+   [
+    738.4,
+    62.55
+   ],
+   [
+    738.2,
+    63.633
+   ],
+   [
+    738.054,
+    64.717
+   ],
+   [
+    738.0,
+    65.8
+   ],
+   [
+    738.0,
+    67.3
+   ],
+   [
+    756.0,
+    67.3
+   ],
+   [
+    756.0,
+    65.8
+   ],
+   [
+    755.946,
+    64.717
+   ],
+   [
+    755.8,
+    63.633
+   ],
+   [
+    755.6,
+    62.55
+   ],
+   [
+    755.4,
+    61.467
+   ],
+   [
+    755.254,
+    60.383
+   ],
+   [
+    755.2,
+    59.3
+   ],
+   [
+    755.2,
+    57.3
+   ],
+   [
+    755.573,
+    55.137
+   ],
+   [
+    756.635,
+    52.975
+   ],
+   [
+    758.225,
+    50.812
+   ],
+   [
+    760.1,
+    48.65
+   ],
+   [
+    761.975,
+    46.487
+   ],
+   [
+    763.565,
+    44.325
+   ],
+   [
+    764.627,
+    42.163
+   ],
+   [
+    765.0,
+    40.0
+   ],
+   [
+    765.3,
+    37.5
+   ],
+   [
+    766.7,
+    35.0
+   ],
+   [
+    769.0,
+    33.5
+   ],
+   [
+    772.0,
+    33.0
+   ],
+   [
+    776.0,
+    33.0
+   ],
+   [
+    779.0,
+    33.5
+   ],
+   [
+    781.3,
+    35.0
+   ],
+   [
+    782.7,
+    37.5
+   ],
+   [
+    783.0,
+    40.0
+   ],
+   [
+    783.365,
+    42.319
+   ],
+   [
+    784.406,
+    44.638
+   ],
+   [
+    785.963,
+    46.956
+   ],
+   [
+    787.8,
+    49.275
+   ],
+   [
+    789.637,
+    51.594
+   ],
+   [
+    791.194,
+    53.912
+   ],
+   [
+    792.235,
+    56.231
+   ],
+   [
+    792.6,
+    58.55
+   ],
+   [
+    792.6,
+    60.05
+   ],
+   [
+    792.573,
+    60.217
+   ],
+   [
+    792.5,
+    60.383
+   ],
+   [
+    792.4,
+    60.55
+   ],
+   [
+    792.3,
+    60.717
+   ],
+   [
+    792.227,
+    60.883
+   ],
+   [
+    792.2,
+    61.05
+   ],
+   [
+    792.2,
+    62.55
+   ],
+   [
+    813.8,
+    62.55
+   ],
+   [
+    813.8,
+    61.05
+   ],
+   [
+    813.773,
+    60.883
+   ],
+   [
+    813.7,
+    60.717
+   ],
+   [
+    813.6,
+    60.55
+   ],
+   [
+    813.5,
+    60.383
+   ],
+   [
+    813.427,
+    60.217
+   ],
+   [
+    813.4,
+    60.05
+   ],
+   [
+    813.4,
+    58.55
+   ],
+   [
+    813.765,
+    56.231
+   ],
+   [
+    814.806,
+    53.912
+   ],
+   [
+    816.363,
+    51.594
+   ],
+   [
+    818.2,
+    49.275
+   ],
+   [
+    820.037,
+    46.956
+   ],
+   [
+    821.594,
+    44.638
+   ],
+   [
+    822.635,
+    42.319
+   ],
+   [
+    823.0,
+    40.0
+   ],
+   [
+    823.0,
+    37.0
+   ],
+   [
+    824.0,
+    26.0
+   ],
+   [
+    826.0,
+    19.5
+   ],
+   [
+    831.0,
+    17.5
+   ],
+   [
+    881.0,
+    17.5
+   ],
+   [
+    881.0,
+    9.0
+   ],
+   [
+    839.0,
+    9.0
+   ],
+   [
+    834.0,
+    6.0
+   ],
+   [
+    833.0,
+    0.0
+   ],
+   [
+    783.0,
+    0.0
+   ],
+   [
+    783.0,
+    19.0
+   ],
+   [
+    781.8,
+    25.0
+   ],
+   [
+    778.0,
+    28.0
+   ],
+   [
+    770.0,
+    28.0
+   ],
+   [
+    766.2,
+    25.0
+   ],
+   [
+    765.0,
+    19.0
+   ],
+   [
+    765.0,
+    0.0
+   ],
+   [
+    729.0,
+    0.0
+   ],
+   [
+    729.0,
+    19.0
+   ],
+   [
+    727.8,
+    25.0
+   ],
+   [
+    724.0,
+    28.0
+   ],
+   [
+    713.0,
+    28.0
+   ],
+   [
+    709.2,
+    25.0
+   ],
+   [
+    708.0,
+    19.0
+   ],
+   [
+    708.0,
+    0.0
+   ],
+   [
+    674.0,
+    0.0
+   ],
+   [
+    674.0,
+    19.0
+   ],
+   [
+    672.8,
+    25.0
+   ],
+   [
+    669.0,
+    28.0
+   ]
+  ],
+  "profile_note": "closed half section; two sealed internal cavities; each blade row sits on the rim faces listed below",
+  "rim_radius": [
+   69.25,
+   67.3,
+   62.55
+  ],
+  "rim_width": [
+   18.0,
+   18.0,
+   21.6
+  ],
+  "platform_radius": [
+   75.25,
+   73.3,
+   68.55
+  ],
+  "fir_tree_height": 6.0,
+  "web_width": [
+   16.0,
+   16.4,
+   20.8
+  ],
+  "spacer_outer_dia": 66.0,
+  "spacer_inner_dia": 56.0,
+  "front_flange": {
+   "x": [
+    651.0,
+    657.0
+   ],
+   "od": 98.0,
+   "pcd": 82.0,
+   "nut_height": 3.5,
+   "bolts": "12 x M5 on 82.0 mm PCD, nut on the drum side, captive in the drum flange; flange rim scalloped between bolts"
+  },
+  "weld_x": [
+   719.0,
+   775.0
+  ],
+  "front_seal_land_radius": 55.5,
+  "rear_stub": {
+   "od": 35,
+   "id": 18.0,
+   "x_end": 881.0
+  }
+ },
+ "impeller": {
+  "material": "Ti-6Al-2Sn-4Zr-2Mo forged, solid web",
+  "profile_x_r": [
+   [
+    390.0,
+    0.0
+   ],
+   [
+    390.0,
+    7.0
+   ],
+   [
+    370.0,
+    7.0
+   ],
+   [
+    370.0,
+    19.0
+   ],
+   [
+    390.0,
+    19.0
+   ],
+   [
+    393.0,
+    20.5
+   ],
+   [
+    394.0,
+    22.0
+   ],
+   [
+    398.185,
+    22.24
+   ],
+   [
+    402.346,
+    22.96
+   ],
+   [
+    406.461,
+    24.154
+   ],
+   [
+    410.506,
+    25.818
+   ],
+   [
+    414.459,
+    27.94
+   ],
+   [
+    418.297,
+    30.51
+   ],
+   [
+    422.0,
+    33.512
+   ],
+   [
+    425.546,
+    36.931
+   ],
+   [
+    428.915,
+    40.747
+   ],
+   [
+    432.09,
+    44.939
+   ],
+   [
+    435.051,
+    49.483
+   ],
+   [
+    437.783,
+    54.354
+   ],
+   [
+    440.269,
+    59.524
+   ],
+   [
+    442.497,
+    64.965
+   ],
+   [
+    444.454,
+    70.646
+   ],
+   [
+    446.129,
+    76.536
+   ],
+   [
+    447.512,
+    82.602
+   ],
+   [
+    448.596,
+    88.809
+   ],
+   [
+    449.375,
+    95.123
+   ],
+   [
+    449.843,
+    101.508
+   ],
+   [
+    450.0,
+    107.93
+   ],
+   [
+    454.0,
+    107.93
+   ],
+   [
+    454.341,
+    100.0
+   ],
+   [
+    454.819,
+    94.182
+   ],
+   [
+    455.437,
+    88.364
+   ],
+   [
+    456.176,
+    82.545
+   ],
+   [
+    457.025,
+    76.727
+   ],
+   [
+    457.974,
+    70.909
+   ],
+   [
+    459.018,
+    65.091
+   ],
+   [
+    460.15,
+    59.273
+   ],
+   [
+    461.366,
+    53.455
+   ],
+   [
+    462.663,
+    47.636
+   ],
+   [
+    464.037,
+    41.818
+   ],
+   [
+    465.485,
+    36.0
+   ],
+   [
+    467.5,
+    33.0
+   ],
+   [
+    470.0,
+    31.0
+   ],
+   [
+    474.0,
+    30.0
+   ],
+   [
+    490.0,
+    30.0
+   ],
+   [
+    490.0,
+    7.0
+   ],
+   [
+    472.0,
+    7.0
+   ],
+   [
+    470.5,
+    7.0
+   ],
+   [
+    470.0,
+    0.0
+   ]
+  ],
+  "od": 215.867,
+  "eye_tip_dia": 134.0,
+  "eye_hub_dia": 44.0,
+  "exit_width": 11.0,
+  "exit_x": [
+   439.0,
+   450.0
+  ],
+  "axial_length_hub": 56.0,
+  "eye_x": 394.0,
+  "full_blades": 15,
+  "splitters": 15,
+  "inlet_contour": {
+   "x_hub_outer": [
+    [
+     273.0,
+     null,
+     165.0
+    ],
+    [
+     285.0,
+     null,
+     164.376
+    ],
+    [
+     300.0,
+     null,
+     161.509
+    ],
+    [
+     310.0,
+     null,
+     157.933
+    ],
+    [
+     320.0,
+     null,
+     152.605
+    ],
+    [
+     330.0,
+     null,
+     144.994
+    ],
+    [
+     335.0,
+     null,
+     140.107
+    ],
+    [
+     340.0,
+     57.8,
+     134.354
+    ],
+    [
+     345.0,
+     56.477,
+     127.622
+    ],
+    [
+     350.0,
+     52.733,
+     119.84
+    ],
+    [
+     355.0,
+     47.369,
+     111.056
+    ],
+    [
+     360.0,
+     41.482,
+     101.588
+    ],
+    [
+     365.0,
+     35.961,
+     92.136
+    ],
+    [
+     370.0,
+     31.281,
+     83.639
+    ],
+    [
+     375.0,
+     27.604,
+     76.833
+    ],
+    [
+     380.0,
+     24.921,
+     71.966
+    ],
+    [
+     385.0,
+     23.157,
+     68.899
+    ],
+    [
+     390.0,
+     22.219,
+     67.347
+    ],
+    [
+     394.0,
+     22.0,
+     67.0
+    ]
+   ],
+   "note": "both walls end axial at the eye; normal passage area never below 1.04 of the eye area, wall radius at least 21 mm x scale outside and 9 mm x scale at the hub; strut trailing edges no further aft than x 355 x scale; first proposal, needs CFD"
+  },
+  "inducer_blade": {
+   "root_thickness": 2.2,
+   "tip_thickness": 0.7,
+   "exit_thickness": 1.2,
+   "leading_edge": "thinned to 60 percent over the first 8 percent of length",
+   "first_mode_per_turn": [
+    3.4,
+    3.63
+   ],
+   "check": "3D modal analysis in scripts/inducer3d.py on an assumed blade surface; second mode 5.92 to 6.40 per turn, so use five evenly spaced inlet struts, not six; axial velocity harmonics at the impeller inlet: 3, 4 and 6 per turn each at most 1 percent of mean, target 0.5 (scripts/inducer_forced.py); warning: the first two modes can move by about 10 percent until the final blade shape is modelled"
+  },
+  "front_boss_x": [
+   370.0,
+   390.0
+  ],
+  "rear_boss_x": [
+   472.0,
+   490.0
+  ],
+  "backface_seal_radius": 60.0,
+  "joints": "Hirth face teeth both ends; one M16 stretch bolt each end, 20 mm x scale blind threaded holes",
+  "front_bolt": "through the hollow front shaft, nut seated on its front face",
+  "rear_bolt": "head seated on the tunnel shaft web"
+ },
+ "shafts": {
+  "front": {
+   "x": [
+    302.0,
+    370.0
+   ],
+   "od": 35,
+   "id": 20.0
+  },
+  "tunnel": {
+   "x": [
+    490.0,
+    651.0
+   ],
+   "od": 60.0,
+   "id": 46.0,
+   "bolt_web": {
+    "x": [
+     536.0,
+     550.0
+    ],
+    "hole_dia": 17.0
+   },
+   "flange_od": 98.0,
+   "flange_x": [
+    645.0,
+    651.0
+   ]
+  }
+ },
+ "bearings": {
+  "core_front": {
+   "x": 351.0,
+   "bore": 35,
+   "od": 62,
+   "width": 14,
+   "type": "15 degree angular contact, hybrid; locates the rotor",
+   "shoulder": "shaft shoulder 3 mm x scale high on the aft side of the inner race; M35 lock nut with key washer on the forward side"
+  },
+  "core_aft": {
+   "x": 862.0,
+   "bore": 35,
+   "od": 62,
+   "width": 14,
+   "type": "15 degree angular contact, hybrid; outer race slides, wave spring preload",
+   "spring_preload_N": 300.0,
+   "shoulder": "inner race seats on the drum stub shoulder, lock nut behind, 8 mm x scale wide (x 870.2 to 878.2 on TG200) with six even slots, read by three speed probes centred on it in the cold position; rotor moves -1.5 to +1.5 mm x scale against the case, aft positive; closed rear cover instead of the aft labyrinth, at least 3.5 mm x scale clear of the stub end"
+  },
+  "pma": {
+   "x": [
+    32.0,
+    236.0
+   ],
+   "bore": 35,
+   "od": 62,
+   "width": 14,
+   "type": "15 degree angular contact, hybrid, same part as the core bearings",
+   "shoulder": "shaft shoulder 41 mm diameter, 3 mm wide, on the stack side of each inner race; M35 lock nut with key washer on the outer side",
+   "seat_x": [
+    [
+     15.0,
+     54.0
+    ],
+    [
+     214.0,
+     253.0
+    ]
+   ],
+   "open": "preload spring and which bearing locates the rotor are still to be designed"
+  },
+  "support": "squirrel cage with squeeze-film damper",
+  "cage_stiffness_N_m": {
+   "core": 40000000.0,
+   "pma": 15000000.0
+  },
+  "target_damping_Ns_m": 6000.0,
+  "acceptable_damping_Ns_m": [
+   1000.0,
+   30000.0
+  ],
+  "damper": {
+   "journal_dia": 72.0,
+   "length": 14.0,
+   "radial_clearance": 0.15,
+   "end_seals": "piston rings both ends",
+   "note": "with 6 mPa s oil, plain ends give about 550 and perfect end seals about 44,000 N s/m on TG200; set ring leakage on a rig"
+  },
+  "thrust": "net load always aft; aft-facing locating bearing"
+ },
+ "alternator": {
+  "poles": 4,
+  "slots": 36,
+  "stack": [
+   54.0,
+   214.0
+  ],
+  "rotor_yoke_dia": [
+   32.0,
+   70.0
+  ],
+  "magnet_dia": [
+   70.0,
+   80.0
+  ],
+  "sleeve_dia": [
+   80.0,
+   88.0
+  ],
+  "stator_bore": 90.0,
+  "slot_depth": 18.0,
+  "stator_od": 147.0,
+  "end_winding_overhang": 35.0,
+  "end_bells": "dished around the end windings to reach the bearings",
+  "magnet": "Sm2Co17",
+  "sleeve": "carbon fibre",
+  "lamination": "0.10 mm",
+  "shaft": {
+   "bore": 14.4,
+   "journals": [
+    {
+     "x": [
+      0,
+      15
+     ],
+     "od": 32
+    },
+    {
+     "x": [
+      15,
+      54
+     ],
+     "od": 35
+    },
+    {
+     "x": [
+      39,
+      42
+     ],
+     "od": 41,
+     "note": "shoulder"
+    },
+    {
+     "x": [
+      214,
+      253
+     ],
+     "od": 35
+    },
+    {
+     "x": [
+      226,
+      229
+     ],
+     "od": 41,
+     "note": "shoulder"
+    },
+    {
+     "x": [
+      253,
+      290
+     ],
+     "od": 32,
+     "note": "coupling seat, unchanged"
+    }
+   ],
+   "locknuts": [
+    {
+     "x": [
+      17,
+      22
+     ],
+     "thread": "M35",
+     "od": 47
+    },
+    {
+     "x": [
+      246,
+      251
+     ],
+     "thread": "M35",
+     "od": 47
+    }
+   ],
+   "note": "yoke 32 to 70 between x 54 and 214 unchanged, one piece with the shaft"
+  }
+ },
+ "containment_ring": {
+  "inner_dia": 232.0,
+  "steps": [
+   {
+    "x": [
+     675.0,
+     713.0
+    ],
+    "thickness": 6.0
+   },
+   {
+    "x": [
+     713.0,
+     769.0
+    ],
+    "thickness": 7.0
+   },
+   {
+    "x": [
+     769.0,
+     825.0
+    ],
+    "thickness": 8.5
+   }
+  ],
+  "material": "Inconel 718",
+  "note": "sized by an energy estimate for one blade with its root at 105% speed; carries the nozzle and shroud hooks; needs impact analysis"
+ },
+ "impeller_blade_ring": {
+  "inner_dia": 370.8,
+  "outer_dia": 380.8,
+  "x": [
+   428.0,
+   468.0
+  ],
+  "note": "local thickening of the case outside the diffuser, in line with the impeller exit; energy estimate for the outer third of one blade needs 4.7 mm x scale; not a hub burst"
+ },
+ "diffuser_vanes": {
+  "count": 19,
+  "type": "low solidity",
+  "inner_radius": 120.9,
+  "outer_radius": 146.8,
+  "height": 11.0,
+  "flow_angle_in_deg_from_radial": 75,
+  "flow_angle_out_deg_from_radial": 64,
+  "x": [
+   439.0,
+   450.0
+  ]
+ },
+ "diffuser_turn": {
+  "vaneless_od": 345.4,
+  "rear_wall_od": 345.4,
+  "case_id": 370.8,
+  "case_od": 374.0,
+  "case_x": [
+   372.0,
+   486.0
+  ],
+  "deswirl_vanes": {
+   "x": [
+    456.0,
+    480.0
+   ],
+   "inner_dia": 345.4,
+   "outer_dia": 370.8
+  },
+  "note": "flow turns aft through the 12.7 mm x scale annulus, then joins the burner shell; 2% total pressure loss budgeted with the diffuser vanes"
+ },
+ "unchanged": "diffuser OD 345.4, burner, exhaust and mounts; the inlet must be shortened to meet the new eye plane; otherwise as committed structural/stations.csv and mass.csv",
+ "seal_land_rings": {
+  "impeller": {
+   "radius": [
+    57.5,
+    60.0
+   ],
+   "x": [
+    459.5,
+    465.2
+   ]
+  },
+  "drum": {
+   "radius": [
+    52.5,
+    55.5
+   ],
+   "x": [
+    668.0,
+    684.0
+   ]
+  },
+  "check": "as free rings, hoop stress at 120% speed about 500 MPa (impeller) and 770 MPa (drum), below assumed proof of about 700 and 890; root fillets need FE"
+ },
+ "critical_parts": {
+  "parts": [
+   "impeller",
+   "front and tunnel shafts",
+   "both stretch bolts",
+   "12 flange bolts and nuts",
+   "turbine drum and welds",
+   "turbine blades"
+  ],
+  "evidence_needed": [
+   "minimum material properties",
+   "3D stress and crack-growth life",
+   "controlled forging and weld route",
+   "full inspection and serial tracking",
+   "spin and burst tests"
+  ],
+  "first_pass": {
+   "tunnel_shaft_stress_120pct_MPa": 210,
+   "stretch_bolt_preload_MPa": 745,
+   "flange_bolt_preload_MPa": 599,
+   "bolt_preload_over_service_load": 7
+  },
+  "shaft_failure": "front and rear speed compared; fuel cut on 3 percent difference; free turbine peaks near 110 percent, or about 115 percent on the 107 percent trip alone"
+ },
+ "alternator_plates": {
+  "total_lateral_stiffness_max_N_m": 100000000.0,
+  "avoid_N_m": [
+   200000000.0,
+   400000000.0
+  ],
+  "note": "five inlet plates fixed to the shell, sliding radially and axially at the alternator; in the band to avoid the alternator resonates near full speed (scripts/case_dynamics.py)"
+ },
+ "structural_joint": {
+  "type": "bolted aluminium cone, 16 bolts each end",
+  "x": [
+   262.0,
+   333.0
+  ],
+  "radius": [
+   97.0,
+   57.0
+  ],
+  "thickness": 5.0,
+  "note": "windows may remove up to half the wall; at 6 g the small end sees about 15 MPa bending x scale and is about 10 times stiffer than one bearing cage; needs FE",
+  "front_spigot_x": 320.5,
+  "screws": 16,
+  "flange_bolt_radius": 93.0
+ },
+ "mounts": {
+  "front": "fixed at x 252, takes thrust and torque",
+  "rear": "at x 843, two swing links or sliding pins",
+  "rear_axial_travel": 4.0
+ },
+ "combustor": {
+  "injectors": 16,
+  "igniters": 2,
+  "igniter_x": 515.0,
+  "igniter_clock_deg": [
+   45,
+   225
+  ],
+  "liner_support": "6 radial pins at the dome, x 500; aft ends slide on the first nozzle platforms with piston-ring seals",
+  "inner_case_bore_radius": 52.0,
+  "inner_case_support": "bolted to the diffuser rear wall; aft end slides on the first nozzle inner ring; stops at x 620 so the flange bolts can be reached",
+  "materials": {
+   "outer_liner": "HAYNES 230 sheet, 1 mm, thermal barrier coating on the hot side",
+   "inner_liner": "HAYNES 230 sheet, 1 mm, thermal barrier coating on the hot side",
+   "dome": "HASTELLOY X investment casting",
+   "cases": "Inconel 718, unchanged",
+   "liner_pins": "Inconel 718"
+  },
+  "outer_liner_cooling": "required, not yet designed: film cooling effectiveness of at least 0.4 in the primary zone. The drawn liner has no cooling holes"
+ },
+ "nozzle_rings": "all three cast in MAR-M 247 in one piece with their vanes, as two half-rings each, split at the horizontal line, dowelled, with sheet seals; first row cored for cooling; turbine case split on the same line",
+ "cold_radial_clearance": {
+  "impeller_backface_seal": 0.25,
+  "drum_front_seal": 0.25,
+  "interstage_seals": 0.2,
+  "bearing_seals": 0.12,
+  "turbine_tips": [
+   0.59,
+   0.65,
+   0.77
+  ],
+  "impeller_shroud": 0.47,
+  "note": "tip and shroud values from the committed structural/clearance.csv; seal values are targets with abradable lands"
+ },
+ "fire_zone": {
+  "bulkhead_x": 490.0,
+  "inner_dia": 374.0,
+  "outer_dia": 474.0,
+  "aft_bulkhead_x": 900.0,
+  "shroud_dia": 404.0,
+  "thickness": 0.4,
+  "material": "stainless steel",
+  "openings": "rear mount arms: sliding steel plate seals; oil lines: steel bulkhead fittings; exhaust gap: ceramic-fibre seal in steel mesh; all to be fire tested",
+  "rule": "no oil unit, fuel boxes, electronics or high-voltage bars aft of the forward bulkhead except fireproof feeds; one drain at the lowest point and two extinguishant nozzles"
+ },
+ "high_voltage": {
+  "bars": "solid insulated copper, no bare metal; void-free 1.0 mm polyimide or PEEK sleeve, partial-discharge tested",
+  "bus_V": 400,
+  "air_clearance": 8,
+  "creepage": 12,
+  "shield": "earthed metal cover and interlocked connector",
+  "note": "project values; to be confirmed against the chosen standard at 20,000 ft"
+ },
+ "services": {
+  "fuel_inlet": {
+   "x": 478.0,
+   "clock_deg": 90,
+   "shutoff": "two independent valves in series; 100 ms closing including detection"
+  },
+  "oil_scavenge": {
+   "core_front_x": 351.0,
+   "core_aft_x": 862.0,
+   "clock_deg": 180
+  },
+  "sensors": [
+   "3 shaft speed probes on the core half of the coupling",
+   "3 shaft speed probes at the rear lock nut",
+   "6 exhaust thermocouples",
+   "2 vibration pickups per core bearing",
+   "bearing temperature at each bearing",
+   "compressor exit pressure and temperature"
+  ]
+ },
+ "dry_mass_kg": 135.0,
+ "mass_breakdown": {
+  "kW": 200,
+  "baseline": 120.38840008908113,
+  "new": {
+   "Turbine drum with roots": 12.86,
+   "Turbine blades (MAR-M 247)": 1.107,
+   "Impeller with blades": 3.8,
+   "Tunnel shaft, front shaft and bolts": 2.6080352558917275,
+   "Alternator rotor": 5.552702183366889,
+   "Stator iron": 7.957973565852106,
+   "Copper": 3.3144454943742683,
+   "Jacket and covers": 2.4804211878738873,
+   "Turbine blade containment ring": 6.7785649571504765,
+   "Thicker impeller case": 1.05,
+   "Wider case, diffuser and deswirl vanes": 0.65,
+   "Structural cone and sliding rear mount": 1.3,
+   "Bearing nuts, seals and liner pins": 0.5,
+   "Fire bulkheads and high-voltage insulation": 1.2,
+   "Squirrel cages and dampers (allowance)": 2.0
+  },
+  "kept": 73.00468412033104,
+  "fittings": 8.831467873538829,
+  "total": 134.99529463837922,
+  "removed": {
+   "Rotor yoke": 3.5128583764890338,
+   "Magnet segments": 1.1689669914466772,
+   "Retaining sleeve": 1.2754936545250004,
+   "Stator steel": 9.244693657832897,
+   "Cu winding": 5.614973151863369,
+   "Jacket and covers": 2.5354588259253967,
+   "Wheel C": 4.946598572601057,
+   "Blade set R1": 0.23441483363712,
+   "Wheel R1": 2.8307326239889035,
+   "Blade set R2": 0.3651355823434148,
+   "Wheel R2": 2.406069377176521,
+   "Blade set R3": 0.5972040376936844,
+   "Wheel R3": 1.737139846764145,
+   "Stub 302-413": 0.7144683840221268,
+   "Stub 457-645": 1.2100905963618003,
+   "Stub 645-679": 0.21884617168245324,
+   "Stub 703-735": 0.20597286746583832,
+   "Stub 759-791": 0.20597286746583832,
+   "Stub 815-890": 0.4827489081230586,
+   "Fittings": 7.875876641341757
+  }
+ },
+ "tip_shrouds": {
+  "stage_1": "HAYNES 230 ring",
+  "stage_2": "HAYNES 230 ring",
+  "stage_3": "Inconel 718 ring",
+  "note": "running clearance to be recalculated for the new expansion"
+ },
+ "bolts": {
+  "stretch_bolts": "2 x M16, Inconel 718 bar, preload 745 MPa, 72 percent of yield; solid film lubricant in the titanium thread, no silver or cadmium plating on titanium",
+  "drum_flange": "12 x M5, Inconel 718, preload 599 MPa, 58 percent of yield, silver-plated nuts",
+  "split_line": "14 x M4, Waspaloy",
+  "turbine_flange": "24 x M4, Waspaloy",
+  "exhaust_flange": "24 x M4, Waspaloy, small 12-point flange head at most 7.4 mm diameter and no washer, because the room between duct and flange edge is 7.6 mm",
+  "burner_flange": "30 x M5, A-286",
+  "inner_case_screws": "12 x M4, A-286",
+  "inlet_flange": "24 x M5, A-286",
+  "cage": "20 x M4, A-286",
+  "alternator_cover": "16 x M5, A-286",
+  "cone_front": "16 x M5, A-286",
+  "cone_core_end": "15 x M5 fitted shank screws, A-286 cold worked, at least 900 MPa yield",
+  "coupling": "8 x M4, A-286"
+ },
+ "checks_r4_1": {
+  "script": "scripts/checks_r4_1.py",
+  "alternator_critical_speeds_of_rated": [
+   0.404,
+   0.666,
+   2.332
+  ],
+  "before": [
+   0.406,
+   0.675,
+   2.246
+  ],
+  "added_shaft_mass_kg": 0.114,
+  "bearing_speed": "45,000 of 53,000 rpm (85 percent) for the FAG HCB7007-C-T-P4S with oil",
+  "oil_heat": "unchanged: the oil budget already used 35 mm bearings for the alternator",
+  "liner_metal_C": {
+   "outer_plain": [
+    992,
+    1070
+   ],
+   "outer_film_0_4_and_coating": [
+    925,
+    982
+   ],
+   "inner_plain": [
+    825,
+    852
+   ],
+   "inner_film_0_4_and_coating": [
+    760,
+    768
+   ],
+   "note": "hottest-gas point and sea-level cold day; hand method, primary zone"
+  },
+  "mean_gas_C": {
+   "nozzle_1": [
+    925,
+    1016
+   ],
+   "nozzle_2": [
+    774,
+    864
+   ],
+   "nozzle_3": [
+    660,
+    751
+   ],
+   "exit": [
+    561,
+    653
+   ],
+   "note": "rated, and with the turbine 6 points worse; hot streaks 140 to 160 more at nozzle 1"
+  }
+ },
+ "mass_note": "dry_mass_kg is the early parametric estimate. For the working mass use the bill of materials, turbogen2-bom-r4.1"
+}

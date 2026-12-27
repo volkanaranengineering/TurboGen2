@@ -1,0 +1,18 @@
+partdown 3
+part "Stator core, 36 slots" {
+  material "Electrical steel" (density: 7650 kg/m3)
+  color "#6f7f8c"
+  made by stamp then glue
+  param core_od = 147.000 mm "Core outside diameter"
+  param core_id = 90.000 mm "Core bore"
+  // rough: slot shape; the slot count and depth come from the revision 2 geometry
+  sketch core_plan on yz(54.000 mm) { disc = circle(d: core_od) - circle(d: core_id)
+    slots = spin(rect(16.000 mm, 4.266 mm, center: [55.000 mm, 0], corner: 1.000 mm), count: 36)
+    mouths = spin(rect(6.000 mm, 1.500 mm, center: [45.500 mm, 0]), count: 36)
+    outline = disc - slots - mouths }
+  core = extrude(core_plan, 160.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

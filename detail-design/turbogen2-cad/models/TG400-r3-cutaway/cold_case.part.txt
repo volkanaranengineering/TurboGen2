@@ -1,0 +1,24 @@
+partdown 3
+part "Compressor case" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#8f9aa0"
+  made by cast then machine
+  // rough: case over the shroud and diffuser; the thick band is an allowance for impeller blade fragments, not a hub burst, and is not analysed
+  sketch case_plan on xz { outline = polygon([[526.087 mm, 225.991 mm], [531.744 mm, 225.991 mm], [531.744 mm, 262.196 mm], [687.308 mm, 262.196 mm], [687.308 mm, 280.014 mm], [681.651 mm, 280.014 mm], [681.651 mm, 264.459 mm], [661.854 mm, 264.459 mm], [661.854 mm, 269.267 mm], [605.285 mm, 269.267 mm], [605.285 mm, 264.459 mm], [526.087 mm, 264.459 mm]]) }
+  case = revolve(case_plan, axis: x)
+  sketch rib_plan on xy(263.327 mm) { outline = rect(72.126 mm, 4.243 mm, center: [570.636 mm, 0]) }
+  rib = extrude(rib_plan, 7.071 mm)
+  ribs = spin(rib, count: 24, about: x)
+  frame bleed_boss_fr = place(origin: [663.266 mm, -262.761 mm, 0.000 mm], z: [0, -1.000000, 0.000000], x: [1, 0, 0])
+  sketch bleed_boss_plan on bleed_boss_fr { outline = circle(d: 46.669 mm) }
+  bleed_boss = extrude(bleed_boss_plan, 11.597 mm)
+  frame bleed_hole_fr = place(origin: [663.266 mm, -254.558 mm, 0.000 mm], z: [0, -1.000000, 0.000000], x: [1, 0, 0])
+  sketch bleed_hole_plan on bleed_hole_fr { outline = circle(d: 25.456 mm) }
+  bleed_hole = cut(bleed_hole_plan, depth: 28.284 mm, from: -28.284 mm)
+  // Welded boss so the bleed hole does not weaken the thick band
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

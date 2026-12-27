@@ -1,0 +1,15 @@
+partdown 3
+part "Stage 1 tip shroud" {
+  material "HAYNES 230" (density: 8970 kg/m3)
+  color "#95806a"
+  made by turn then grind
+  param tip_shroud_id = 192.530 mm "Shroud inside diameter"
+  // Shroud ring at the cold build clearance
+  sketch shroud_plan on xz { outline = polygon([[677.600 mm, tip_shroud_id / 2], [704.400 mm, tip_shroud_id / 2], [704.400 mm, 99.265 mm], [700.000 mm, 99.265 mm], [700.000 mm, 115.950 mm], [697.000 mm, 115.950 mm], [697.000 mm, 99.265 mm], [685.000 mm, 99.265 mm], [685.000 mm, 115.950 mm], [682.000 mm, 115.950 mm], [682.000 mm, 99.265 mm], [677.600 mm, 99.265 mm]]) }
+  shroud = revolve(shroud_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Tunnel shaft" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#8296a8"
+  made by turn then grind
+  param tunnel_od = 84.853 mm "Tunnel outside diameter"
+  param tunnel_id = 65.054 mm "Tunnel bore"
+  // Stiff hollow shaft from impeller to turbine
+  sketch tunnel_plan on xz { outline = polygon([[692.967 mm, tunnel_id / 2], [920.655 mm, tunnel_id / 2], [920.655 mm, 69.297 mm], [912.170 mm, 69.297 mm], [912.170 mm, 44.548 mm], [910.049 mm, tunnel_od / 2], [692.967 mm, tunnel_od / 2]]) }
+  tunnel = revolve(tunnel_plan, axis: x)
+  // Seat for the aft stretch bolt
+  sketch bolt_web_plan on xz { outline = polygon([[758.020 mm, 12.021 mm], [777.819 mm, 12.021 mm], [777.819 mm, 33.234 mm], [758.020 mm, 33.234 mm]]) }
+  bolt_web = revolve(bolt_web_plan, axis: x)
+  // Holes for the drum bolts
+  sketch flange_holes_plan on yz(910.756 mm) { outline = spin(circle(d: 7.354 mm, center: [57.983 mm, 0]), count: 12) }
+  flange_holes = cut(flange_holes_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Low solidity diffuser vanes" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#cbbf9c"
+  made by machine
+  sketch vane_plan on yz(438.500 mm) { outline = spin(polygon([[119.891 mm, 0.270 mm], [122.276 mm, 11.917 mm], [123.855 mm, 22.749 mm], [124.854 mm, 32.854 mm], [125.440 mm, 42.315 mm], [125.738 mm, 51.211 mm], [125.843 mm, 59.609 mm], [125.827 mm, 67.568 mm], [125.746 mm, 75.139 mm], [126.444 mm, 75.198 mm], [127.457 mm, 67.667 mm], [128.191 mm, 59.687 mm], [128.586 mm, 51.214 mm], [128.568 mm, 42.201 mm], [128.039 mm, 32.596 mm], [126.872 mm, 22.349 mm], [124.901 mm, 11.408 mm], [121.909 mm, -0.270 mm]]), count: 19) }
+  vanes = extrude(vane_plan, 12.100 mm)
+  // rough: vane camber and thickness; the count, radii and angles come from revision 2
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

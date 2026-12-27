@@ -1,0 +1,47 @@
+partdown 3
+part "Engine controller, two channels" {
+  material "6061-T6"
+  color "#6b7f73"
+  made by cast then machine
+  sketch body_plan on xy(-115.000 mm) { outline = rect(175.000 mm, 60.000 mm, center: [121.500 mm, 203.000 mm], corner: 6.000 mm) }
+  body = extrude(body_plan, 230.000 mm)
+  sketch fin0_plan on xy(-107.000 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin0 = extrude(fin0_plan, 2.500 mm)
+  sketch fin1_plan on xy(-90.692 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin1 = extrude(fin1_plan, 2.500 mm)
+  sketch fin2_plan on xy(-74.385 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin2 = extrude(fin2_plan, 2.500 mm)
+  sketch fin3_plan on xy(-58.077 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin3 = extrude(fin3_plan, 2.500 mm)
+  sketch fin4_plan on xy(-41.769 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin4 = extrude(fin4_plan, 2.500 mm)
+  sketch fin5_plan on xy(-25.462 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin5 = extrude(fin5_plan, 2.500 mm)
+  sketch fin6_plan on xy(-9.154 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin6 = extrude(fin6_plan, 2.500 mm)
+  sketch fin7_plan on xy(7.154 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin7 = extrude(fin7_plan, 2.500 mm)
+  sketch fin8_plan on xy(23.462 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin8 = extrude(fin8_plan, 2.500 mm)
+  sketch fin9_plan on xy(39.769 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin9 = extrude(fin9_plan, 2.500 mm)
+  sketch fin10_plan on xy(56.077 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin10 = extrude(fin10_plan, 2.500 mm)
+  sketch fin11_plan on xy(72.385 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin11 = extrude(fin11_plan, 2.500 mm)
+  sketch fin12_plan on xy(88.692 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin12 = extrude(fin12_plan, 2.500 mm)
+  sketch fin13_plan on xy(105.000 mm) { outline = rect(163.000 mm, 7.500 mm, center: [121.500 mm, 236.250 mm]) }
+  fin13 = extrude(fin13_plan, 2.500 mm)
+  sketch connector0_plan on yz(208.000 mm) { outline = circle(d: 20.000 mm, center: [203.000 mm, 82.000 mm]) }
+  connector0 = extrude(connector0_plan, 13.000 mm)
+  sketch connector1_plan on yz(208.000 mm) { outline = circle(d: 20.000 mm, center: [203.000 mm, 52.000 mm]) }
+  connector1 = extrude(connector1_plan, 13.000 mm)
+  sketch connector2_plan on yz(208.000 mm) { outline = circle(d: 20.000 mm, center: [203.000 mm, -34.000 mm]) }
+  connector2 = extrude(connector2_plan, 13.000 mm)
+  sketch connector3_plan on yz(208.000 mm) { outline = circle(d: 20.000 mm, center: [218.000 mm, 104.000 mm]) }
+  connector3 = extrude(connector3_plan, 13.000 mm)
+  sketch connector4_plan on yz(22.000 mm) { outline = circle(d: 16.000 mm, center: [203.000 mm, -90.000 mm]) }
+  connector4 = extrude(connector4_plan, 13.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

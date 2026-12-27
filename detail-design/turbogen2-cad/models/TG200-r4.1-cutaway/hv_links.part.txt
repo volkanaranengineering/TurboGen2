@@ -1,0 +1,11 @@
+partdown 3
+part "High voltage links from rectifier to contactor box" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#d97a2b"
+  bought
+  sketch link0_plan on yz(260.050 mm) { outline = circle(d: 24.000 mm, center: [80.000 mm, 250.000 mm]) }
+  link0 = extrude(link0_plan, 25.900 mm)
+  sketch link1_plan on yz(260.050 mm) { outline = circle(d: 24.000 mm, center: [126.000 mm, 250.000 mm]) }
+  link1 = extrude(link1_plan, 25.900 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

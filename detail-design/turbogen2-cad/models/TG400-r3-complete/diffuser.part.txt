@@ -1,0 +1,16 @@
+partdown 3
+part "Diffuser back wall" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#b3ae9f"
+  made by machine
+  // Back wall that ends at the impeller seal, so the shaft and flange pass through
+  sketch wall_plan on xz { outline = polygon([[637.246 mm, 154.338 mm], [637.246 mm, 237.154 mm], [639.226 mm, 242.245 mm], [644.317 mm, 244.225 mm], [681.651 mm, 244.225 mm], [681.651 mm, 240.690 mm], [648.560 mm, 240.690 mm], [643.752 mm, 237.154 mm], [642.196 mm, 230.083 mm], [642.196 mm, 165.369 mm], [647.003 mm, 147.078 mm], [660.438 mm, 147.078 mm], [660.438 mm, 124.451 mm], [652.660 mm, 121.622 mm], [655.488 mm, 101.823 mm], [660.438 mm, 101.823 mm], [660.438 mm, 85.207 mm], [651.952 mm, 85.207 mm], [651.952 mm, 88.388 mm], [648.275 mm, 109.319 mm], [644.457 mm, 142.128 mm], [643.750 mm, 154.338 mm]]) }
+  wall = revolve(wall_plan, axis: x)
+  // Labyrinth grooves
+  sketch seal_grooves_plan on xz { outline = rect(1.414 mm, 3.394 mm, center: [653.932 mm, 85.207 mm]) + rect(1.414 mm, 3.394 mm, center: [656.478 mm, 85.207 mm]) }
+  seal_grooves = cut(seal_grooves_plan, axis: x)
+  // Counterbores for the inner case screws, fitted from the front
+  sketch screw_seats_plan on yz(656.195 mm) { outline = spin(circle(d: 10.465 mm, center: [95.459 mm, 0]), count: 12) }
+  screw_seats = cut(screw_seats_plan, depth: 12.728 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

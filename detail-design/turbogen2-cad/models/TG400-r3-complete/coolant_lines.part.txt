@@ -1,0 +1,22 @@
+partdown 3
+part "Coolant lines" {
+  material "6061-T6"
+  color "#4f8fb5"
+  made by bend then weld
+  coolant_radiator_to_pump = tube(along: [[84.899 mm, -229.100 mm, -625.099 mm], [84.899 mm, -229.100 mm, -282.800 mm], [84.899 mm, -219.059 mm, -268.625 mm]], d: 31.099 mm, bend: 49.758 mm)
+  coolant_pump_to_rectifier = tube(along: [[172.988 mm, -234.232 mm, -137.644 mm], [195.200 mm, -258.800 mm, -120.200 mm], [195.200 mm, -258.800 mm, 322.400 mm], [195.200 mm, -217.800 mm, 322.400 mm]], d: 31.099 mm, bend: 39.359 mm)
+  coolant_rectifier_to_converter = tube(along: [[195.200 mm, 158.400 mm, 322.400 mm], [161.201 mm, 158.400 mm, 322.400 mm], [161.201 mm, 158.400 mm, 381.799 mm], [161.201 mm, 127.300 mm, 381.799 mm]], d: 31.099 mm, bend: 28.512 mm)
+  coolant_converter_to_brake = tube(along: [[42.400 mm, 127.300 mm, 381.799 mm], [42.400 mm, 161.201 mm, 381.799 mm], [42.400 mm, 161.201 mm, 289.900 mm], [42.400 mm, 127.300 mm, 289.900 mm]], d: 31.099 mm, bend: 32.544 mm)
+  coolant_brake_to_alternator = tube(along: [[87.700 mm, -116.513 mm, 243.165 mm], [87.700 mm, -149.900 mm, 206.501 mm], [87.681 mm, -142.144 mm, 195.645 mm]], d: 31.099 mm, bend: 15.855 mm)
+  coolant_alternator_to_cooler = tube(along: [[318.198 mm, 229.994 mm, -74.730 mm], [318.199 mm, 268.701 mm, -87.700 mm], [318.199 mm, 268.701 mm, -212.100 mm], [318.199 mm, 147.099 mm, -304.100 mm], [318.199 mm, 147.099 mm, -438.401 mm], [335.180 mm, 131.800 mm, -438.401 mm]], d: 31.099 mm, bend: 21.942 mm)
+  coolant_cooler_to_radiator = tube(along: [[629.300 mm, 117.400 mm, -445.500 mm], [661.900 mm, 117.400 mm, -445.500 mm], [661.900 mm, 117.400 mm, -554.400 mm], [661.900 mm, 229.100 mm, -554.400 mm], [84.899 mm, 229.100 mm, -554.400 mm], [84.899 mm, 229.100 mm, -625.099 mm]], d: 31.099 mm, bend: 31.296 mm)
+  coolant_fill = tube(along: [[282.800 mm, -285.699 mm, -125.900 mm], [282.800 mm, -285.699 mm, -149.900 mm], [141.400 mm, -285.699 mm, -176.799 mm], [141.400 mm, -262.918 mm, -188.742 mm]], d: 16.999 mm, bend: 26.937 mm)
+  // Flattened to 14 wide where the pipes pass through the inlet plates
+  frame flat126_fr = place(origin: [87.681 mm, -74.854 mm, 103.028 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch flat126_plan on flat126_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 19.799 mm) }
+  flat126 = extrude(flat126_plan, 117.380 mm)
+  frame flat342_fr = place(origin: [318.198 mm, 121.117 mm, -39.353 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch flat342_plan on flat342_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 19.799 mm) }
+  flat342 = extrude(flat342_plan, 117.380 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

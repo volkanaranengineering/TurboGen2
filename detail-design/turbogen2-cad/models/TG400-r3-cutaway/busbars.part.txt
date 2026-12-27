@@ -1,0 +1,14 @@
+partdown 3
+part "Phase busbars" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#c9753d"
+  made by bend
+  // Three bars, one behind another, inside the inlet plate at clock 54
+  sketch phase0_plan on yz(248.902 mm) { outline = polygon([[72.774 mm, 104.977 mm], [77.350 mm, 101.652 mm], [141.563 mm, 190.032 mm], [141.563 mm, 313.885 mm], [135.906 mm, 313.885 mm], [135.906 mm, 191.870 mm]]) }
+  phase0 = extrude(phase0_plan, 22.627 mm)
+  sketch phase1_plan on yz(282.843 mm) { outline = polygon([[72.774 mm, 104.977 mm], [77.350 mm, 101.652 mm], [141.563 mm, 190.032 mm], [141.563 mm, 313.885 mm], [135.906 mm, 313.885 mm], [135.906 mm, 191.870 mm]]) }
+  phase1 = extrude(phase1_plan, 22.627 mm)
+  sketch phase2_plan on yz(316.784 mm) { outline = polygon([[72.774 mm, 104.977 mm], [77.350 mm, 101.652 mm], [141.563 mm, 190.032 mm], [141.563 mm, 313.885 mm], [135.906 mm, 313.885 mm], [135.906 mm, 191.870 mm]]) }
+  phase2 = extrude(phase2_plan, 22.627 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

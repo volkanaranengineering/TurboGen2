@@ -1,0 +1,11 @@
+partdown 3
+part "Squirrel cage bolts" {
+  material "A-286" (density: 7940 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch front_heads_plan on yz(323.000 mm) { outline = repeat(ngon(6, across: 6.600 mm), at: [[42.000 mm, 0], [33.979 mm, 24.687 mm], [12.979 mm, 39.944 mm], [-33.979 mm, -24.687 mm], [-12.979 mm, -39.944 mm], [12.979 mm, -39.944 mm], [33.979 mm, -24.687 mm]]) }
+  front_heads = extrude(front_heads_plan, 1.800 mm, down: true)
+  sketch aft_heads_plan on yz(890.000 mm) { outline = repeat(ngon(6, across: 6.600 mm), at: [[42.000 mm, 0], [33.979 mm, 24.687 mm], [12.979 mm, 39.944 mm], [-33.979 mm, -24.687 mm], [-12.979 mm, -39.944 mm], [12.979 mm, -39.944 mm], [33.979 mm, -24.687 mm]]) }
+  aft_heads = extrude(aft_heads_plan, 2.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

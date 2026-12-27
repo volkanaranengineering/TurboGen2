@@ -1,0 +1,21 @@
+partdown 3
+part "Fuel filter" {
+  material "6061-T6"
+  color "#d6c77c"
+  made by cast then machine
+  sketch bowl_plan on yz(359.000 mm) { outline = circle(d: 50.400 mm, center: [185.000 mm, -262.000 mm]) }
+  bowl = extrude(bowl_plan, 60.800 mm)
+  sketch head_plan on yz(418.000 mm) { outline = circle(d: 56.000 mm, center: [185.000 mm, -262.000 mm]) }
+  head = extrude(head_plan, 27.000 mm)
+  sketch nut_plan on yz(355.000 mm) { outline = ngon(6, across: 25.200 mm, center: [185.000 mm, -262.000 mm]) }
+  nut = extrude(nut_plan, 5.000 mm)
+  sketch blockage_switch_plan on xy(-237.000 mm) { outline = circle(d: 11.000 mm, center: [431.500 mm, 185.000 mm]) }
+  blockage_switch = extrude(blockage_switch_plan, 12.000 mm)
+  frame port0_fr = place(origin: [444.950 mm, 185.000 mm, -262.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 17.400 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [355.050 mm, 185.000 mm, -262.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 17.400 mm) }
+  port1 = extrude(port1_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

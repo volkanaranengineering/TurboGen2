@@ -1,0 +1,60 @@
+partdown 3
+part "Oil pump pack" {
+  material "6061-T6"
+  color "#7d8f5e"
+  made by cast then machine
+  sketch stack_plan on yz(245.000 mm) { outline = circle(d: 74.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  stack = extrude(stack_plan, 138.000 mm)
+  sketch section0_plan on yz(245.000 mm) { outline = circle(d: 80.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  section0 = extrude(section0_plan, 8.000 mm)
+  sketch section1_plan on yz(271.000 mm) { outline = circle(d: 80.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  section1 = extrude(section1_plan, 8.000 mm)
+  sketch section2_plan on yz(297.000 mm) { outline = circle(d: 80.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  section2 = extrude(section2_plan, 8.000 mm)
+  sketch section3_plan on yz(323.000 mm) { outline = circle(d: 80.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  section3 = extrude(section3_plan, 8.000 mm)
+  sketch section4_plan on yz(349.000 mm) { outline = circle(d: 80.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  section4 = extrude(section4_plan, 8.000 mm)
+  sketch section5_plan on yz(375.000 mm) { outline = circle(d: 80.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  section5 = extrude(section5_plan, 8.000 mm)
+  sketch motor_plan on yz(382.000 mm) { outline = circle(d: 68.400 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor = extrude(motor_plan, 67.000 mm)
+  sketch motor_fin1_plan on yz(389.375 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin1 = extrude(motor_fin1_plan, 2.000 mm)
+  sketch motor_fin2_plan on yz(397.750 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin2 = extrude(motor_fin2_plan, 2.000 mm)
+  sketch motor_fin3_plan on yz(406.125 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin3 = extrude(motor_fin3_plan, 2.000 mm)
+  sketch motor_fin4_plan on yz(414.500 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin4 = extrude(motor_fin4_plan, 2.000 mm)
+  sketch motor_fin5_plan on yz(422.875 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin5 = extrude(motor_fin5_plan, 2.000 mm)
+  sketch motor_fin6_plan on yz(431.250 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin6 = extrude(motor_fin6_plan, 2.000 mm)
+  sketch motor_fin7_plan on yz(439.625 mm) { outline = circle(d: 76.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  motor_fin7 = extrude(motor_fin7_plan, 2.000 mm)
+  sketch cap_plan on yz(448.000 mm) { outline = circle(d: 60.000 mm, center: [-65.000 mm, -275.000 mm]) }
+  cap = extrude(cap_plan, 7.000 mm)
+  frame port0_fr = place(origin: [245.050 mm, -65.000 mm, -275.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 20.300 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [262.000 mm, -24.238 mm, -262.000 mm], z: [0.000000, -1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 14.500 mm) }
+  port1 = extrude(port1_plan, 11.833 mm)
+  frame port2_fr = place(origin: [284.000 mm, -104.950 mm, -275.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port2_plan on port2_fr { outline = circle(d: 14.500 mm) }
+  port2 = extrude(port2_plan, 9.000 mm)
+  frame port3_fr = place(origin: [310.000 mm, -104.950 mm, -275.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port3_plan on port3_fr { outline = circle(d: 14.500 mm) }
+  port3 = extrude(port3_plan, 9.000 mm)
+  frame port4_fr = place(origin: [336.000 mm, -104.950 mm, -275.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port4_plan on port4_fr { outline = circle(d: 14.500 mm) }
+  port4 = extrude(port4_plan, 9.000 mm)
+  frame port5_fr = place(origin: [362.000 mm, -104.950 mm, -275.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port5_plan on port5_fr { outline = circle(d: 17.400 mm) }
+  port5 = extrude(port5_plan, 9.000 mm)
+  frame port6_fr = place(origin: [245.050 mm, -40.000 mm, -300.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port6_plan on port6_fr { outline = circle(d: 20.300 mm) }
+  port6 = extrude(port6_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

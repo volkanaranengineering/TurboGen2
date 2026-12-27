@@ -1,0 +1,12 @@
+partdown 3
+part "Liner piston ring seals" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#d0b070"
+  made by turn
+  // Lets the liner grow aft against the first nozzle
+  sketch outer_ring_plan on xz { outline = polygon([[918.673 mm, 135.064 mm], [917.966 mm, 135.064 mm], [914.289 mm, 141.711 mm], [914.289 mm, 144.539 mm], [918.673 mm, 144.539 mm]]) }
+  outer_ring = revolve(outer_ring_plan, axis: x)
+  sketch inner_ring_plan on xz { outline = polygon([[914.430 mm, 104.990 mm], [920.087 mm, 104.990 mm], [920.087 mm, 106.757 mm], [914.430 mm, 106.757 mm]]) }
+  inner_ring = revolve(inner_ring_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

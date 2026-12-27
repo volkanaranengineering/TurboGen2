@@ -1,0 +1,13 @@
+partdown 3
+part "Drum flange bolts" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch heads_plan on yz(912.170 mm) { outline = repeat(ngon(6, across: 11.314 mm), at: [[57.983 mm, 0], [50.215 mm, 28.992 mm], [28.992 mm, 50.215 mm], [0.000 mm, 57.983 mm], [-28.992 mm, 50.215 mm], [-50.215 mm, 28.992 mm], [-57.983 mm, 0.000 mm], [-50.215 mm, -28.992 mm], [-28.992 mm, -50.215 mm], [-0.000 mm, -57.983 mm], [28.992 mm, -50.215 mm], [50.215 mm, -28.992 mm]]) }
+  heads = extrude(heads_plan, 5.657 mm, down: true)
+  sketch shanks_plan on yz(910.756 mm) { outline = repeat(circle(d: 7.071 mm), at: [[57.983 mm, 0], [50.215 mm, 28.992 mm], [28.992 mm, 50.215 mm], [0.000 mm, 57.983 mm], [-28.992 mm, 50.215 mm], [-50.215 mm, 28.992 mm], [-57.983 mm, 0.000 mm], [-50.215 mm, -28.992 mm], [-28.992 mm, -50.215 mm], [-0.000 mm, -57.983 mm], [28.992 mm, -50.215 mm], [50.215 mm, -28.992 mm]]) }
+  shanks = extrude(shanks_plan, 24.041 mm)
+  sketch nuts_plan on yz(929.141 mm) { outline = repeat(ngon(6, across: 11.314 mm), at: [[57.983 mm, 0], [50.215 mm, 28.992 mm], [28.992 mm, 50.215 mm], [0.000 mm, 57.983 mm], [-28.992 mm, 50.215 mm], [-50.215 mm, 28.992 mm], [-57.983 mm, 0.000 mm], [-50.215 mm, -28.992 mm], [-28.992 mm, -50.215 mm], [-0.000 mm, -57.983 mm], [28.992 mm, -50.215 mm], [50.215 mm, -28.992 mm]]) }
+  nuts = extrude(nuts_plan, 4.950 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

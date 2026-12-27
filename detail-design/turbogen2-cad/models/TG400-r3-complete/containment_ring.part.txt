@@ -1,0 +1,10 @@
+partdown 3
+part "Turbine blade ring" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#4d5a66"
+  made by forge then turn
+  // rough: sized by an energy estimate for one blade, not a disc burst; needs impact analysis
+  sketch band_plan on xz { outline = polygon([[954.596 mm, 164.049 mm], [1166.729 mm, 164.049 mm], [1166.729 mm, 176.071 mm], [1087.533 mm, 176.071 mm], [1087.533 mm, 173.948 mm], [1008.337 mm, 173.948 mm], [1008.337 mm, 172.534 mm], [954.596 mm, 172.534 mm]]) }
+  band = revolve(band_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

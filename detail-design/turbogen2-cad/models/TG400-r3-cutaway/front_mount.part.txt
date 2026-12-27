@@ -1,0 +1,29 @@
+partdown 3
+part "Front mount yoke" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#44688a"
+  made by machine
+  sketch yoke_plan on yz(347.897 mm) {
+    ring_o = circle(r: 253.144 mm)
+    arm0 = polygon([[185.701 mm, -155.587 mm], [146.832 mm, -192.698 mm], [255.268 mm, -293.983 mm], [281.863 mm, -268.591 mm]])
+    eye0 = circle(r: 24.042 mm, center: [268.701 mm, -281.428 mm])
+    pocket0 = polygon([[200.666 mm, -189.692 mm], [180.209 mm, -209.224 mm], [234.572 mm, -258.995 mm], [247.869 mm, -246.299 mm]], corner: 4.243 mm)
+    arm1 = polygon([[-185.701 mm, -155.587 mm], [-146.832 mm, -192.698 mm], [-255.268 mm, -293.983 mm], [-281.863 mm, -268.591 mm]])
+    eye1 = circle(r: 24.042 mm, center: [-268.701 mm, -281.428 mm])
+    pocket1 = polygon([[-200.666 mm, -189.692 mm], [-180.209 mm, -209.224 mm], [-234.572 mm, -258.995 mm], [-247.869 mm, -246.299 mm]], corner: 4.243 mm)
+    outline = ring_o + arm0 + arm1 + eye0 + eye1 - pocket0 - pocket1 - circle(r: 235.113 mm) - circle(d: 14.142 mm, center: [268.701 mm, -281.428 mm]) - circle(d: 14.142 mm, center: [-268.701 mm, -281.428 mm])
+  }
+  yoke = extrude(yoke_plan, 16.971 mm)
+  // Ring in two halves, each welded to its half of the inlet shell; joint bolts at the top and bottom not drawn
+  sketch wide_ring_plan on xz { outline = polygon([[345.068 mm, 235.113 mm], [367.696 mm, 235.113 mm], [367.696 mm, 253.144 mm], [345.068 mm, 253.144 mm]]) }
+  wide_ring = revolve(wide_ring_plan, axis: x)
+  sketch fork_plan on yz(352.139 mm) { outline = circle(r: 25.456 mm, center: [268.701 mm, -281.428 mm]) + circle(r: 25.456 mm, center: [-268.701 mm, -281.428 mm]) }
+  lug_relief = cut(fork_plan, depth: 28.284 mm)
+  sketch relief2_plan on yz(360.624 mm) { outline = circle(r: 25.456 mm, center: [268.701 mm, -281.428 mm]) + circle(r: 25.456 mm, center: [-268.701 mm, -281.428 mm]) }
+  lug_relief_b = cut(relief2_plan, depth: 28.284 mm, from: -28.284 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

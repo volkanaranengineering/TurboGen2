@@ -1,0 +1,16 @@
+partdown 3
+part "Bearing housing vent lines" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#a9ad8c"
+  made by bend then weld
+  vent_core_front = tube(along: [[466.700 mm, 219.301 mm, -71.300 mm], [466.700 mm, 236.201 mm, -76.800 mm], [496.400 mm, 233.300 mm, -212.100 mm], [496.400 mm, 206.501 mm, -261.600 mm], [496.400 mm, 206.501 mm, -434.200 mm]], d: 16.999 mm, bend: 22.805 mm)
+  vent_core_aft = tube(along: [[1219.052 mm, 187.224 mm, -60.833 mm], [1219.100 mm, 309.300 mm, -100.600 mm], [1234.600 mm, 206.501 mm, -420.000 mm], [275.800 mm, 206.501 mm, -438.401 mm]], d: 16.999 mm, bend: 27.198 mm)
+  vent_tank = tube(along: [[154.100 mm, 107.100 mm, -332.200 mm], [154.100 mm, 192.301 mm, -332.200 mm], [154.100 mm, 192.301 mm, -353.600 mm]], d: 16.999 mm, bend: 20.544 mm)
+  vent_drain = tube(along: [[154.100 mm, 145.878 mm, -449.700 mm], [154.100 mm, 107.100 mm, -449.700 mm]], d: 11.300 mm)
+  vent_overboard = tube(along: [[91.900 mm, 192.301 mm, -410.099 mm], [42.400 mm, 192.301 mm, -410.099 mm], [42.400 mm, 325.300 mm, -410.099 mm]], d: 19.799 mm, bend: 31.678 mm)
+  // Flattened to 14 x 9 inside the strut
+  frame vent_flat_fr = place(origin: [1219.052 mm, 78.064 mm, -25.364 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_flat_plan on vent_flat_fr { outline = slot(from: [-3.536 mm, 0], to: [3.536 mm, 0], width: 12.728 mm) }
+  vent_flat = extrude(vent_flat_plan, 115.117 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

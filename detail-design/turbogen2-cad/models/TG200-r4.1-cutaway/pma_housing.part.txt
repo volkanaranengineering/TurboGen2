@@ -1,0 +1,34 @@
+partdown 3
+part "Alternator housing with cooling jacket" {
+  material "6061-T6"
+  color "#aab4ba"
+  made by machine
+  param jacket_od = 163.000 mm "Jacket outside diameter"
+  param jacket_id = 147.000 mm "Stator seat"
+  // Jacket with coolant channels around the stator
+  sketch jacket_plan on xz { wall = polygon([[2.500 mm, jacket_id / 2], [265.500 mm, jacket_id / 2], [265.500 mm, 97.000 mm], [259.000 mm, 97.000 mm], [259.000 mm, jacket_od / 2], [9.000 mm, jacket_od / 2], [9.000 mm, 95.000 mm], [2.500 mm, 95.000 mm]])
+    outline = wall - rect(7.000 mm, 4.000 mm, center: [62.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [74.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [86.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [98.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [110.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [122.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [134.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [146.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [158.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [170.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [182.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [194.000 mm, 77.500 mm], corner: 1.000 mm) - rect(7.000 mm, 4.000 mm, center: [206.000 mm, 77.500 mm], corner: 1.000 mm) }
+  jacket = revolve(jacket_plan, axis: x)
+  // Oil ports, all under the bottom inlet plate; drillings to the end bell galleries are not drawn
+  sketch oil_port0_plan on xy(-89.950 mm) { outline = circle(d: 13.000 mm, center: [52.000 mm, 0]) }
+  oil_port0 = extrude(oil_port0_plan, 14.000 mm)
+  sketch oil_port1_plan on xy(-89.950 mm) { outline = circle(d: 13.000 mm, center: [66.000 mm, 0]) }
+  oil_port1 = extrude(oil_port1_plan, 14.000 mm)
+  sketch oil_port2_plan on xy(-89.950 mm) { outline = circle(d: 13.000 mm, center: [222.000 mm, 0]) }
+  oil_port2 = extrude(oil_port2_plan, 14.000 mm)
+  sketch oil_port3_plan on xy(-89.950 mm) { outline = circle(d: 13.000 mm, center: [238.000 mm, 0]) }
+  oil_port3 = extrude(oil_port3_plan, 14.000 mm)
+  frame coolant_port0_fr = place(origin: [62.000 mm, -45.847 mm, 63.103 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch coolant_port0_plan on coolant_port0_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 20.000 mm) }
+  coolant_port0 = extrude(coolant_port0_plan, 11.950 mm)
+  frame coolant_port1_fr = place(origin: [225.000 mm, 74.182 mm, -24.103 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch coolant_port1_plan on coolant_port1_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 20.000 mm) }
+  coolant_port1 = extrude(coolant_port1_plan, 11.950 mm)
+  sketch bore_trim_plan on xz { outline = polygon([[9.100 mm, 0], [258.900 mm, 0], [258.900 mm, 73.500 mm], [9.100 mm, 73.500 mm]]) }
+  bore_trim = cut(bore_trim_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Sliding fire seal plates" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d98f3c"
+  made by cut
+  frame plate_fr0 = place(origin: [843.000 mm, 143.015 mm, -149.790 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  sketch plate0_plan on plate_fr0 { outline = rect(42.000 mm, 65.600 mm, corner: 2.000 mm) - rect(12.200 mm, 32.200 mm) + rect(12.600 mm, 15.600 mm) }
+  plate0 = extrude(plate0_plan, 1.000 mm)
+  frame plate_fr1 = place(origin: [843.000 mm, -143.015 mm, -149.790 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  sketch plate1_plan on plate_fr1 { outline = rect(42.000 mm, 65.600 mm, corner: 2.000 mm) - rect(12.200 mm, 32.200 mm) + rect(12.600 mm, 15.600 mm) }
+  plate1 = extrude(plate1_plan, 1.000 mm)
+  // Fits closely round the mount arm and slides 4 mm with it. In two halves for fitting
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

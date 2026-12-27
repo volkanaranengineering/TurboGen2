@@ -1,0 +1,19 @@
+partdown 3
+part "Rubber mounts of the controller" {
+  material "Silicone rubber" (density: 1200 kg/m3)
+  color "#2f3236"
+  bought
+  frame up0_fr = place(origin: [55.000 mm, 170.050 mm, 59.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch up0_plan on up0_fr { outline = circle(d: 13.800 mm) }
+  up0 = extrude(up0_plan, 2.900 mm)
+  frame low0_fr = place(origin: [55.000 mm, 154.050 mm, -100.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch low0_plan on low0_fr { outline = circle(d: 13.800 mm) }
+  low0 = extrude(low0_plan, 18.900 mm)
+  frame up1_fr = place(origin: [188.000 mm, 170.050 mm, 59.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch up1_plan on up1_fr { outline = circle(d: 13.800 mm) }
+  up1 = extrude(up1_plan, 2.900 mm)
+  frame low1_fr = place(origin: [188.000 mm, 154.050 mm, -100.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch low1_plan on low1_fr { outline = circle(d: 13.800 mm) }
+  low1 = extrude(low1_plan, 18.900 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

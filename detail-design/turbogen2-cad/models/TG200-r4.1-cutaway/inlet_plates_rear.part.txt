@@ -1,0 +1,23 @@
+partdown 3
+part "Inlet service plates, rear part" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#93a7b5"
+  made by form then weld
+  // First-pass size, not for manufacture
+  // Welded to the shell; the bearing struts carry on their shape
+  frame plate_fr = place(origin: [277.000 mm, -0.000 mm, -60.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch plate_plan on plate_fr { outline = polygon([[-33.450 mm, 9.000 mm], [33.900 mm, 9.000 mm], [33.900 mm, -9.000 mm], [-33.450 mm, -9.000 mm]]) - polygon([[-33.450 mm, 8.000 mm], [33.900 mm, 8.000 mm], [33.900 mm, -8.000 mm], [-33.450 mm, -8.000 mm]]) }
+  plate = extrude(plate_plan, 104.950 mm)
+  plates = spin(plate, count: 5, about: x)
+  // Follow the inner wall
+  sketch hub_trim_plan on xz { outline = polygon([[230.000 mm, 0], [315.000 mm, 0], [315.000 mm, 71.554 mm], [312.292 mm, 74.230 mm], [309.521 mm, 77.065 mm], [306.750 mm, 79.950 mm], [303.979 mm, 82.835 mm], [301.208 mm, 85.670 mm], [298.438 mm, 88.407 mm], [295.667 mm, 91.000 mm], [292.896 mm, 93.404 mm], [290.125 mm, 95.577 mm], [287.354 mm, 97.483 mm], [284.583 mm, 99.089 mm], [281.812 mm, 100.368 mm], [279.042 mm, 101.297 mm], [276.271 mm, 101.861 mm], [273.500 mm, 102.050 mm], [230.000 mm, 102.050 mm]]) }
+  hub_trim = cut(hub_trim_plan, axis: x)
+  // Follow the outer wall
+  sketch wall_trim_plan on xz { outline = polygon([[273.100 mm, 190.000 mm], [273.100 mm, 163.600 mm], [273.200 mm, 163.650 mm], [279.567 mm, 163.650 mm], [285.776 mm, 163.650 mm], [291.642 mm, 163.379 mm], [297.178 mm, 162.206 mm], [302.398 mm, 160.739 mm], [307.317 mm, 158.996 mm], [310.900 mm, 157.449 mm], [315.000 mm, 150.000 mm], [315.000 mm, 190.000 mm]]) }
+  wall_trim = cut(wall_trim_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

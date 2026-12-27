@@ -1,0 +1,21 @@
+partdown 3
+part "Oil filter" {
+  material "6061-T6"
+  color "#a8b47c"
+  made by cast then machine
+  sketch bowl_plan on yz(352.107 mm) { outline = circle(d: 76.410 mm, center: [21.200 mm, -370.500 mm]) }
+  bowl = extrude(bowl_plan, 116.527 mm)
+  sketch head_plan on yz(465.240 mm) { outline = circle(d: 84.899 mm, center: [21.200 mm, -370.500 mm]) }
+  head = extrude(head_plan, 50.910 mm)
+  sketch nut_plan on yz(346.450 mm) { outline = ngon(6, across: 38.205 mm, center: [21.200 mm, -370.500 mm]) }
+  nut = extrude(nut_plan, 7.071 mm)
+  sketch blockage_switch_plan on xy(-332.293 mm) { outline = circle(d: 15.556 mm, center: [490.695 mm, 21.200 mm]) }
+  blockage_switch = extrude(blockage_switch_plan, 16.971 mm)
+  frame port0_fr = place(origin: [370.500 mm, -21.130 mm, -370.500 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 20.445 mm) }
+  port0 = extrude(port0_plan, 12.728 mm)
+  frame port1_fr = place(origin: [518.369 mm, 21.862 mm, -370.500 mm], z: [-0.956523, -0.291658, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 20.445 mm) }
+  port1 = extrude(port1_plan, 15.015 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

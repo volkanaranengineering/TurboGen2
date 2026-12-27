@@ -1,0 +1,11 @@
+partdown 3
+part "Ignition exciter 2" {
+  material "6061-T6"
+  color "#a8604a"
+  made by cast then machine
+  sketch body_plan on xy(244.600 mm) { outline = rect(84.000 mm, 69.999 mm, center: [87.700 mm, -216.400 mm], corner: 8.485 mm) }
+  body = extrude(body_plan, 34.001 mm)
+  sketch connector0_plan on yz(28.729 mm) { outline = circle(d: 25.456 mm, center: [-216.400 mm, 261.600 mm]) }
+  connector0 = extrude(connector0_plan, 18.385 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Fuel rail" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c9b458"
+  made by bend then braze
+  // Ring manifold feeding the injectors
+  sketch rail_plan on xz { tube_section = circle(d: 6.600 mm, center: [501.000 mm, 195.700 mm])
+    outline = tube_section }
+  rail = revolve(rail_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

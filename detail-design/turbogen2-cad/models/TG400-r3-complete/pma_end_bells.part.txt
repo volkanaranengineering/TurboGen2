@@ -1,0 +1,19 @@
+partdown 3
+part "Alternator end bells" {
+  material "6061-T6"
+  color "#b7bec2"
+  made by machine
+  // Bearing support, dished clear of the end windings
+  sketch bell0_plan on xz { outline = polygon([[56.569 mm, 43.841 mm], [33.941 mm, 43.841 mm], [33.941 mm, 48.083 mm], [22.979 mm, 48.083 mm], [22.979 mm, 103.600 mm], [30.050 mm, 103.600 mm], [30.050 mm, 52.326 mm], [56.569 mm, 52.326 mm]]) }
+  bell0 = revolve(bell0_plan, axis: x)
+  // Bearing support, dished clear of the end windings
+  sketch bell1_plan on xz { outline = polygon([[322.441 mm, 43.841 mm], [345.068 mm, 43.841 mm], [345.068 mm, 48.083 mm], [351.779 mm, 48.083 mm], [353.193 mm, 103.600 mm], [346.122 mm, 103.600 mm], [346.122 mm, 52.326 mm], [322.441 mm, 52.326 mm]]) }
+  bell1 = revolve(bell1_plan, axis: x)
+  // Lightening holes
+  sketch vents_plan on yz { outline = spin(circle(d: 21.213 mm, center: [77.782 mm, 0]), count: 12) }
+  vents = cut(vents_plan)
+  // Front cover
+  sketch cover_plan on xz { outline = polygon([[3.536 mm, 33.941 mm], [8.485 mm, 33.941 mm], [8.485 mm, 103.600 mm], [3.536 mm, 103.600 mm]]) }
+  cover = revolve(cover_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

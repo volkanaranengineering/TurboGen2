@@ -1,0 +1,26 @@
+partdown 3
+part "Burner dome with swirlers" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#a87350"
+  made by cast then machine
+  // Annular dome plate
+  sketch dome_plan on xz { outline = polygon([[691.550 mm, 140.078 mm], [704.278 mm, 140.078 mm], [704.278 mm, 142.836 mm], [694.379 mm, 142.836 mm], [694.379 mm, 230.517 mm], [704.278 mm, 230.517 mm], [704.278 mm, 233.275 mm], [691.550 mm, 233.275 mm]]) }
+  dome = revolve(dome_plan, axis: x)
+  sketch swirler_plan on yz(687.308 mm) {
+    one = circle(d: 42.426 mm, center: [186.676 mm, 0]) - circle(d: 31.113 mm, center: [186.676 mm, 0])
+    outline = spin(one, count: 16, step: 22.5 deg)
+  }
+  swirler_rings = extrude(swirler_plan, 15.556 mm)
+  sketch swirler_bore_plan on yz { outline = spin(circle(d: 31.113 mm, center: [186.676 mm, 0]), count: 16) }
+  swirler_bores = cut(swirler_bore_plan)
+  sketch swirl_vane_plan on yz(688.722 mm) {
+    star = spin(rect(6.223 mm, 1.556 mm, center: [12.587 mm, 0], turn: 0 deg), count: 10) + (circle(d: 19.799 mm) - circle(d: 15.556 mm))
+    outline = spin(move(star, by: [186.676 mm, 0]), count: 16)
+  }
+  swirl_vanes = extrude(swirl_vane_plan, 12.728 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

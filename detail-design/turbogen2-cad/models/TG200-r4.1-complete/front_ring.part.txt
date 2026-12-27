@@ -1,0 +1,38 @@
+partdown 3
+part "Front accessory ring" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#8f9aa3"
+  made by machine then weld
+  // Welded to the inlet shell; carries the front ends of deck, longerons and oil tank links
+  sketch ring__plan on xz { outline = polygon([[-15.000 mm, 166.250 mm], [-8.000 mm, 166.250 mm], [-8.000 mm, 178.000 mm], [-15.000 mm, 178.000 mm]]) }
+  ring_ = revolve(ring__plan, axis: x)
+  // Lugs at the deck posts, longerons and tank links, each with a threaded insert
+  frame lug0_fr = place(origin: [-11.000 mm, 133.478 mm, 105.279 mm], z: [0, 0.785166, 0.619286], x: [1, 0, 0])
+  sketch lug0_plan on lug0_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug0 = extrude(lug0_plan, 16.000 mm)
+  frame lug1_fr = place(origin: [-11.000 mm, 160.183 mm, 56.933 mm], z: [0, 0.942254, 0.334898], x: [1, 0, 0])
+  sketch lug1_plan on lug1_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug1 = extrude(lug1_plan, 16.000 mm)
+  frame lug2_fr = place(origin: [-11.000 mm, 140.860 mm, -95.176 mm], z: [0, 0.828589, -0.559857], x: [1, 0, 0])
+  sketch lug2_plan on lug2_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug2 = extrude(lug2_plan, 16.000 mm)
+  frame lug3_fr = place(origin: [-11.000 mm, 67.082 mm, -156.205 mm], z: [0, 0.394600, -0.918853], x: [1, 0, 0])
+  sketch lug3_plan on lug3_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug3 = extrude(lug3_plan, 16.000 mm)
+  frame lug4_fr = place(origin: [-11.000 mm, -67.082 mm, -156.205 mm], z: [0, -0.394600, -0.918853], x: [1, 0, 0])
+  sketch lug4_plan on lug4_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug4 = extrude(lug4_plan, 16.000 mm)
+  frame lug5_fr = place(origin: [-11.000 mm, -140.860 mm, -95.176 mm], z: [0, -0.828589, -0.559857], x: [1, 0, 0])
+  sketch lug5_plan on lug5_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug5 = extrude(lug5_plan, 16.000 mm)
+  frame lug6_fr = place(origin: [-11.000 mm, -165.315 mm, 39.637 mm], z: [0, -0.972439, 0.233158], x: [1, 0, 0])
+  sketch lug6_plan on lug6_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug6 = extrude(lug6_plan, 16.000 mm)
+  frame lug7_fr = place(origin: [-11.000 mm, -133.478 mm, 105.279 mm], z: [0, -0.785166, 0.619286], x: [1, 0, 0])
+  sketch lug7_plan on lug7_fr { outline = rect(5.900 mm, 16.000 mm) }
+  lug7 = extrude(lug7_plan, 16.000 mm)
+  frame ice_gap_fr = place(origin: [0, -150.351 mm, 54.723 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch ice_gap_plan on ice_gap_fr { outline = circle(d: 33.000 mm) }
+  ice_gap = cut(ice_gap_plan, depth: 40.000 mm, from: -40.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

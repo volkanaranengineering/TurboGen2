@@ -1,0 +1,25 @@
+partdown 3
+part "Rear pipe clamps" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#55606a"
+  made by cut then weld
+  sketch plate0_plan on yz(808.930 mm) { outline = (slot(from: [178.191 mm, -339.411 mm], to: [178.191 mm, -384.666 mm], width: 31.113 mm) + slot(from: [178.191 mm, -379.009 mm], to: [206.475 mm, -428.115 mm], width: 28.284 mm) + slot(from: [178.191 mm, -339.411 mm], to: [134.804 mm, -256.770 mm], width: 19.799 mm)) - circle(d: 16.263 mm, center: [178.191 mm, -339.411 mm]) - circle(d: 21.920 mm, center: [178.191 mm, -362.039 mm]) - circle(d: 8.627 mm, center: [178.191 mm, -384.666 mm]) - circle(d: 17.536 mm, center: [206.475 mm, -428.115 mm]) }
+  plate0 = extrude(plate0_plan, 5.657 mm)
+  frame foot0_fr = place(origin: [811.759 mm, 131.475 mm, -250.428 mm], z: [0, 0.464834, -0.885398], x: [1, 0, 0])
+  sketch foot0_plan on foot0_fr { outline = rect(25.456 mm, 36.770 mm, corner: 4.243 mm) }
+  foot0 = extrude(foot0_plan, 7.071 mm)
+  sketch plate1_plan on yz(968.736 mm) { outline = (slot(from: [178.191 mm, -339.411 mm], to: [178.191 mm, -384.666 mm], width: 31.113 mm) + slot(from: [178.191 mm, -379.009 mm], to: [206.475 mm, -425.048 mm], width: 28.284 mm) + slot(from: [178.191 mm, -339.411 mm], to: [134.804 mm, -256.770 mm], width: 19.799 mm)) - circle(d: 16.263 mm, center: [178.191 mm, -339.411 mm]) - circle(d: 21.920 mm, center: [178.191 mm, -362.039 mm]) - circle(d: 8.627 mm, center: [178.191 mm, -384.666 mm]) - circle(d: 17.536 mm, center: [206.475 mm, -425.048 mm]) }
+  plate1 = extrude(plate1_plan, 5.657 mm)
+  frame foot1_fr = place(origin: [971.565 mm, 131.475 mm, -250.428 mm], z: [0, 0.464834, -0.885398], x: [1, 0, 0])
+  sketch foot1_plan on foot1_fr { outline = rect(25.456 mm, 36.770 mm, corner: 4.243 mm) }
+  foot1 = extrude(foot1_plan, 7.071 mm)
+  sketch plate2_plan on yz(1131.371 mm) { outline = (slot(from: [178.191 mm, -339.411 mm], to: [178.191 mm, -384.666 mm], width: 31.113 mm) + slot(from: [178.191 mm, -379.009 mm], to: [206.475 mm, -421.927 mm], width: 28.284 mm) + slot(from: [178.191 mm, -339.411 mm], to: [134.804 mm, -256.770 mm], width: 19.799 mm)) - circle(d: 16.263 mm, center: [178.191 mm, -339.411 mm]) - circle(d: 21.920 mm, center: [178.191 mm, -362.039 mm]) - circle(d: 8.627 mm, center: [178.191 mm, -384.666 mm]) - circle(d: 17.536 mm, center: [206.475 mm, -421.927 mm]) }
+  plate2 = extrude(plate2_plan, 5.657 mm)
+  frame foot2_fr = place(origin: [1134.199 mm, 131.475 mm, -250.428 mm], z: [0, 0.464834, -0.885398], x: [1, 0, 0])
+  sketch foot2_plan on foot2_fr { outline = rect(25.456 mm, 36.770 mm, corner: 4.243 mm) }
+  foot2 = extrude(foot2_plan, 7.071 mm)
+  // Feet follow the shroud
+  sketch trim_plan on xz { outline = polygon([[791.960 mm, 0], [1152.584 mm, 0], [1152.584 mm, 285.742 mm], [791.960 mm, 285.742 mm]]) }
+  trim = cut(trim_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

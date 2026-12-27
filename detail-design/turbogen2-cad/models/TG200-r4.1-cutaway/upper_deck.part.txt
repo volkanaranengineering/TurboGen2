@@ -1,0 +1,19 @@
+partdown 3
+part "Upper deck" {
+  material "2219-T87" (density: 2840 kg/m3)
+  color "#8d9aa5"
+  made by cut then rivet
+  // 2219-T87: two box beams and a front sheet under the rectifier; the base plate behind it carries the other boxes
+  sketch beam_left_plan on yz(-24.000 mm) { outline = rect(24.000 mm, 36.000 mm, center: [142.000 mm, 180.000 mm]) - rect(20.800 mm, 32.800 mm, center: [142.000 mm, 180.000 mm]) }
+  beam_left = extrude(beam_left_plan, 494.000 mm)
+  sketch beam_right_plan on yz(-24.000 mm) { outline = rect(24.000 mm, 36.000 mm, center: [-142.000 mm, 180.000 mm]) - rect(20.800 mm, 32.800 mm, center: [-142.000 mm, 180.000 mm]) }
+  beam_right = extrude(beam_right_plan, 286.000 mm)
+  sketch sheet_plan on xy(198.000 mm) { outline = rect(306.000 mm, 320.000 mm, center: [133.000 mm, 0]) - rect(76.000 mm, 21.000 mm, center: [208.000 mm, 98.500 mm], corner: 6.000 mm) - rect(26.000 mm, 26.000 mm, center: [62.000 mm, -112.000 mm], corner: 6.000 mm) - rect(40.000 mm, 180.000 mm, center: [15.000 mm, 0], corner: 6.000 mm) - rect(70.000 mm, 165.000 mm, center: [125.000 mm, -7.500 mm], corner: 6.000 mm) - rect(14.000 mm, 240.000 mm, center: [269.000 mm, 0], corner: 6.000 mm) }
+  sheet = extrude(sheet_plan, 2.000 mm)
+  sketch open_half_plan on xy(190.000 mm) { outline = rect(218.000 mm, 138.000 mm, center: [371.000 mm, -101.000 mm]) }
+  open_half = cut(open_half_plan, depth: 20.000 mm, from: -20.000 mm)
+  // Spacers under the rectifier
+  sketch spacers_plan on xy(199.900 mm) { outline = repeat(circle(d: 12.000 mm), at: [[0, -142.000 mm], [0, 142.000 mm], [80.000 mm, -142.000 mm], [80.000 mm, 142.000 mm], [162.000 mm, -142.000 mm], [162.000 mm, 142.000 mm], [250.000 mm, -142.000 mm], [250.000 mm, 142.000 mm]]) }
+  spacers = extrude(spacers_plan, 4.050 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

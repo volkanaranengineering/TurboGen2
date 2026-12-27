@@ -1,0 +1,14 @@
+partdown 3
+part "Coolant lines" {
+  material "6061-T6"
+  color "#4f8fb5"
+  made by bend then weld
+  coolant_radiator_to_pump = tube(along: [[410.000 mm, -163.095 mm, -438.463 mm], [410.000 mm, -175.000 mm, -400.000 mm], [410.000 mm, -175.000 mm, -215.000 mm], [385.000 mm, -175.000 mm, -215.000 mm]], d: 22.000 mm, bend: 24.000 mm)
+  coolant_alternator_to_cooler = tube(along: [[225.000 mm, 162.631 mm, -52.842 mm], [225.000 mm, 190.000 mm, -62.000 mm], [225.000 mm, 190.000 mm, -150.000 mm], [222.000 mm, 104.000 mm, -215.000 mm], [222.000 mm, 104.000 mm, -310.000 mm], [237.627 mm, 91.770 mm, -310.000 mm]], d: 22.000 mm, bend: 19.050 mm)
+  coolant_cooler_to_radiator = tube(along: [[445.000 mm, 83.000 mm, -315.000 mm], [468.000 mm, 83.000 mm, -315.000 mm], [468.000 mm, 162.000 mm, -392.000 mm], [468.000 mm, 162.000 mm, -442.000 mm]], d: 22.000 mm, bend: 22.080 mm)
+  // Flattened to 14 wide where the pipes pass through the inlet plates
+  frame flat342_fr = place(origin: [225.000 mm, 85.643 mm, -27.827 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch flat342_plan on flat342_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 14.000 mm) }
+  flat342 = extrude(flat342_plan, 83.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

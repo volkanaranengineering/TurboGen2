@@ -1,0 +1,40 @@
+partdown 3
+part "Turbine case" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#b08d6a"
+  made by forge then machine
+  // Case over the three stages
+  sketch case_plan on xz { outline = polygon([[910.754 mm, 180.312 mm], [1172.383 mm, 180.312 mm], [1172.383 mm, 197.990 mm], [1166.726 mm, 197.990 mm], [1166.726 mm, 185.262 mm], [916.410 mm, 185.262 mm], [916.410 mm, 199.404 mm], [910.754 mm, 199.404 mm]]) }
+  case = revolve(case_plan, axis: x)
+  // Stiffening rail
+  sketch rail0_plan on xz { outline = polygon([[954.594 mm, 184.555 mm], [960.251 mm, 184.555 mm], [960.251 mm, 188.798 mm], [954.594 mm, 188.798 mm]]) }
+  rail0 = revolve(rail0_plan, axis: x)
+  // Stiffening rail
+  sketch rail1_plan on xz { outline = polygon([[994.192 mm, 184.555 mm], [999.849 mm, 184.555 mm], [999.849 mm, 188.798 mm], [994.192 mm, 188.798 mm]]) }
+  rail1 = revolve(rail1_plan, axis: x)
+  // Stiffening rail
+  sketch rail2_plan on xz { outline = polygon([[1033.790 mm, 184.555 mm], [1039.447 mm, 184.555 mm], [1039.447 mm, 188.798 mm], [1033.790 mm, 188.798 mm]]) }
+  rail2 = revolve(rail2_plan, axis: x)
+  // Stiffening rail
+  sketch rail3_plan on xz { outline = polygon([[1073.388 mm, 184.555 mm], [1079.045 mm, 184.555 mm], [1079.045 mm, 188.798 mm], [1073.388 mm, 188.798 mm]]) }
+  rail3 = revolve(rail3_plan, axis: x)
+  // Stiffening rail
+  sketch rail4_plan on xz { outline = polygon([[1112.986 mm, 184.555 mm], [1118.643 mm, 184.555 mm], [1118.643 mm, 188.798 mm], [1112.986 mm, 188.798 mm]]) }
+  rail4 = revolve(rail4_plan, axis: x)
+  // Seat for the containment ring
+  sketch ring_seat0_plan on xz { outline = polygon([[960.960 mm, 172.605 mm], [965.203 mm, 172.605 mm], [965.203 mm, 181.019 mm], [960.960 mm, 181.019 mm]]) }
+  ring_seat0 = revolve(ring_seat0_plan, axis: x)
+  // Seat for the containment ring
+  sketch ring_seat1_plan on xz { outline = polygon([[1045.811 mm, 174.019 mm], [1050.054 mm, 174.019 mm], [1050.054 mm, 181.019 mm], [1045.811 mm, 181.019 mm]]) }
+  ring_seat1 = revolve(ring_seat1_plan, axis: x)
+  // Seat for the containment ring
+  sketch ring_seat2_plan on xz { outline = polygon([[1150.465 mm, 176.141 mm], [1154.708 mm, 176.141 mm], [1154.708 mm, 181.019 mm], [1150.465 mm, 181.019 mm]]) }
+  ring_seat2 = revolve(ring_seat2_plan, axis: x)
+  // Flanges at the horizontal split line
+  sketch split_flange_plan on xy(-11.314 mm) { outline = rect(234.759 mm, 21.213 mm, center: [1045.104 mm, 193.747 mm]) + rect(234.759 mm, 21.213 mm, center: [1045.104 mm, -193.747 mm]) }
+  split_flange = extrude(split_flange_plan, 22.627 mm)
+  // Split into two halves at the horizontal line
+  sketch split_line_plan on xy(-0.212 mm) { outline = rect(271.529 mm, 452.548 mm, center: [1040.861 mm, 0]) }
+  split_line = cut(split_line_plan, depth: 0.424 mm, from: -0.424 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

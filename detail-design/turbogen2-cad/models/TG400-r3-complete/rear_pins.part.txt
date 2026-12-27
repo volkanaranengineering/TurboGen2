@@ -1,0 +1,20 @@
+partdown 3
+part "Sliding rear mount pins" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c7ccd0"
+  bought
+  sketch pin0_plan on yz(1172.383 mm) { outline = circle(d: 13.859 mm, center: [268.701 mm, -281.428 mm]) }
+  pin0 = extrude(pin0_plan, 39.598 mm)
+  sketch cheek00_plan on yz(1176.626 mm) { outline = circle(d: 33.941 mm, center: [268.701 mm, -281.428 mm]) }
+  cheek00 = extrude(cheek00_plan, 5.657 mm)
+  sketch cheek01_plan on yz(1202.082 mm) { outline = circle(d: 33.941 mm, center: [268.701 mm, -281.428 mm]) }
+  cheek01 = extrude(cheek01_plan, 5.657 mm)
+  sketch pin1_plan on yz(1172.383 mm) { outline = circle(d: 13.859 mm, center: [-268.701 mm, -281.428 mm]) }
+  pin1 = extrude(pin1_plan, 39.598 mm)
+  sketch cheek10_plan on yz(1176.626 mm) { outline = circle(d: 33.941 mm, center: [-268.701 mm, -281.428 mm]) }
+  cheek10 = extrude(cheek10_plan, 5.657 mm)
+  sketch cheek11_plan on yz(1202.082 mm) { outline = circle(d: 33.941 mm, center: [-268.701 mm, -281.428 mm]) }
+  cheek11 = extrude(cheek11_plan, 5.657 mm)
+  // Cheeks stand for the airframe fitting; the gap beside the lug is the axial travel
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

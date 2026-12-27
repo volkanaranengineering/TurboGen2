@@ -1,12 +1,77 @@
 # TurboGen2 · Gaz türbinli elektrik üretimi
 
-**[İki tasarım tezini tek PDF’de açın · 68 sayfa](TurboGen2_Cilt_I_II.pdf)** · [Türkçe yapısal tasarım tezi](structural/TurboGen2_Structural_Thesis_TR.pdf) · [Türkçe A3 çizimler](structural/TurboGen2_Structural_Drawings_TR.pdf) · [English](README.en.md)
+**Güncel tasarım: TG200 Tasarım Revizyonu 4.1 · 27 Aralık 2026** · [Detay tasarım dosyaları](detail-design/README.md) · [English](README.en.md)
+
+![TG200 Revizyon 4.1, kesit görünüş](detail-design/turbogen2-cad/pictures-r4.1/TG200-R4.1-cutaway-video-still.jpg)
+
+TG200, 200 kW elektrik gücü üreten tek milli bir türbogeneratördür. Santrifüj kompresör, üç kademeli eksenel türbin ve doğrudan tahrikli sürekli mıknatıslı generatör aynı eksendedir. Detay tasarımda çekirdek makineye yakıt, yağ, soğutma, kontrol, yangın koruma ve hava giriş sistemleri eklendi, dış donanımın yerleşimi yenilendi.
+
+> Bu çalışma ilk geçiş düzeyinde bir kavramdır. **Yetkili bir mühendis tarafından denetlenmemiştir ve imalat için kullanılamaz.** Göbek parçalanması muhafaza içinde tutulmaz. Bu yüzden rotor parçaları kritik parça sayılır.
+
+## TG200 Revizyon 4.1
+
+| Tasarım verisi | Değer |
+|---|---:|
+| DA çıkış gücü ve gerilimi | 200 kW · 400 V |
+| Anma devri | 45 000 dev/dak |
+| Yakıt debisi, deniz seviyesi ISA | 102,6 kg/h |
+| Yakıt debisi, 20 000 ft ISA +20 °C | 76,9 kg/h |
+| Kuru kütle, parça listesinden | 176,5 kg |
+| Kuru kütle, tasarım bütçesi | 170,8 kg |
+| Uçağa bağlı radyatör ve fanlar | 12,3 kg |
+| Sensör sayısı | 77 |
+
+Yakıt debileri yeni motor içindir ve buzlanma önleme kapalıyken hesaplanmıştır. Türbin verimi 6 puan düşük olursa deniz seviyesindeki değer 114,3 kg/h olur. Parça listesindeki kütle bütçeden 5,7 kg fazladır. Listedeki 212 satırın 12’sinde henüz kütle yoktur.
+
+**Revizyon 4.1 ile değişenler**
+
+- Yanma odası gömlekleri HAYNES 230 (ısıl bariyer kaplamalı), kubbe HASTELLOY X.
+- Üç lüle halkası da kanatlarıyla tek parça dökülen MAR-M 247 yarım halkalar. Birinci ve ikinci kademe kanat ucu halkaları HAYNES 230.
+- Generatör yatakları 35 × 62 × 14 mm, çekirdek yataklarıyla aynı parça.
+- Cıvatalar göreve göre Inconel 718, Waspaloy veya A-286.
+- Revizyon 4’ün dış yerleşimi korunur: elektronik üst güvertede, akışkan donanımı alt çerçevededir.
+
+### Dosyalar
+
+| Konu | Dosyalar |
+|---|---|
+| Çekirdek makine | [Geometri ve malzeme verisi](detail-design/turbogen2-design-r4.1-core/TG200-core-r4.1.json) · [Değişiklikler](detail-design/turbogen2-design-r4.1-core/changes-r4.1.json) · [Açıklama](detail-design/turbogen2-design-r4.1-core/README.md) |
+| Sistemler ve dış yerleşim | [Sistem verisi](detail-design/turbogen2-design-r4-externals/TG200-systems-r4.json) · [Bileşen listesi](detail-design/turbogen2-design-r4-externals/parts-r4.csv) · [Açıklama](detail-design/turbogen2-design-r4-externals/README.md) |
+| Malzeme listesi (BOM) | [Excel çalışma kitabı](detail-design/turbogen2-bom-r4.1/TG200-BOM-R4.1.xlsx): 212 satır, malzemeler, aday tedarikçiler, açık noktalar |
+| 3B model | [Model kaynağı ve betikler](detail-design/turbogen2-cad/README.md) |
+| Videolar | [Tanıtım turu, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [İmalat ve montaj, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
+| Tasarım incelemesi | [Bulgular ve açık noktalar](detail-design/turbogen2-review-r3/findings.md) |
+| Çevrim çözücüsü | [Python paketi](detail-design/turbogen2-solver/README.md), arşivdeki MATLAB sonuçlarıyla karşılaştırılmıştır |
+
+![TG200 Revizyon 4.1, dört görünüş](detail-design/turbogen2-cad/pictures-r4.1/TG200-R4.1-complete-four-views.png)
+
+### Başlıca açık noktalar
+
+- Dış gömlek HAYNES 230 ile de film soğutma ister. Soğutma delikleri henüz tasarlanmadı.
+- 13 bar basınç veren uygun kütlede yakıt pompası ile 28 V soğutma sıvısı pompası için hazır ürün bulunamadı.
+- Dış taşıyıcı yapı, borular ve güverte için yalnızca el hesabı vardır. Sonlu eleman ve titreşim analizi yapılmadı.
+- Lüle dökümlerinin ısıl gerilmesi ve yeni malzemelerle türbin kanat ucu boşlukları hesaplanmadı.
+- Tedarikçiler açık kaynaklardan bulunmuş adaylardır, hiçbiriyle görüşülmedi.
+
+İncelemeyi, tasarımı yapandan bağımsız çalışan ayrı bir yapay zekâ incelemecisi yaptı. Bulguların “kapalı” olması yalnızca bu kavram aşaması için geçerlidir.
+
+### TG400’ün durumu
+
+TG400 (400 kW · 800 V) [Revizyon 3](detail-design/turbogen2-design-r3-core/README.md) düzeyindedir. Yeni dış yerleşim ve malzeme değişiklikleri ona uygulanmadı. Tasarım kuru kütlesi 390,2 kg, deniz seviyesi ISA yakıt debisi 204,6 kg/h’tir. [Sistem verisi](detail-design/turbogen2-design-r3-systems/TG400-systems-r3.json)
+
+---
+
+# Ön tasarım çalışmaları
+
+Bu bölümden sonrası detay tasarımın dayandığı önceki tezleri ve modelleri anlatır. Buradaki kütle, ölçü ve malzeme değerlerinin TG200 için güncel karşılığı yukarıdadır.
+
+**[İki tasarım tezini tek PDF’de açın · 68 sayfa](TurboGen2_Cilt_I_II.pdf)** · [Türkçe yapısal tasarım tezi](structural/TurboGen2_Structural_Thesis_TR.pdf) · [Türkçe A3 çizimler](structural/TurboGen2_Structural_Drawings_TR.pdf)
 
 Bir türbogeneratör 200 kW elektrik üretirken türbini neden yaklaşık 444 kW üretir? TG200 için 20 000 ft irtifada ve ISA +20 °C koşulunda kompresör tek başına yaklaşık 225 kW çeker. Bu güç dengesi hem yakıt tüketimini hem de milin iletmesi gereken momenti belirler.
 
-TurboGen2, aynı tasarım yaklaşımını iki güç sınıfında inceler. Her iki ünitede titanyum alaşımlı santrifüj kompresör çarkı, soğutmalı üç kademeli eksenel Inconel türbin ve doğrudan tahrikli sürekli mıknatıslı senkron generatör (PMA) bulunur. Aktif doğrultucu, generatör çıkışını doğru akım (DA) barasına bağlar.
+Ön tasarım, aynı yaklaşımı iki güç sınıfında inceler. Her iki ünitede titanyum alaşımlı santrifüj kompresör çarkı, soğutmalı üç kademeli eksenel Inconel türbin ve doğrudan tahrikli sürekli mıknatıslı senkron generatör (PMA) bulunur. Aktif doğrultucu, generatör çıkışını doğru akım (DA) barasına bağlar.
 
-| Tasarım verisi | TG200 | TG400 |
+| Ön tasarım verisi | TG200 | TG400 |
 |---|---:|---:|
 | DA çıkış gücü ve gerilimi | 200 kW · 400 V | 400 kW · 800 V |
 | Anma devri | 45 000 dev/dak | 31 820 dev/dak |

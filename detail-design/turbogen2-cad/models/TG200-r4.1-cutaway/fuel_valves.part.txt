@@ -1,0 +1,30 @@
+partdown 3
+part "Shut-off and staging block" {
+  material "6061-T6"
+  color "#c9b458"
+  made by cast then machine
+  sketch body_plan on xy(-363.500 mm) { outline = rect(84.000 mm, 30.000 mm, center: [372.000 mm, 200.000 mm], corner: 4.000 mm) }
+  body = extrude(body_plan, 42.000 mm)
+  sketch solenoid0_plan on xy(-322.500 mm) { outline = circle(d: 23.000 mm, center: [345.000 mm, 200.000 mm]) }
+  solenoid0 = extrude(solenoid0_plan, 23.000 mm)
+  sketch nut0_plan on xy(-300.500 mm) { outline = ngon(6, across: 10.000 mm, center: [345.000 mm, 200.000 mm]) }
+  nut0 = extrude(nut0_plan, 4.000 mm)
+  sketch solenoid1_plan on xy(-322.500 mm) { outline = circle(d: 23.000 mm, center: [372.000 mm, 200.000 mm]) }
+  solenoid1 = extrude(solenoid1_plan, 23.000 mm)
+  sketch nut1_plan on xy(-300.500 mm) { outline = ngon(6, across: 10.000 mm, center: [372.000 mm, 200.000 mm]) }
+  nut1 = extrude(nut1_plan, 4.000 mm)
+  sketch solenoid2_plan on xy(-322.500 mm) { outline = circle(d: 23.000 mm, center: [399.000 mm, 200.000 mm]) }
+  solenoid2 = extrude(solenoid2_plan, 23.000 mm)
+  sketch nut2_plan on xy(-300.500 mm) { outline = ngon(6, across: 10.000 mm, center: [399.000 mm, 200.000 mm]) }
+  nut2 = extrude(nut2_plan, 4.000 mm)
+  frame port0_fr = place(origin: [330.050 mm, 200.000 mm, -330.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 11.600 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [413.950 mm, 200.000 mm, -318.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 11.600 mm) }
+  port1 = extrude(port1_plan, 9.000 mm)
+  frame port2_fr = place(origin: [413.950 mm, 200.000 mm, -343.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port2_plan on port2_fr { outline = circle(d: 8.700 mm) }
+  port2 = extrude(port2_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

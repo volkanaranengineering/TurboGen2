@@ -1,0 +1,19 @@
+partdown 3
+part "End bell oil galleries" {
+  material "6061-T6"
+  color "#8fa04a"
+  made by machine
+  // Flat oil passage from the housing to the bearing
+  sketch gallery00_plan on yz(8.556 mm) { outline = rect(14.142 mm, 50.912 mm, center: [16.971 mm, -74.953 mm], corner: 2.828 mm) }
+  gallery00 = extrude(gallery00_plan, 6.223 mm)
+  // Flat oil passage from the housing to the bearing
+  sketch gallery01_plan on yz(8.556 mm) { outline = rect(22.627 mm, 50.912 mm, center: [-16.971 mm, -74.953 mm], corner: 2.828 mm) }
+  gallery01 = extrude(gallery01_plan, 6.223 mm)
+  // Flat oil passage from the housing to the bearing
+  sketch gallery10_plan on yz(361.402 mm) { outline = rect(14.142 mm, 50.912 mm, center: [16.971 mm, -74.953 mm], corner: 2.828 mm) }
+  gallery10 = extrude(gallery10_plan, 7.071 mm)
+  // Flat oil passage from the housing to the bearing
+  sketch gallery11_plan on yz(361.402 mm) { outline = rect(22.627 mm, 50.912 mm, center: [-16.971 mm, -74.953 mm], corner: 2.828 mm) }
+  gallery11 = extrude(gallery11_plan, 7.071 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

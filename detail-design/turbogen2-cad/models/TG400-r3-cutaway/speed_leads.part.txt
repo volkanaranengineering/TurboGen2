@@ -1,0 +1,11 @@
+partdown 3
+part "Front speed probe leads" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#2f78c4"
+  bought
+  // Each lead runs forward under the hub fairing, round to an inlet plate, and out through that plate
+  lead0 = tube(along: [[443.215 mm, 91.952 mm, 0], [443.215 mm, 98.429 mm, 0], [424.264 mm, 111.723 mm, 0], [424.264 mm, 111.570 mm, -5.847 mm], [424.264 mm, 111.111 mm, -11.678 mm], [424.264 mm, 110.347 mm, -17.477 mm], [424.264 mm, 109.281 mm, -23.228 mm], [424.264 mm, 107.916 mm, -28.916 mm], [424.264 mm, 106.255 mm, -34.524 mm], [424.264 mm, 258.239 mm, -83.907 mm]], d: 2.828 mm, bend: 2.263 mm)
+  lead1 = tube(along: [[443.215 mm, 45.976 mm, -79.633 mm], [443.215 mm, 49.215 mm, -85.242 mm], [412.950 mm, 59.397 mm, -102.879 mm], [412.950 mm, 71.492 mm, -94.873 mm], [412.950 mm, 82.521 mm, -85.453 mm], [412.950 mm, 92.320 mm, -74.759 mm], [412.950 mm, 100.743 mm, -62.951 mm], [412.950 mm, 107.664 mm, -50.204 mm], [412.950 mm, 112.980 mm, -36.709 mm], [412.950 mm, 258.239 mm, -83.907 mm]], d: 2.828 mm, bend: 2.263 mm)
+  lead2 = tube(along: [[443.215 mm, -45.976 mm, -79.633 mm], [443.215 mm, -49.215 mm, -85.242 mm], [424.264 mm, -55.861 mm, -96.755 mm], [424.264 mm, -67.237 mm, -89.226 mm], [424.264 mm, -77.609 mm, -80.367 mm], [424.264 mm, -86.825 mm, -70.309 mm], [424.264 mm, -94.746 mm, -59.204 mm], [424.264 mm, -101.255 mm, -47.216 mm], [424.264 mm, -106.255 mm, -34.524 mm], [424.264 mm, -258.239 mm, -83.907 mm]], d: 2.828 mm, bend: 2.263 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

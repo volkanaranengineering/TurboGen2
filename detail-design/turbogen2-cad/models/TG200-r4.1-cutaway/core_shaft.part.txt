@@ -1,0 +1,12 @@
+partdown 3
+part "Front shaft" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#8d949b"
+  made by turn then grind
+  param shaft_d = 35.000 mm "Shaft diameter"
+  param bore_d = 20.000 mm "Shaft bore"
+  // Hollow shaft with the shoulder that locates the front bearing
+  sketch shaft_plan on xz { outline = polygon([[302.000 mm, bore_d / 2], [370.000 mm, bore_d / 2], [370.000 mm, shaft_d / 2], [361.000 mm, shaft_d / 2], [361.000 mm, 20.500 mm], [358.000 mm, 20.500 mm], [358.000 mm, shaft_d / 2], [302.000 mm, shaft_d / 2]]) }
+  shaft = revolve(shaft_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

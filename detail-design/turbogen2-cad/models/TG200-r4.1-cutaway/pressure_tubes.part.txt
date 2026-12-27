@@ -1,0 +1,8 @@
+partdown 3
+part "Inlet and compressor pressure tubes" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#2f78c4"
+  made by bend then weld
+  p3_tube_a = tube(along: [[477.000 mm, 99.500 mm, 172.300 mm], [477.000 mm, 101.500 mm, 175.800 mm], [477.000 mm, 165.000 mm, 119.000 mm], [262.000 mm, 165.000 mm, 119.000 mm], [240.000 mm, 176.000 mm, 106.000 mm], [210.273 mm, 189.468 mm, 92.532 mm]], d: 4.000 mm, bend: 3.130 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

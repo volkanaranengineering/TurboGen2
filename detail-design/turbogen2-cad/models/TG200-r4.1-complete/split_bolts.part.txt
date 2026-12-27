@@ -1,0 +1,11 @@
+partdown 3
+part "Turbine case split line bolts" {
+  material "Waspaloy" (density: 8190 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch heads_plan on xy(8.000 mm) { outline = repeat(ngon(6, across: 7.000 mm), at: [[672.000 mm, 139.800 mm], [672.000 mm, -139.800 mm], [694.000 mm, 139.800 mm], [694.000 mm, -139.800 mm], [716.000 mm, 139.800 mm], [716.000 mm, -139.800 mm], [738.000 mm, 139.800 mm], [738.000 mm, -139.800 mm], [760.000 mm, 139.800 mm], [760.000 mm, -139.800 mm], [782.000 mm, 139.800 mm], [782.000 mm, -139.800 mm], [804.000 mm, 139.800 mm], [804.000 mm, -139.800 mm]]) }
+  heads = extrude(heads_plan, 3.000 mm)
+  sketch nuts_plan on xy(-8.000 mm) { outline = repeat(ngon(6, across: 7.000 mm), at: [[672.000 mm, 139.800 mm], [672.000 mm, -139.800 mm], [694.000 mm, 139.800 mm], [694.000 mm, -139.800 mm], [716.000 mm, 139.800 mm], [716.000 mm, -139.800 mm], [738.000 mm, 139.800 mm], [738.000 mm, -139.800 mm], [760.000 mm, 139.800 mm], [760.000 mm, -139.800 mm], [782.000 mm, 139.800 mm], [782.000 mm, -139.800 mm], [804.000 mm, 139.800 mm], [804.000 mm, -139.800 mm]]) }
+  nuts = extrude(nuts_plan, 3.000 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,53 @@
+partdown 3
+part "Turbine rear frame" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#b08d6a"
+  made by cast then machine
+  // Diverging outer wall and mount land
+  sketch outer_cone_plan on xz { outline = polygon([[1155.412 mm, 159.260 mm], [1172.383 mm, 160.674 mm], [1258.650 mm, 199.637 mm], [1258.650 mm, 212.132 mm], [1252.993 mm, 212.132 mm], [1252.993 mm, 202.819 mm], [1202.082 mm, 185.262 mm], [1182.283 mm, 185.262 mm], [1178.040 mm, 179.605 mm], [1178.040 mm, 197.990 mm], [1172.383 mm, 197.990 mm], [1172.383 mm, 179.605 mm], [1172.383 mm, 171.827 mm], [1167.858 mm, 171.120 mm], [1167.858 mm, 163.503 mm], [1155.412 mm, 163.503 mm]]) }
+  outer_cone = revolve(outer_cone_plan, axis: x)
+  // Inner gas path wall
+  sketch inner_hub_plan on xz { outline = polygon([[1155.412 mm, 96.390 mm], [1258.650 mm, 77.782 mm], [1258.650 mm, 76.014 mm], [1252.993 mm, 76.014 mm], [1155.412 mm, 93.278 mm]]) }
+  inner_hub = revolve(inner_hub_plan, axis: x)
+  frame strut0_fr = place(origin: [1236.023 mm, 45.220 mm, 62.240 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch strut0_plan on strut0_fr { outline = ellipse(42.426 mm, 12.728 mm) }
+  strut0 = extrude(strut0_plan, 107.904 mm)
+  frame strut1_fr = place(origin: [1236.023 mm, -45.220 mm, 62.240 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch strut1_plan on strut1_fr { outline = ellipse(42.426 mm, 12.728 mm) }
+  strut1 = extrude(strut1_plan, 107.904 mm)
+  frame strut2_fr = place(origin: [1236.023 mm, -73.168 mm, -23.774 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch strut2_plan on strut2_fr { outline = ellipse(42.426 mm, 12.728 mm) }
+  strut2 = extrude(strut2_plan, 107.904 mm)
+  // Strut at 342 degrees carries the buffer air and vent pipes; the bottom strut carries oil feed and scavenge in line. The vent pipe is flattened and insulated; the others have an air gap
+  frame air_strut_fr = place(origin: [1229.659 mm, 73.168 mm, -23.774 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_strut_plan on air_strut_fr { outline = rect(55.154 mm, 24.042 mm, corner: 11.314 mm) }
+  air_strut = extrude(air_strut_plan, 110.309 mm)
+  frame oil_strut_fr = place(origin: [1229.659 mm, -0.000 mm, -76.933 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_strut_plan on oil_strut_fr { outline = rect(55.154 mm, 24.042 mm, corner: 11.314 mm) }
+  oil_strut = extrude(oil_strut_plan, 110.309 mm)
+  frame service_hole0_fr = place(origin: [1219.052 mm, -0.000 mm, -82.024 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch service_hole0_plan on service_hole0_fr { outline = circle(d: 14.708 mm) }
+  service_hole0 = cut(service_hole0_plan, depth: 155.563 mm, from: -155.563 mm)
+  frame service_hole1_fr = place(origin: [1240.265 mm, -0.000 mm, -82.024 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch service_hole1_plan on service_hole1_fr { outline = circle(d: 19.799 mm) }
+  service_hole1 = cut(service_hole1_plan, depth: 155.563 mm, from: -155.563 mm)
+  frame service_hole2_fr = place(origin: [1241.680 mm, 78.010 mm, -25.347 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch service_hole2_plan on service_hole2_fr { outline = circle(d: 11.879 mm) }
+  service_hole2 = cut(service_hole2_plan, depth: 155.563 mm, from: -155.563 mm)
+  frame vent_slot_fr = place(origin: [1219.052 mm, 78.010 mm, -25.347 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_slot_plan on vent_slot_fr { outline = slot(from: [-3.536 mm, 0], to: [3.536 mm, 0], width: 19.799 mm) }
+  vent_slot = cut(vent_slot_plan, depth: 114.551 mm, from: -114.551 mm)
+  // Squeeze film land with a central oil groove, and seal seat
+  sketch carrier_plan on xz { outline = polygon([[1252.993 mm, 52.326 mm], [1232.487 mm, 52.326 mm], [1231.780 mm, 45.162 mm], [1222.588 mm, 45.162 mm], [1222.588 mm, 47.920 mm], [1215.517 mm, 47.920 mm], [1215.517 mm, 45.162 mm], [1206.324 mm, 45.162 mm], [1199.960 mm, 38.303 mm], [1180.868 mm, 38.303 mm], [1180.868 mm, 44.243 mm], [1193.596 mm, 77.216 mm], [1244.508 mm, 77.216 mm], [1252.993 mm, 72.973 mm]]) }
+  carrier = revolve(carrier_plan, axis: x)
+  frame speed_hole0_fr = place(origin: [1236.305 mm, 28.263 mm, 38.900 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch speed_hole0_plan on speed_hole0_fr { outline = circle(d: 6.223 mm) }
+  speed_hole0 = cut(speed_hole0_plan, depth: 183.848 mm, from: -183.848 mm)
+  frame speed_hole1_fr = place(origin: [1236.305 mm, -28.263 mm, 38.900 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch speed_hole1_plan on speed_hole1_fr { outline = circle(d: 6.223 mm) }
+  speed_hole1 = cut(speed_hole1_plan, depth: 183.848 mm, from: -183.848 mm)
+  frame speed_hole2_fr = place(origin: [1236.305 mm, -45.730 mm, -14.859 mm], z: [0, -0.951057, -0.309017], x: [1, 0, 0])
+  sketch speed_hole2_plan on speed_hole2_fr { outline = circle(d: 6.223 mm) }
+  speed_hole2 = cut(speed_hole2_plan, depth: 183.848 mm, from: -183.848 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

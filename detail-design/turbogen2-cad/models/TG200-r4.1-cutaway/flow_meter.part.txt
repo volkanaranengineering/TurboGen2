@@ -1,0 +1,23 @@
+partdown 3
+part "Fuel flow meter" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d9d3b0"
+  made by cast then machine
+  sketch tube_plan on yz(240.000 mm) { outline = circle(d: 21.600 mm, center: [200.000 mm, -330.000 mm]) }
+  tube = extrude(tube_plan, 70.000 mm)
+  sketch hex0_plan on yz(240.000 mm) { outline = ngon(6, across: 25.800 mm, center: [200.000 mm, -330.000 mm]) }
+  hex0 = extrude(hex0_plan, 14.000 mm)
+  sketch hex1_plan on yz(296.000 mm) { outline = ngon(6, across: 25.800 mm, center: [200.000 mm, -330.000 mm]) }
+  hex1 = extrude(hex1_plan, 14.000 mm)
+  sketch body_plan on yz(262.400 mm) { outline = circle(d: 30.000 mm, center: [200.000 mm, -330.000 mm]) }
+  body = extrude(body_plan, 25.200 mm)
+  sketch pickup_plan on xy(-317.000 mm) { outline = circle(d: 10.800 mm, center: [268.000 mm, 200.000 mm]) }
+  pickup = extrude(pickup_plan, 16.000 mm)
+  frame port0_fr = place(origin: [240.050 mm, 200.000 mm, -330.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 11.600 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [309.950 mm, 200.000 mm, -330.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 11.600 mm) }
+  port1 = extrude(port1_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

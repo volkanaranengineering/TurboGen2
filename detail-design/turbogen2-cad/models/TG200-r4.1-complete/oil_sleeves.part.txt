@@ -1,0 +1,18 @@
+partdown 3
+part "Fireproof insulated pipe sleeves" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c8642f"
+  made by braid
+  // Over the pipes beside the hot section
+  vent_sleeve = tube(along: [[862.000 mm, 132.767 mm, -43.139 mm], [862.000 mm, 218.700 mm, -71.100 mm], [873.000 mm, 126.000 mm, -225.000 mm], [832.000 mm, 126.000 mm, -228.234 mm]], d: 16.600 mm, wall: 2.250 mm, bend: 19.200 mm)
+  buffer_sleeve = tube(along: [[878.000 mm, 136.952 mm, -44.498 mm], [878.000 mm, 204.500 mm, -66.400 mm], [890.000 mm, 102.000 mm, -242.000 mm], [832.000 mm, 102.000 mm, -242.000 mm]], d: 10.600 mm, wall: 2.250 mm, bend: 7.200 mm)
+  feed_sleeve = tube(along: [[862.000 mm, 0, -226.100 mm], [862.000 mm, 0, -247.000 mm], [862.000 mm, 80.000 mm, -247.000 mm], [496.000 mm, 80.000 mm, -247.000 mm]], d: 11.400 mm, wall: 1.650 mm, bend: 12.480 mm)
+  scavenge_sleeve = tube(along: [[877.000 mm, 0, -226.100 mm], [877.000 mm, 0, -252.000 mm], [877.000 mm, -122.000 mm, -252.000 mm], [496.000 mm, -122.000 mm, -252.000 mm]], d: 15.400 mm, wall: 1.650 mm, bend: 11.040 mm)
+  // One sleeve round both oil pipes below the bottom strut
+  sketch shared_sleeve_plan on xy(-226.000 mm) { outline = slot(from: [864.000 mm, 0], to: [877.000 mm, 0], width: 16.600 mm) - circle(d: 8.100 mm, center: [862.000 mm, 0]) - circle(d: 12.100 mm, center: [877.000 mm, 0]) }
+  shared_sleeve = extrude(shared_sleeve_plan, 82.000 mm)
+  frame vent_insulation_fr = place(origin: [862.000 mm, 55.256 mm, -17.954 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_insulation_plan on vent_insulation_fr { outline = slot(from: [-2.500 mm, 0], to: [2.500 mm, 0], width: 13.900 mm) - slot(from: [-2.500 mm, 0], to: [2.500 mm, 0], width: 9.100 mm) }
+  vent_insulation = extrude(vent_insulation_plan, 80.800 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

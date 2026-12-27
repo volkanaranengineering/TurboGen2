@@ -1,0 +1,13 @@
+partdown 3
+part "Rotor stretch bolts" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#5d666d"
+  bought
+  // Clamps the front shaft to the impeller, nut on the shaft front face
+  sketch front_bolt_plan on xz { outline = polygon([[415.779 mm, 0], [415.779 mm, 18.385 mm], [427.093 mm, 18.385 mm], [427.093 mm, 9.828 mm], [550.837 mm, 9.828 mm], [550.837 mm, 0]]) }
+  front_bolt = revolve(front_bolt_plan, axis: x)
+  // Clamps the tunnel shaft to the impeller, head on the web
+  sketch rear_bolt_plan on xz { outline = polygon([[665.389 mm, 0], [665.389 mm, 9.828 mm], [777.819 mm, 9.828 mm], [777.819 mm, 18.385 mm], [791.961 mm, 18.385 mm], [791.961 mm, 0]]) }
+  rear_bolt = revolve(rear_bolt_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Rear pipe brackets" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#55606a"
+  made by cut then weld
+  // One pipe each: vent, buffer air, oil feed, and scavenge on the right
+  sketch arm0_plan on yz(538.000 mm) { outline = (slot(from: [82.000 mm, -184.600 mm], to: [126.000 mm, -251.267 mm], width: 16.000 mm) + circle(d: 21.100 mm, center: [126.000 mm, -251.267 mm])) - circle(d: 12.100 mm, center: [126.000 mm, -251.267 mm]) }
+  arm0 = extrude(arm0_plan, 4.000 mm)
+  frame foot0_fr = place(origin: [540.000 mm, 81.191 mm, -182.779 mm], z: [0, 0.405955, -0.913893], x: [1, 0, 0])
+  sketch foot0_plan on foot0_fr { outline = rect(18.000 mm, 30.000 mm, corner: 3.000 mm) }
+  foot0 = extrude(foot0_plan, 5.000 mm)
+  sketch arm1_plan on yz(658.000 mm) { outline = (slot(from: [82.000 mm, -184.600 mm], to: [102.000 mm, -242.000 mm], width: 16.000 mm) + circle(d: 15.100 mm, center: [102.000 mm, -242.000 mm])) - circle(d: 6.100 mm, center: [102.000 mm, -242.000 mm]) }
+  arm1 = extrude(arm1_plan, 4.000 mm)
+  frame foot1_fr = place(origin: [660.000 mm, 81.191 mm, -182.779 mm], z: [0, 0.405955, -0.913893], x: [1, 0, 0])
+  sketch foot1_plan on foot1_fr { outline = rect(18.000 mm, 30.000 mm, corner: 3.000 mm) }
+  foot1 = extrude(foot1_plan, 5.000 mm)
+  sketch arm2_plan on yz(748.000 mm) { outline = (slot(from: [82.000 mm, -184.600 mm], to: [80.000 mm, -247.000 mm], width: 16.000 mm) + circle(d: 20.500 mm, center: [80.000 mm, -247.000 mm])) - circle(d: 11.500 mm, center: [80.000 mm, -247.000 mm]) }
+  arm2 = extrude(arm2_plan, 4.000 mm)
+  frame foot2_fr = place(origin: [750.000 mm, 81.191 mm, -182.779 mm], z: [0, 0.405955, -0.913893], x: [1, 0, 0])
+  sketch foot2_plan on foot2_fr { outline = rect(18.000 mm, 30.000 mm, corner: 3.000 mm) }
+  foot2 = extrude(foot2_plan, 5.000 mm)
+  sketch arm3_plan on yz(748.000 mm) { outline = (slot(from: [-88.600 mm, -181.500 mm], to: [-122.000 mm, -252.000 mm], width: 16.000 mm) + circle(d: 24.500 mm, center: [-122.000 mm, -252.000 mm])) - circle(d: 15.500 mm, center: [-122.000 mm, -252.000 mm]) }
+  arm3 = extrude(arm3_plan, 4.000 mm)
+  frame foot3_fr = place(origin: [750.000 mm, -87.735 mm, -179.729 mm], z: [0, -0.438677, -0.898645], x: [1, 0, 0])
+  sketch foot3_plan on foot3_fr { outline = rect(18.000 mm, 30.000 mm, corner: 3.000 mm) }
+  foot3 = extrude(foot3_plan, 5.000 mm)
+  // Feet follow the shroud
+  sketch trim_plan on xz { outline = polygon([[520.000 mm, 0], [815.000 mm, 0], [815.000 mm, 202.050 mm], [520.000 mm, 202.050 mm]]) }
+  trim = cut(trim_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

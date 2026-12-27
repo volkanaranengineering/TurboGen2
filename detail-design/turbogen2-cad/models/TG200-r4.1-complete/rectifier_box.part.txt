@@ -1,0 +1,20 @@
+partdown 3
+part "Active rectifier housing" {
+  material "6061-T6"
+  color "#64879c"
+  made by cast then machine
+  // Liquid cooled base plate
+  sketch floor_plate_plan on xy(204.000 mm) { outline = rect(280.000 mm, 320.000 mm, center: [120.000 mm, 0], corner: 10.000 mm) }
+  floor_plate = extrude(floor_plate_plan, 12.000 mm)
+  // Side walls
+  sketch wall_ring_plan on xy(216.000 mm) { outer = rect(280.000 mm, 320.000 mm, center: [120.000 mm, 0], corner: 10.000 mm)
+    outline = outer - offset(outer, -4.000 mm) }
+  wall_ring = extrude(wall_ring_plan, 84.000 mm)
+  // Lid
+  sketch lid_plan on xy(300.000 mm) { outline = rect(280.000 mm, 320.000 mm, center: [120.000 mm, 0], corner: 10.000 mm) }
+  lid = extrude(lid_plan, 4.000 mm)
+  // Lid ribs
+  sketch lid_ribs_plan on xy(301.000 mm) { outline = repeat(rect(3.000 mm, 290.000 mm), at: [[240.000 mm, 0], [220.000 mm, 0], [200.000 mm, 0], [180.000 mm, 0], [160.000 mm, 0], [140.000 mm, 0], [120.000 mm, 0], [100.000 mm, 0], [80.000 mm, 0], [60.000 mm, 0], [40.000 mm, 0], [20.000 mm, 0], [0, 0]]) }
+  lid_ribs = extrude(lid_ribs_plan, 6.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

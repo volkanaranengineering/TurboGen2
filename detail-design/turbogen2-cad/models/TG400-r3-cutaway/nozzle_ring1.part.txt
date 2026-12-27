@@ -1,0 +1,23 @@
+partdown 3
+part "Stage 1 nozzle ring" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#a98260"
+  made by cast then machine
+  // Outer band with hooks
+  sketch outer_band_plan on xz { outline = polygon([[918.672 mm, 133.225 mm], [937.622 mm, 133.225 mm], [956.573 mm, 134.221 mm], [956.573 mm, 137.756 mm], [948.936 mm, 137.756 mm], [948.936 mm, 180.312 mm], [944.693 mm, 180.312 mm], [944.693 mm, 137.468 mm], [930.551 mm, 137.468 mm], [930.551 mm, 180.312 mm], [926.309 mm, 180.312 mm], [926.309 mm, 137.185 mm], [918.672 mm, 136.761 mm]]) }
+  outer_band = revolve(outer_band_plan, axis: x)
+  // Inner band and interstage seal over the drum
+  sketch inner_band_plan on xz { outline = polygon([[920.086 mm, 108.525 mm], [937.622 mm, 108.525 mm], [956.573 mm, 107.530 mm], [956.573 mm, 103.994 mm], [952.756 mm, 103.717 mm], [952.756 mm, 84.500 mm], [955.301 mm, 84.500 mm], [955.301 mm, 78.843 mm], [945.402 mm, 78.843 mm], [945.402 mm, 84.500 mm], [947.947 mm, 84.500 mm], [947.947 mm, 103.717 mm], [920.086 mm, 104.990 mm]]) }
+  inner_band = revolve(inner_band_plan, axis: x)
+  // Labyrinth grooves
+  sketch seal_grooves_plan on xz { outline = rect(1.556 mm, 3.677 mm, center: [946.957 mm, 78.843 mm]) + rect(1.556 mm, 3.677 mm, center: [950.352 mm, 78.843 mm]) + rect(1.556 mm, 3.677 mm, center: [953.746 mm, 78.843 mm]) }
+  seal_grooves = cut(seal_grooves_plan, axis: x)
+  // Split into two halves at the horizontal line
+  sketch split_line_plan on xy(-0.212 mm) { outline = rect(56.569 mm, 452.548 mm, center: [937.622 mm, 0]) }
+  split_line = cut(split_line_plan, depth: 0.424 mm, from: -0.424 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

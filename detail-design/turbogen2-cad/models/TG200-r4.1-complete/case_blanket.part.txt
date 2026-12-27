@@ -1,0 +1,24 @@
+partdown 3
+part "Heat blanket on the compressor case" {
+  material "Ceramic fibre" (density: 400 kg/m3)
+  color "#cfd3cc"
+  made by cut
+  // 5 mm microporous blanket in steel foil under the deck; cut-outs at the clamp feet
+  sketch blanket_plan on xz { outline = polygon([[379.000 mm, 191.220 mm], [466.000 mm, 191.220 mm], [466.000 mm, 196.220 mm], [379.000 mm, 196.220 mm]]) }
+  blanket = revolve(blanket_plan, axis: x)
+  sketch lower_open_plan on xy(-210.000 mm) { outline = rect(120.000 mm, 430.000 mm, center: [420.000 mm, 0]) }
+  lower_open = cut(lower_open_plan, depth: 243.000 mm, from: -243.000 mm)
+  frame foot_gap0_fr = place(origin: [434.000 mm, 155.667 mm, 68.322 mm], z: [0, 0.915686, 0.401893], x: [1, 0, 0])
+  sketch foot_gap0_plan on foot_gap0_fr { outline = rect(34.000 mm, 24.000 mm) }
+  foot_gap0 = cut(foot_gap0_plan, depth: 40.000 mm, from: -40.000 mm)
+  frame foot_gap1_fr = place(origin: [418.000 mm, 134.267 mm, 104.271 mm], z: [0, 0.789804, 0.613359], x: [1, 0, 0])
+  sketch foot_gap1_plan on foot_gap1_fr { outline = rect(34.000 mm, 24.000 mm) }
+  foot_gap1 = cut(foot_gap1_plan, depth: 40.000 mm, from: -40.000 mm)
+  frame foot_gap2_fr = place(origin: [434.000 mm, -147.326 mm, 84.824 mm], z: [0, -0.866622, 0.498964], x: [1, 0, 0])
+  sketch foot_gap2_plan on foot_gap2_fr { outline = rect(34.000 mm, 24.000 mm) }
+  foot_gap2 = cut(foot_gap2_plan, depth: 40.000 mm, from: -40.000 mm)
+  frame foot_gap3_fr = place(origin: [434.000 mm, -163.344 mm, 47.104 mm], z: [0, -0.960846, 0.277081], x: [1, 0, 0])
+  sketch foot_gap3_plan on foot_gap3_fr { outline = rect(34.000 mm, 24.000 mm) }
+  foot_gap3 = cut(foot_gap3_plan, depth: 40.000 mm, from: -40.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

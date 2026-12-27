@@ -1,0 +1,17 @@
+partdown 3
+part "Coolant reservoir" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#9fc3d4"
+  made by cast then machine
+  sketch tank_plan on xy(210.000 mm) { outline = rect(84.000 mm, 60.000 mm, center: [376.000 mm, 5.000 mm], corner: 12.000 mm) }
+  tank = extrude(tank_plan, 104.000 mm)
+  sketch cap_plan on xy(313.000 mm) { outline = circle(d: 30.000 mm, center: [394.000 mm, 5.000 mm]) }
+  cap = extrude(cap_plan, 8.000 mm)
+  frame port0_fr = place(origin: [352.000 mm, 5.000 mm, 210.050 mm], z: [0.000000, -0.003690, 0.999993], x: [1.000000, 0.000000, 0.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 14.500 mm) }
+  port0 = extrude(port0_plan, 9.000 mm)
+  frame port1_fr = place(origin: [417.950 mm, -8.000 mm, 310.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 5.800 mm) }
+  port1 = extrude(port1_plan, 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

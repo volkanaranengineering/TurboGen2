@@ -1,0 +1,9 @@
+partdown 3
+part "Carbon fibre magnet sleeve" {
+  material "Carbon fibre composite" (density: 1600 kg/m3)
+  color "#2e3338"
+  made by layup
+  sketch sleeve_plan on xz { outline = polygon([[81.672 mm, 56.600 mm], [297.329 mm, 56.600 mm], [297.329 mm, 62.200 mm], [81.672 mm, 62.200 mm]]) }
+  sleeve = revolve(sleeve_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

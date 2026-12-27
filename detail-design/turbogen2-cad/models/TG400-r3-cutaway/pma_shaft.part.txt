@@ -1,0 +1,19 @@
+partdown 3
+part "Alternator shaft and yoke" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#8d949b"
+  made by machine
+  param shaft_d = 45.000 mm "Shaft diameter"
+  param bore_d = 20.365 mm "Shaft bore"
+  param yoke_d = 99.000 mm "Rotor yoke diameter"
+  // Hollow shaft with the magnet yoke
+  sketch shaft_plan on xz { outline = polygon([[0, bore_d / 2], [410.122 mm, bore_d / 2], [410.122 mm, shaft_d / 2], [294.501 mm, shaft_d / 2], [294.501 mm, yoke_d / 2], [84.500 mm, yoke_d / 2], [84.500 mm, shaft_d / 2], [0, shaft_d / 2]]) }
+  shaft = revolve(shaft_plan, axis: x)
+  // Bearing lock nut
+  sketch locknut0_plan on xz { outline = polygon([[24.042 mm, 21.213 mm], [31.113 mm, 21.213 mm], [31.113 mm, 28.991 mm], [24.042 mm, 28.991 mm]]) }
+  locknut0 = revolve(locknut0_plan, axis: x)
+  // Bearing lock nut
+  sketch locknut1_plan on xz { outline = polygon([[347.897 mm, 21.213 mm], [354.968 mm, 21.213 mm], [354.968 mm, 28.991 mm], [347.897 mm, 28.991 mm]]) }
+  locknut1 = revolve(locknut1_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

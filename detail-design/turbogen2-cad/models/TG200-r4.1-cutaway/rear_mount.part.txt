@@ -1,0 +1,26 @@
+partdown 3
+part "Rear mount yoke" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#44688a"
+  made by machine
+  sketch yoke_plan on yz(837.000 mm) {
+    ring_o = circle(r: 141.000 mm)
+    arm0 = polygon([[107.003 mm, -84.557 mm], [79.518 mm, -110.799 mm], [180.502 mm, -207.877 mm], [199.307 mm, -189.923 mm]])
+    eye0 = circle(r: 17.000 mm, center: [190.000 mm, -199.000 mm])
+    pocket0 = polygon([[115.651 mm, -106.648 mm], [101.186 mm, -120.459 mm], [165.868 mm, -183.137 mm], [175.270 mm, -174.160 mm]], corner: 3.000 mm)
+    arm1 = polygon([[-107.003 mm, -84.557 mm], [-79.518 mm, -110.799 mm], [-180.502 mm, -207.877 mm], [-199.307 mm, -189.923 mm]])
+    eye1 = circle(r: 17.000 mm, center: [-190.000 mm, -199.000 mm])
+    pocket1 = polygon([[-115.651 mm, -106.648 mm], [-101.186 mm, -120.459 mm], [-165.868 mm, -183.137 mm], [-175.270 mm, -174.160 mm]], corner: 3.000 mm)
+    outline = ring_o + arm0 + arm1 + eye0 + eye1 - pocket0 - pocket1 - circle(r: 131.050 mm) - circle(d: 10.000 mm, center: [190.000 mm, -199.000 mm]) - circle(d: 10.000 mm, center: [-190.000 mm, -199.000 mm])
+  }
+  yoke = extrude(yoke_plan, 12.000 mm)
+  sketch fork_plan on yz(840.000 mm) { outline = circle(r: 18.000 mm, center: [190.000 mm, -199.000 mm]) + circle(r: 18.000 mm, center: [-190.000 mm, -199.000 mm]) }
+  lug_relief = cut(fork_plan, depth: 20.000 mm)
+  sketch relief2_plan on yz(846.000 mm) { outline = circle(r: 18.000 mm, center: [190.000 mm, -199.000 mm]) + circle(r: 18.000 mm, center: [-190.000 mm, -199.000 mm]) }
+  lug_relief_b = cut(relief2_plan, depth: 20.000 mm, from: -20.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

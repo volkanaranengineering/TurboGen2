@@ -1,0 +1,31 @@
+partdown 3
+part "Bulkhead fittings" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c7ccd0"
+  bought
+  sketch front2_plan on yz(484.950 mm) { outline = ngon(6, across: 12.000 mm, center: [157.000 mm, 157.000 mm]) - circle(d: 7.100 mm, center: [157.000 mm, 157.000 mm]) }
+  front2 = extrude(front2_plan, 5.000 mm)
+  sketch back2_plan on yz(490.450 mm) { outline = ngon(6, across: 12.000 mm, center: [157.000 mm, 157.000 mm]) - circle(d: 7.100 mm, center: [157.000 mm, 157.000 mm]) }
+  back2 = extrude(back2_plan, 4.000 mm)
+  sketch neck2_plan on yz(489.000 mm) { outline = circle(d: 8.900 mm, center: [157.000 mm, 157.000 mm]) - circle(d: 7.100 mm, center: [157.000 mm, 157.000 mm]) }
+  neck2 = extrude(neck2_plan, 3.000 mm)
+  sketch front3_plan on yz(484.950 mm) { outline = ngon(6, across: 12.000 mm, center: [-157.000 mm, -157.000 mm]) - circle(d: 7.100 mm, center: [-157.000 mm, -157.000 mm]) }
+  front3 = extrude(front3_plan, 5.000 mm)
+  sketch back3_plan on yz(490.450 mm) { outline = ngon(6, across: 12.000 mm, center: [-157.000 mm, -157.000 mm]) - circle(d: 7.100 mm, center: [-157.000 mm, -157.000 mm]) }
+  back3 = extrude(back3_plan, 4.000 mm)
+  sketch neck3_plan on yz(489.000 mm) { outline = circle(d: 8.900 mm, center: [-157.000 mm, -157.000 mm]) - circle(d: 7.100 mm, center: [-157.000 mm, -157.000 mm]) }
+  neck3 = extrude(neck3_plan, 3.000 mm)
+  sketch front4_plan on yz(484.950 mm) { outline = ngon(6, across: 17.000 mm, center: [205.000 mm, 90.000 mm]) - circle(d: 12.100 mm, center: [205.000 mm, 90.000 mm]) }
+  front4 = extrude(front4_plan, 5.000 mm)
+  sketch back4_plan on yz(490.450 mm) { outline = ngon(6, across: 17.000 mm, center: [205.000 mm, 90.000 mm]) - circle(d: 12.100 mm, center: [205.000 mm, 90.000 mm]) }
+  back4 = extrude(back4_plan, 4.000 mm)
+  sketch neck4_plan on yz(489.000 mm) { outline = circle(d: 13.900 mm, center: [205.000 mm, 90.000 mm]) - circle(d: 12.100 mm, center: [205.000 mm, 90.000 mm]) }
+  neck4 = extrude(neck4_plan, 3.000 mm)
+  sketch front5_plan on yz(484.950 mm) { outline = ngon(6, across: 13.000 mm, center: [-182.000 mm, -114.000 mm]) - circle(d: 8.100 mm, center: [-182.000 mm, -114.000 mm]) }
+  front5 = extrude(front5_plan, 5.000 mm)
+  sketch back5_plan on yz(490.450 mm) { outline = ngon(6, across: 13.000 mm, center: [-182.000 mm, -114.000 mm]) - circle(d: 8.100 mm, center: [-182.000 mm, -114.000 mm]) }
+  back5 = extrude(back5_plan, 4.000 mm)
+  sketch neck5_plan on yz(489.000 mm) { outline = circle(d: 9.900 mm, center: [-182.000 mm, -114.000 mm]) - circle(d: 8.100 mm, center: [-182.000 mm, -114.000 mm]) }
+  neck5 = extrude(neck5_plan, 3.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

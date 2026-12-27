@@ -1,0 +1,23 @@
+partdown 3
+part "Active rectifier housing" {
+  material "6061-T6"
+  color "#64879c"
+  made by cast then machine
+  // Liquid cooled base plate
+  sketch floor_plate_plan on xy(313.955 mm) { outline = rect(395.980 mm, 452.548 mm, center: [410.122 mm, 0], corner: 14.142 mm) }
+  floor_plate = extrude(floor_plate_plan, 16.971 mm)
+  // Side walls
+  sketch wall_ring_plan on xy(330.926 mm) { outer = rect(395.980 mm, 452.548 mm, center: [410.122 mm, 0], corner: 14.142 mm)
+    outline = outer - offset(outer, -5.657 mm) }
+  wall_ring = extrude(wall_ring_plan, 118.794 mm)
+  // Lid
+  sketch lid_plan on xy(449.720 mm) { outline = rect(395.980 mm, 452.548 mm, center: [410.122 mm, 0], corner: 14.142 mm) }
+  lid = extrude(lid_plan, 5.657 mm)
+  // Lid ribs
+  sketch lid_ribs_plan on xy(451.134 mm) { outline = repeat(rect(4.243 mm, 410.122 mm), at: [[240.416 mm, 0], [268.701 mm, 0], [296.985 mm, 0], [325.269 mm, 0], [353.553 mm, 0], [381.838 mm, 0], [410.122 mm, 0], [438.406 mm, 0], [466.690 mm, 0], [494.975 mm, 0], [523.259 mm, 0], [551.543 mm, 0], [579.828 mm, 0]]) }
+  lid_ribs = extrude(lid_ribs_plan, 8.485 mm)
+  // rough: interlocked DC connectors
+  sketch hv_connector_plan on yz(606.698 mm) { outline = repeat(circle(d: 50.912 mm), at: [[84.853 mm, 376.181 mm], [158.392 mm, 376.181 mm]]) }
+  hv_connector = extrude(hv_connector_plan, 33.941 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

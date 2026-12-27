@@ -1,0 +1,17 @@
+partdown 3
+part "Magnet segments, 4 pole" {
+  material "Sm2Co17" (density: 8400 kg/m3)
+  color "#7a8490"
+  made by cast then grind
+  // Surface magnets, 90 % arc, split into axial and tangential segments
+  sketch segments_plan on xz { outline = polygon([[54.000 mm, 35.000 mm], [214.000 mm, 35.000 mm], [214.000 mm, 40.000 mm], [54.000 mm, 40.000 mm]]) }
+  segments = revolve(segments_plan, axis: x)
+  // Gaps between the poles
+  sketch pole_gaps_plan on yz { gap = polygon([[0, 0], [59.815 mm, -4.708 mm], [59.815 mm, 4.708 mm]])
+    outline = spin(gap, count: 4) }
+  pole_gaps = cut(pole_gaps_plan)
+  // Axial splits that limit eddy current loss
+  sketch axial_splits_plan on xy { outline = repeat(rect(0.500 mm, 100.000 mm), at: [[76.857 mm, 0], [99.714 mm, 0], [122.571 mm, 0], [145.429 mm, 0], [168.286 mm, 0], [191.143 mm, 0]]) }
+  axial_splits = cut(axial_splits_plan)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

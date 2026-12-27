@@ -1,0 +1,112 @@
+partdown 3
+part "Inlet case with bearing struts" {
+  material "2618-T61" (density: 2760 kg/m3)
+  color "#b9c2c8"
+  made by forge then machine
+  // Machined from a 2618-T61 aluminium forging
+  // Inlet barrel; the titanium inlet shell passes outside it and bolts through its flange
+  sketch barrel_plan on xz { outline = polygon([[439.820 mm, 225.991 mm], [526.087 mm, 225.991 mm], [526.087 mm, 255.973 mm], [517.602 mm, 255.973 mm], [517.602 mm, 229.103 mm], [439.820 mm, 229.103 mm]]) }
+  barrel = revolve(barrel_plan, axis: x)
+  // Seat for the front bearing carrier, with a spigot for the structural cone; its rear part is the inner air wall
+  sketch hub_ring_plan on xz { outline = polygon([[439.113 mm, 74.953 mm], [492.641 mm, 74.953 mm], [492.641 mm, 76.640 mm], [491.395 mm, 77.633 mm], [489.935 mm, 78.666 mm], [488.464 mm, 79.566 mm], [486.980 mm, 80.324 mm], [485.479 mm, 80.930 mm], [483.956 mm, 81.374 mm], [482.408 mm, 81.648 mm], [480.833 mm, 81.742 mm], [480.762 mm, 80.610 mm], [439.113 mm, 80.610 mm]]) }
+  hub_ring = revolve(hub_ring_plan, axis: x)
+  frame strut_fr = place(origin: [497.096 mm, -0.000 mm, -77.782 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch strut_plan on strut_fr { outline = polygon([[-57.276 mm, 12.728 mm], [-47.376 mm, 12.728 mm], [-30.406 mm, 10.394 mm], [-9.192 mm, 4.808 mm], [4.384 mm, 0.990 mm], [4.384 mm, -0.990 mm], [-9.192 mm, -4.808 mm], [-30.406 mm, -10.394 mm], [-47.376 mm, -12.728 mm], [-57.276 mm, -12.728 mm]]) }
+  strut = extrude(strut_plan, 149.907 mm)
+  struts = spin(strut, count: 5, about: x)
+  // Five identical struts, x 311 to 355 and 18 thick at the front. Bottom strut: oil drain, oil feed and seal air drilled one behind the other, slanting aft to the bearing at the hub end (slant not drawn). Strut at 342 degrees: oval bearing vent
+  // Manifold block for the three pipes
+  sketch oil_manifold_plan on xy(-237.588 mm) { outline = rect(48.083 mm, 82.024 mm, center: [471.640 mm, -11.314 mm], corner: 5.657 mm) }
+  oil_manifold = extrude(oil_manifold_plan, 10.607 mm)
+  frame service_hole0_fr = place(origin: [460.327 mm, -0.000 mm, -82.024 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch service_hole0_plan on service_hole0_fr { outline = circle(d: 8.768 mm) }
+  service_hole0 = cut(service_hole0_plan, depth: 144.250 mm, from: -144.250 mm)
+  frame service_hole1_fr = place(origin: [470.933 mm, -0.000 mm, -82.024 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch service_hole1_plan on service_hole1_fr { outline = circle(d: 11.597 mm) }
+  service_hole1 = cut(service_hole1_plan, depth: 144.250 mm, from: -144.250 mm)
+  frame service_hole2_fr = place(origin: [483.661 mm, -0.000 mm, -82.024 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch service_hole2_plan on service_hole2_fr { outline = circle(d: 6.505 mm) }
+  service_hole2 = cut(service_hole2_plan, depth: 144.250 mm, from: -144.250 mm)
+  frame t1_hole0_fr = place(origin: [466.690 mm, -56.734 mm, 211.734 mm], z: [0, -0.258819, 0.965926], x: [1, 0, 0])
+  sketch t1_hole0_plan on t1_hole0_fr { outline = circle(d: 8.768 mm) }
+  t1_hole0 = cut(t1_hole0_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame t1_hole1_fr = place(origin: [466.690 mm, 140.901 mm, -167.919 mm], z: [0, 0.642788, -0.766044], x: [1, 0, 0])
+  sketch t1_hole1_plan on t1_hole1_fr { outline = circle(d: 8.768 mm) }
+  t1_hole1 = cut(t1_hole1_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame probe_hole0_fr = place(origin: [446.184 mm, 63.640 mm, 0], z: [0, 1.000000, 0.000000], x: [1, 0, 0])
+  sketch probe_hole0_plan on probe_hole0_fr { outline = circle(d: 12.162 mm) }
+  probe_hole0 = cut(probe_hole0_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame probe_hole1_fr = place(origin: [446.184 mm, -31.820 mm, -55.114 mm], z: [0, -0.500000, -0.866025], x: [1, 0, 0])
+  sketch probe_hole1_plan on probe_hole1_fr { outline = circle(d: 12.162 mm) }
+  probe_hole1 = cut(probe_hole1_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame probe_hole2_fr = place(origin: [446.184 mm, 31.820 mm, -55.114 mm], z: [0, 0.500000, -0.866025], x: [1, 0, 0])
+  sketch probe_hole2_plan on probe_hole2_fr { outline = circle(d: 12.162 mm) }
+  probe_hole2 = cut(probe_hole2_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole0_fr = place(origin: [448.589 mm, 21.766 mm, 59.802 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  sketch screw_hole0_plan on screw_hole0_fr { outline = circle(d: 8.089 mm) }
+  screw_hole0 = cut(screw_hole0_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole1_fr = place(origin: [448.589 mm, 0.000 mm, 63.640 mm], z: [0, 0.000000, 1.000000], x: [1, 0, 0])
+  sketch screw_hole1_plan on screw_hole1_fr { outline = circle(d: 8.089 mm) }
+  screw_hole1 = cut(screw_hole1_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole2_fr = place(origin: [448.589 mm, -21.766 mm, 59.802 mm], z: [0, -0.342020, 0.939693], x: [1, 0, 0])
+  sketch screw_hole2_plan on screw_hole2_fr { outline = circle(d: 8.089 mm) }
+  screw_hole2 = cut(screw_hole2_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole3_fr = place(origin: [448.589 mm, -50.149 mm, 39.180 mm], z: [0, -0.788011, 0.615661], x: [1, 0, 0])
+  sketch screw_hole3_plan on screw_hole3_fr { outline = circle(d: 8.089 mm) }
+  screw_hole3 = cut(screw_hole3_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole4_fr = place(origin: [448.589 mm, -60.525 mm, 19.666 mm], z: [0, -0.951057, 0.309017], x: [1, 0, 0])
+  sketch screw_hole4_plan on screw_hole4_fr { outline = circle(d: 8.089 mm) }
+  screw_hole4 = cut(screw_hole4_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole5_fr = place(origin: [448.589 mm, -63.601 mm, -2.221 mm], z: [0, -0.999391, -0.034899], x: [1, 0, 0])
+  sketch screw_hole5_plan on screw_hole5_fr { outline = circle(d: 8.089 mm) }
+  screw_hole5 = cut(screw_hole5_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole6_fr = place(origin: [448.589 mm, -52.760 mm, -35.587 mm], z: [0, -0.829038, -0.559193], x: [1, 0, 0])
+  sketch screw_hole6_plan on screw_hole6_fr { outline = circle(d: 8.089 mm) }
+  screw_hole6 = cut(screw_hole6_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole7_fr = place(origin: [448.589 mm, -41.751 mm, -48.029 mm], z: [0, -0.656059, -0.754710], x: [1, 0, 0])
+  sketch screw_hole7_plan on screw_hole7_fr { outline = circle(d: 8.089 mm) }
+  screw_hole7 = cut(screw_hole7_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole8_fr = place(origin: [448.589 mm, -17.541 mm, -61.174 mm], z: [0, -0.275637, -0.961262], x: [1, 0, 0])
+  sketch screw_hole8_plan on screw_hole8_fr { outline = circle(d: 8.089 mm) }
+  screw_hole8 = cut(screw_hole8_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole9_fr = place(origin: [448.589 mm, 17.541 mm, -61.174 mm], z: [0, 0.275637, -0.961262], x: [1, 0, 0])
+  sketch screw_hole9_plan on screw_hole9_fr { outline = circle(d: 8.089 mm) }
+  screw_hole9 = cut(screw_hole9_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole10_fr = place(origin: [448.589 mm, 42.583 mm, -47.293 mm], z: [0, 0.669131, -0.743145], x: [1, 0, 0])
+  sketch screw_hole10_plan on screw_hole10_fr { outline = circle(d: 8.089 mm) }
+  screw_hole10 = cut(screw_hole10_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole11_fr = place(origin: [448.589 mm, 52.760 mm, -35.587 mm], z: [0, 0.829038, -0.559193], x: [1, 0, 0])
+  sketch screw_hole11_plan on screw_hole11_fr { outline = circle(d: 8.089 mm) }
+  screw_hole11 = cut(screw_hole11_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole12_fr = place(origin: [448.589 mm, 62.673 mm, 11.051 mm], z: [0, 0.984808, 0.173648], x: [1, 0, 0])
+  sketch screw_hole12_plan on screw_hole12_fr { outline = circle(d: 8.089 mm) }
+  screw_hole12 = cut(screw_hole12_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole13_fr = place(origin: [448.589 mm, 58.138 mm, 25.885 mm], z: [0, 0.913545, 0.406737], x: [1, 0, 0])
+  sketch screw_hole13_plan on screw_hole13_fr { outline = circle(d: 8.089 mm) }
+  screw_hole13 = cut(screw_hole13_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame screw_hole14_fr = place(origin: [448.589 mm, 50.149 mm, 39.180 mm], z: [0, 0.788011, 0.615661], x: [1, 0, 0])
+  sketch screw_hole14_plan on screw_hole14_fr { outline = circle(d: 8.089 mm) }
+  screw_hole14 = cut(screw_hole14_plan, depth: 21.213 mm, from: -21.213 mm)
+  frame p2_hole0_fr = place(origin: [455.377 mm, -205.984 mm, 74.972 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch p2_hole0_plan on p2_hole0_fr { outline = circle(d: 5.940 mm) }
+  p2_hole0 = cut(p2_hole0_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame p2_hole1_fr = place(origin: [455.377 mm, -56.734 mm, -211.734 mm], z: [0, -0.258819, -0.965926], x: [1, 0, 0])
+  sketch p2_hole1_plan on p2_hole1_fr { outline = circle(d: 5.940 mm) }
+  p2_hole1 = cut(p2_hole1_plan, depth: 16.971 mm, from: -16.971 mm)
+  frame vent_boss_fr = place(origin: [466.690 mm, 212.510 mm, -69.049 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_boss_plan on vent_boss_fr { outline = circle(d: 28.284 mm) }
+  vent_boss = extrude(vent_boss_plan, 7.071 mm)
+  frame vent_hole_fr = place(origin: [466.690 mm, 78.010 mm, -25.347 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_hole_plan on vent_hole_fr { outline = slot(from: [-4.596 mm, 0], to: [4.596 mm, 0], width: 10.607 mm) }
+  vent_hole = cut(vent_hole_plan, depth: 155.563 mm, from: -155.563 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame vane1_seats = spin(place(origin: [937.622 mm, 0, 0], z: [0, -0.878572, -0.477610], x: [1, 0, 0]), count: 23, step: 10.588235 deg, about: x)
+  frame vane2_seats = spin(place(origin: [1016.823 mm, 0, 0], z: [0, -0.878572, -0.477610], x: [1, 0, 0]), count: 23, step: 10.588235 deg, about: x)
+  frame vane3_seats = spin(place(origin: [1096.023 mm, 0, 0], z: [0, -0.878572, -0.477610], x: [1, 0, 0]), count: 23, step: 10.588235 deg, about: x)
+  frame deswirl_vane_seats = spin(place(origin: [661.854 mm, 0, 0], z: [0, -0.906308, -0.422618], x: [1, 0, 0]), count: 31, step: 8.000000 deg, about: x)
+  frame injector_seats = spin(place(origin: [681.651 mm, 0, 0], z: [0, -0.707107, -0.707107], x: [1, 0, 0]), count: 10, step: 22.500000 deg, about: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

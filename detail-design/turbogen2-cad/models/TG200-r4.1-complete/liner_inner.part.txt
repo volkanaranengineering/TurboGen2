@@ -1,0 +1,16 @@
+partdown 3
+part "Inner burner liner" {
+  material "HAYNES 230" (density: 8970 kg/m3)
+  color "#9a6b4f"
+  made by spin then weld then drill
+  // Inner liner and transition
+  sketch liner_plan on xz { outline = polygon([[492.000 mm, 98.000 mm], [608.500 mm, 98.000 mm], [649.000 mm, 75.535 mm], [649.000 mm, 76.735 mm], [608.000 mm, 99.000 mm], [492.000 mm, 99.000 mm]]) }
+  liner = revolve(liner_plan, axis: x)
+  sketch primary_plan on xy(94.000 mm) { outline = circle(d: 7.000 mm, center: [524.000 mm, 0]) }
+  primary = cut(primary_plan, depth: 8.000 mm, from: -8.000 mm)
+  primary_row = spin(primary, count: 24, about: x)
+  sketch dilution_plan on xy(94.000 mm) { outline = circle(d: 10.000 mm, center: [578.000 mm, 0]) }
+  dilution = cut(dilution_plan, depth: 8.000 mm, from: -8.000 mm)
+  dilution_row = spin(dilution, count: 24, about: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

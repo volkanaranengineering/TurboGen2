@@ -1,0 +1,43 @@
+partdown 3
+part "Liner support pins" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#e0e3e5"
+  made by machine
+  frame pin0_fr = place(origin: [500.000 mm, -10.792 mm, 164.647 mm], z: [0, -0.065403, 0.997859], x: [1, 0, 0])
+  sketch pin0_plan on pin0_fr { outline = circle(d: 5.000 mm) }
+  pin0 = extrude(pin0_plan, 22.500 mm)
+  frame head0_fr = place(origin: [500.000 mm, -12.234 mm, 186.650 mm], z: [0, -0.065403, 0.997859], x: [1, 0, 0])
+  sketch head0_plan on head0_fr { outline = ngon(6, across: 8.000 mm) }
+  head0 = extrude(head0_plan, 2.000 mm)
+  frame pin1_fr = place(origin: [500.000 mm, -147.984 mm, 72.978 mm], z: [0, -0.896873, 0.442289], x: [1, 0, 0])
+  sketch pin1_plan on pin1_fr { outline = circle(d: 5.000 mm) }
+  pin1 = extrude(pin1_plan, 22.500 mm)
+  frame head1_fr = place(origin: [500.000 mm, -167.760 mm, 82.730 mm], z: [0, -0.896873, 0.442289], x: [1, 0, 0])
+  sketch head1_plan on head1_fr { outline = ngon(6, across: 8.000 mm) }
+  head1 = extrude(head1_plan, 2.000 mm)
+  frame pin2_fr = place(origin: [500.000 mm, -137.192 mm, -91.669 mm], z: [0, -0.831470, -0.555570], x: [1, 0, 0])
+  sketch pin2_plan on pin2_fr { outline = circle(d: 5.000 mm) }
+  pin2 = extrude(pin2_plan, 22.500 mm)
+  frame head2_fr = place(origin: [500.000 mm, -155.526 mm, -103.919 mm], z: [0, -0.831470, -0.555570], x: [1, 0, 0])
+  sketch head2_plan on head2_fr { outline = ngon(6, across: 8.000 mm) }
+  head2 = extrude(head2_plan, 2.000 mm)
+  frame pin3_fr = place(origin: [500.000 mm, 10.792 mm, -164.647 mm], z: [0, 0.065403, -0.997859], x: [1, 0, 0])
+  sketch pin3_plan on pin3_fr { outline = circle(d: 5.000 mm) }
+  pin3 = extrude(pin3_plan, 22.500 mm)
+  frame head3_fr = place(origin: [500.000 mm, 12.234 mm, -186.650 mm], z: [0, 0.065403, -0.997859], x: [1, 0, 0])
+  sketch head3_plan on head3_fr { outline = ngon(6, across: 8.000 mm) }
+  head3 = extrude(head3_plan, 2.000 mm)
+  frame pin4_fr = place(origin: [500.000 mm, 147.984 mm, -72.978 mm], z: [0, 0.896873, -0.442289], x: [1, 0, 0])
+  sketch pin4_plan on pin4_fr { outline = circle(d: 5.000 mm) }
+  pin4 = extrude(pin4_plan, 22.500 mm)
+  frame head4_fr = place(origin: [500.000 mm, 167.760 mm, -82.730 mm], z: [0, 0.896873, -0.442289], x: [1, 0, 0])
+  sketch head4_plan on head4_fr { outline = ngon(6, across: 8.000 mm) }
+  head4 = extrude(head4_plan, 2.000 mm)
+  frame pin5_fr = place(origin: [500.000 mm, 137.192 mm, 91.669 mm], z: [0, 0.831470, 0.555570], x: [1, 0, 0])
+  sketch pin5_plan on pin5_fr { outline = circle(d: 5.000 mm) }
+  pin5 = extrude(pin5_plan, 22.500 mm)
+  frame head5_fr = place(origin: [500.000 mm, 155.526 mm, 103.919 mm], z: [0, 0.831470, 0.555570], x: [1, 0, 0])
+  sketch head5_plan on head5_fr { outline = ngon(6, across: 8.000 mm) }
+  head5 = extrude(head5_plan, 2.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

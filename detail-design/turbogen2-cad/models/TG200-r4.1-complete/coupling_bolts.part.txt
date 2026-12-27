@@ -1,0 +1,13 @@
+partdown 3
+part "Coupling bolts" {
+  material "A-286" (density: 7940 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch shank_plan on yz(275.500 mm) { outline = repeat(circle(d: 4.000 mm), at: [[34.000 mm, 0], [24.042 mm, 24.042 mm], [0.000 mm, 34.000 mm], [-24.042 mm, 24.042 mm], [-34.000 mm, 0.000 mm], [-24.042 mm, -24.042 mm], [-0.000 mm, -34.000 mm], [24.042 mm, -24.042 mm]]) }
+  shanks = extrude(shank_plan, 43.000 mm)
+  sketch heads_plan on yz(276.000 mm) { outline = repeat(ngon(6, across: 6.400 mm), at: [[34.000 mm, 0], [24.042 mm, 24.042 mm], [0.000 mm, 34.000 mm], [-24.042 mm, 24.042 mm], [-34.000 mm, 0.000 mm], [-24.042 mm, -24.042 mm], [-0.000 mm, -34.000 mm], [24.042 mm, -24.042 mm]]) }
+  heads = extrude(heads_plan, 3.000 mm, down: true)
+  sketch nuts_plan on yz(318.000 mm) { outline = repeat(ngon(6, across: 6.400 mm), at: [[34.000 mm, 0], [24.042 mm, 24.042 mm], [0.000 mm, 34.000 mm], [-24.042 mm, 24.042 mm], [-34.000 mm, 0.000 mm], [-24.042 mm, -24.042 mm], [-0.000 mm, -34.000 mm], [24.042 mm, -24.042 mm]]) }
+  nuts = extrude(nuts_plan, 2.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

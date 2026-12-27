@@ -1,0 +1,8 @@
+partdown 3
+part "Ignition leads and sensor harness" {
+  material "Silicone rubber" (density: 1200 kg/m3)
+  color "#3a3d42"
+  made by bend then weld
+  main_harness = tube(along: [[260.099 mm, 287.099 mm, 110.300 mm], [316.799 mm, 287.099 mm, 110.300 mm], [424.299 mm, 289.900 mm, 127.300 mm], [537.400 mm, 289.900 mm, 127.300 mm], [1315.200 mm, 289.900 mm, 127.300 mm], [1315.200 mm, 217.800 mm, 79.200 mm]], d: 16.999 mm, bend: 27.198 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

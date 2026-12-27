@@ -1,0 +1,13 @@
+partdown 3
+part "Bearing ball cage" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#b98f52"
+  bought
+  // One pocket per ball
+  sketch ring_plan on xz { outline = polygon([[1212.652 mm, 31.492 mm], [1225.452 mm, 31.492 mm], [1225.452 mm, 33.508 mm], [1212.652 mm, 33.508 mm]]) }
+  ring = revolve(ring_plan, axis: x)
+  sketch pocket_plan on xz { outline = circle(d: 8.904 mm, center: [1219.052 mm, 0]) }
+  pocket = cut(pocket_plan, depth: 80.000 mm)
+  pockets = spin(pocket, count: 11, about: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

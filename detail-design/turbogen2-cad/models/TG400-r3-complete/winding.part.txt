@@ -1,0 +1,20 @@
+partdown 3
+part "Stator winding" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#c9753d"
+  made by "coil winding" then "varnish dipping"
+  // Copper in the slots
+  sketch bars_plan on yz(83.086 mm) { outline = spin(rect(21.257 mm, 4.897 mm, center: [77.764 mm, 0], corner: 1.131 mm), count: 36) }
+  bars = extrude(bars_plan, 212.829 mm)
+  // End turns
+  sketch end_turns0_plan on xz { outline = polygon([[42.071 mm, 67.136 mm], [82.379 mm, 67.136 mm], [82.379 mm, 89.100 mm], [42.071 mm, 89.100 mm], [35.000 mm, 82.029 mm], [35.000 mm, 74.207 mm]]) }
+  end_turns0 = revolve(end_turns0_plan, axis: x)
+  sketch lacing0_plan on yz(33.586 mm) { outline = spin(rect(36.770 mm, 1.556 mm, center: [78.118 mm, 0], turn: 24 deg), count: 72) }
+  lacing0 = cut(lacing0_plan, depth: 5.657 mm, from: -5.657 mm)
+  // End turns
+  sketch end_turns1_plan on xz { outline = polygon([[296.622 mm, 67.136 mm], [336.930 mm, 67.136 mm], [344.001 mm, 74.207 mm], [344.001 mm, 82.029 mm], [336.930 mm, 89.100 mm], [296.622 mm, 89.100 mm]]) }
+  end_turns1 = revolve(end_turns1_plan, axis: x)
+  sketch lacing1_plan on yz(345.415 mm) { outline = spin(rect(36.770 mm, 1.556 mm, center: [78.118 mm, 0], turn: 24 deg), count: 72) }
+  lacing1 = cut(lacing1_plan, depth: 5.657 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

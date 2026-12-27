@@ -1,0 +1,20 @@
+partdown 3
+part "Fireproof insulated pipe sleeves" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c8642f"
+  made by braid
+  // Over both oil lines beside the hot section
+  sketch sleeves_plan on yz(701.450 mm) { outline = (circle(d: 16.122 mm, center: [178.191 mm, -339.411 mm]) - circle(d: 11.455 mm, center: [178.191 mm, -339.411 mm])) + (circle(d: 21.779 mm, center: [178.191 mm, -362.039 mm]) - circle(d: 17.112 mm, center: [178.191 mm, -362.039 mm])) }
+  sleeves = extrude(sleeves_plan, 475.105 mm)
+  vent_sleeve = tube(along: [[1219.052 mm, 187.762 mm, -61.007 mm], [1219.100 mm, 309.300 mm, -100.600 mm], [1234.600 mm, 206.501 mm, -420.000 mm], [1176.626 mm, 206.501 mm, -421.113 mm]], d: 23.476 mm, wall: 3.182 mm, bend: 27.153 mm)
+  buffer_sleeve = tube(along: [[1241.680 mm, 193.680 mm, -62.930 mm], [1241.699 mm, 289.200 mm, -93.900 mm], [1258.700 mm, 178.199 mm, -384.700 mm], [1176.626 mm, 178.191 mm, -384.666 mm]], d: 14.991 mm, wall: 3.182 mm, bend: 13.576 mm)
+  feed_sleeve = tube(along: [[1219.052 mm, 0, -319.754 mm], [1219.052 mm, 0, -339.411 mm], [1219.052 mm, 178.191 mm, -339.411 mm], [1176.626 mm, 178.191 mm, -339.411 mm]], d: 17.819 mm, wall: 3.182 mm, bend: 18.102 mm)
+  scavenge_sleeve = tube(along: [[1240.265 mm, 0, -319.754 mm], [1240.265 mm, 0, -362.039 mm], [1240.265 mm, 178.191 mm, -362.039 mm], [1176.626 mm, 178.191 mm, -362.039 mm]], d: 23.476 mm, wall: 3.182 mm, bend: 27.153 mm)
+  // One sleeve round both oil pipes below the bottom strut
+  sketch shared_sleeve_plan on xy(-319.612 mm) { outline = slot(from: [1221.881 mm, 0], to: [1240.265 mm, 0], width: 23.476 mm) - circle(d: 11.455 mm, center: [1219.052 mm, 0]) - circle(d: 17.112 mm, center: [1240.265 mm, 0]) }
+  shared_sleeve = extrude(shared_sleeve_plan, 115.966 mm)
+  frame vent_insulation_fr = place(origin: [1219.052 mm, 78.144 mm, -25.391 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch vent_insulation_plan on vent_insulation_fr { outline = slot(from: [-3.536 mm, 0], to: [3.536 mm, 0], width: 19.658 mm) - slot(from: [-3.536 mm, 0], to: [3.536 mm, 0], width: 12.869 mm) }
+  vent_insulation = extrude(vent_insulation_plan, 114.268 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

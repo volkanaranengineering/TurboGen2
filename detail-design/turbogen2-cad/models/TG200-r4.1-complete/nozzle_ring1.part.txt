@@ -1,0 +1,19 @@
+partdown 3
+part "Stage 1 nozzle half-ring, cast in one piece with its vanes" {
+  material "MAR-M 247" (density: 8540 kg/m3)
+  color "#a98260"
+  made by cast then machine
+  // Outer band with hooks
+  sketch outer_band_plan on xz { outline = polygon([[649.600 mm, 94.205 mm], [663.000 mm, 94.205 mm], [676.400 mm, 94.909 mm], [676.400 mm, 97.409 mm], [671.000 mm, 97.409 mm], [671.000 mm, 127.500 mm], [668.000 mm, 127.500 mm], [668.000 mm, 97.205 mm], [658.000 mm, 97.205 mm], [658.000 mm, 127.500 mm], [655.000 mm, 127.500 mm], [655.000 mm, 97.005 mm], [649.600 mm, 96.705 mm]]) }
+  outer_band = revolve(outer_band_plan, axis: x)
+  // Inner band and interstage seal over the drum
+  sketch inner_band_plan on xz { outline = polygon([[650.600 mm, 76.735 mm], [663.000 mm, 76.735 mm], [676.400 mm, 76.034 mm], [676.400 mm, 73.534 mm], [673.700 mm, 73.335 mm], [673.700 mm, 59.750 mm], [675.500 mm, 59.750 mm], [675.500 mm, 55.750 mm], [668.500 mm, 55.750 mm], [668.500 mm, 59.750 mm], [670.300 mm, 59.750 mm], [670.300 mm, 73.335 mm], [650.600 mm, 74.235 mm]]) }
+  inner_band = revolve(inner_band_plan, axis: x)
+  // Labyrinth grooves
+  sketch seal_grooves_plan on xz { outline = rect(1.100 mm, 2.600 mm, center: [669.600 mm, 55.750 mm]) + rect(1.100 mm, 2.600 mm, center: [672.000 mm, 55.750 mm]) + rect(1.100 mm, 2.600 mm, center: [674.400 mm, 55.750 mm]) }
+  seal_grooves = cut(seal_grooves_plan, axis: x)
+  // Split into two halves at the horizontal line
+  sketch split_line_plan on xy(-0.150 mm) { outline = rect(40.000 mm, 320.000 mm, center: [663.000 mm, 0]) }
+  split_line = cut(split_line_plan, depth: 0.300 mm, from: -0.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

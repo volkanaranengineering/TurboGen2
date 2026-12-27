@@ -1,0 +1,41 @@
+partdown 3
+part "Exhaust duct" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#8c5f49"
+  made by spin then weld
+  // Outer duct
+  sketch outer_plan on xz { outline = polygon([[1258.650 mm, 199.637 mm], [1548.564 mm, 199.637 mm], [1548.564 mm, 204.233 mm], [1544.321 mm, 204.233 mm], [1544.321 mm, 201.405 mm], [1264.307 mm, 201.405 mm], [1264.307 mm, 212.132 mm], [1258.650 mm, 212.132 mm]]) }
+  outer = revolve(outer_plan, axis: x)
+  // Inner duct
+  sketch inner_plan on xz { outline = polygon([[1258.650 mm, 76.014 mm], [1548.564 mm, 76.014 mm], [1548.564 mm, 77.782 mm], [1258.650 mm, 77.782 mm]]) }
+  inner = revolve(inner_plan, axis: x)
+  // End cap
+  sketch cap_plan on xz { outline = polygon([[1541.493 mm, 0], [1543.614 mm, 0], [1543.614 mm, 76.438 mm], [1541.493 mm, 76.438 mm]]) }
+  cap = revolve(cap_plan, axis: x)
+  frame probe_hole0_fr = place(origin: [1329.361 mm, 172.760 mm, 62.880 mm], z: [0, 0.939693, 0.342020], x: [1, 0, 0])
+  sketch probe_hole0_plan on probe_hole0_fr { outline = circle(d: 5.940 mm) }
+  probe_hole0 = cut(probe_hole0_plan, depth: 42.426 mm, from: -42.426 mm)
+  frame probe_hole1_fr = place(origin: [1329.361 mm, 31.925 mm, 181.055 mm], z: [0, 0.173648, 0.984808], x: [1, 0, 0])
+  sketch probe_hole1_plan on probe_hole1_fr { outline = circle(d: 5.940 mm) }
+  probe_hole1 = cut(probe_hole1_plan, depth: 42.426 mm, from: -42.426 mm)
+  frame probe_hole2_fr = place(origin: [1329.361 mm, -140.836 mm, 118.175 mm], z: [0, -0.766044, 0.642788], x: [1, 0, 0])
+  sketch probe_hole2_plan on probe_hole2_fr { outline = circle(d: 5.940 mm) }
+  probe_hole2 = cut(probe_hole2_plan, depth: 42.426 mm, from: -42.426 mm)
+  frame probe_hole3_fr = place(origin: [1329.361 mm, -172.760 mm, -62.880 mm], z: [0, -0.939693, -0.342020], x: [1, 0, 0])
+  sketch probe_hole3_plan on probe_hole3_fr { outline = circle(d: 5.940 mm) }
+  probe_hole3 = cut(probe_hole3_plan, depth: 42.426 mm, from: -42.426 mm)
+  frame probe_hole4_fr = place(origin: [1329.361 mm, -31.925 mm, -181.055 mm], z: [0, -0.173648, -0.984808], x: [1, 0, 0])
+  sketch probe_hole4_plan on probe_hole4_fr { outline = circle(d: 5.940 mm) }
+  probe_hole4 = cut(probe_hole4_plan, depth: 42.426 mm, from: -42.426 mm)
+  frame probe_hole5_fr = place(origin: [1329.361 mm, 140.836 mm, -118.175 mm], z: [0, 0.766044, -0.642788], x: [1, 0, 0])
+  sketch probe_hole5_plan on probe_hole5_fr { outline = circle(d: 5.940 mm) }
+  probe_hole5 = cut(probe_hole5_plan, depth: 42.426 mm, from: -42.426 mm)
+  sketch strut_plan on xy(76.933 mm) { outline = ellipse(48.083 mm, 7.071 mm, center: [1456.640 mm, 0]) }
+  strut = extrude(strut_plan, 123.270 mm)
+  struts = spin(strut, count: 3, about: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

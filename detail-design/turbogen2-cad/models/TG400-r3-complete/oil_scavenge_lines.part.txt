@@ -1,0 +1,13 @@
+partdown 3
+part "Oil scavenge and suction lines" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#66752c"
+  made by bend then weld
+  oil_tank_to_pump = tube(along: [[279.200 mm, -91.900 mm, -452.500 mm], [325.300 mm, -91.900 mm, -452.500 mm], [325.300 mm, -91.900 mm, -388.900 mm], [346.501 mm, -91.900 mm, -388.900 mm]], d: 19.799 mm, bend: 20.352 mm)
+  oil_scavenge_alternator_front = tube(along: [[93.300 mm, 0, -127.300 mm], [93.300 mm, 0, -254.599 mm], [93.300 mm, -17.000 mm, -282.800 mm], [424.299 mm, -17.000 mm, -282.800 mm], [424.299 mm, -175.401 mm, -282.800 mm], [424.299 mm, -175.401 mm, -388.900 mm], [424.299 mm, -148.499 mm, -388.900 mm]], d: 14.100 mm, bend: 22.560 mm)
+  oil_scavenge_alternator_rear = tube(along: [[314.001 mm, 0, -127.300 mm], [314.001 mm, 0, -246.100 mm], [314.001 mm, -42.400 mm, -254.599 mm], [314.001 mm, -178.199 mm, -254.599 mm], [466.700 mm, -178.199 mm, -254.599 mm], [466.700 mm, -178.199 mm, -388.900 mm], [466.700 mm, -148.499 mm, -388.900 mm]], d: 14.100 mm, bend: 22.560 mm)
+  oil_scavenge_core_front = tube(along: [[460.300 mm, -17.000 mm, -237.700 mm], [460.300 mm, -17.000 mm, -265.900 mm], [496.400 mm, -17.000 mm, -294.200 mm], [496.400 mm, -175.401 mm, -294.200 mm], [520.399 mm, -175.401 mm, -294.200 mm], [520.399 mm, -175.401 mm, -388.900 mm], [520.399 mm, -148.499 mm, -388.900 mm]], d: 14.100 mm, bend: 11.520 mm)
+  oil_scavenge_core_aft = tube(along: [[1240.301 mm, 0, -82.200 mm], [1240.301 mm, 0, -362.000 mm], [1240.301 mm, 178.199 mm, -362.000 mm], [537.400 mm, 178.199 mm, -362.000 mm], [537.400 mm, 178.199 mm, -495.000 mm], [537.400 mm, -84.899 mm, -495.000 mm], [537.400 mm, -84.899 mm, -446.643 mm]], d: 16.999 mm, bend: 27.198 mm)
+  oil_scavenge_return = tube(along: [[346.501 mm, -56.600 mm, -424.299 mm], [314.001 mm, -56.600 mm, -424.299 mm], [279.200 mm, -56.600 mm, -424.299 mm]], d: 19.799 mm, bend: 31.678 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

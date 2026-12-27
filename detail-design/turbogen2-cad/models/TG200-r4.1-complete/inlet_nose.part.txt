@@ -1,0 +1,14 @@
+partdown 3
+part "Heated inlet nose" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#c9d2d8"
+  made by spin
+  // First-pass size, not for manufacture
+  // Hollow dome in front of the alternator; heating air leaves through the 2 mm gap behind it
+  sketch dome_plan on xz { outline = polygon([[-60.000 mm, 0], [-59.623 mm, 11.420 mm], [-58.496 mm, 22.697 mm], [-56.633 mm, 33.688 mm], [-54.058 mm, 44.256 mm], [-50.803 mm, 54.267 mm], [-46.910 mm, 63.596 mm], [-42.426 mm, 72.125 mm], [-37.409 mm, 79.747 mm], [-31.922 mm, 86.366 mm], [-26.033 mm, 91.899 mm], [-19.817 mm, 96.276 mm], [-13.351 mm, 99.443 mm], [-6.718 mm, 101.359 mm], [-2.000 mm, 101.943 mm], [-2.000 mm, 100.742 mm], [-6.584 mm, 100.166 mm], [-13.084 mm, 98.273 mm], [-19.420 mm, 95.143 mm], [-25.512 mm, 90.818 mm], [-31.283 mm, 85.350 mm], [-36.661 mm, 78.809 mm], [-41.578 mm, 71.276 mm], [-45.972 mm, 62.848 mm], [-49.787 mm, 53.629 mm], [-52.977 mm, 43.735 mm], [-55.500 mm, 33.292 mm], [-57.326 mm, 22.430 mm], [-58.430 mm, 11.286 mm], [-58.800 mm, 0]]) }
+  dome = revolve(dome_plan, axis: x)
+  // Seat on the alternator front flange
+  sketch spigot_plan on xz { outline = polygon([[-4.000 mm, 93.700 mm], [2.450 mm, 93.700 mm], [2.450 mm, 94.800 mm], [-3.000 mm, 94.800 mm], [-3.000 mm, 101.000 mm], [-4.000 mm, 101.000 mm]]) }
+  spigot = revolve(spigot_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

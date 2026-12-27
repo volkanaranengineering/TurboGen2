@@ -1,0 +1,16 @@
+partdown 3
+part "Inlet service plates, front part" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#93a7b5"
+  made by form then weld
+  // First-pass size, not for manufacture
+  // Clock 54: power bars. 126 and 342: coolant. 198: sensor leads. 270: oil
+  frame plate_fr = place(origin: [130.000 mm, -0.000 mm, -60.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch plate_plan on plate_fr { outline = (polygon([[-110.000 mm, 0], [-109.778 mm, 1.408 mm], [-109.119 mm, 2.781 mm], [-108.038 mm, 4.086 mm], [-106.562 mm, 5.290 mm], [-104.728 mm, 6.364 mm], [-102.580 mm, 7.281 mm], [-100.172 mm, 8.019 mm], [-97.562 mm, 8.560 mm], [-94.816 mm, 8.889 mm], [-92.000 mm, 9.000 mm], [113.450 mm, 9.000 mm], [113.450 mm, -9.000 mm], [-92.000 mm, -9.000 mm], [-94.816 mm, -8.889 mm], [-97.562 mm, -8.560 mm], [-100.172 mm, -8.019 mm], [-102.580 mm, -7.281 mm], [-104.728 mm, -6.364 mm], [-106.562 mm, -5.290 mm], [-108.038 mm, -4.086 mm], [-109.119 mm, -2.781 mm], [-109.778 mm, -1.408 mm]]) - polygon([[-109.000 mm, 0], [-108.791 mm, 1.251 mm], [-108.168 mm, 2.472 mm], [-107.147 mm, 3.632 mm], [-105.753 mm, 4.702 mm], [-104.021 mm, 5.657 mm], [-101.992 mm, 6.472 mm], [-99.718 mm, 7.128 mm], [-97.253 mm, 7.608 mm], [-94.659 mm, 7.902 mm], [-92.000 mm, 8.000 mm], [113.450 mm, 8.000 mm], [113.450 mm, -8.000 mm], [-92.000 mm, -8.000 mm], [-94.659 mm, -7.902 mm], [-97.253 mm, -7.608 mm], [-99.718 mm, -7.128 mm], [-101.992 mm, -6.472 mm], [-104.021 mm, -5.657 mm], [-105.753 mm, -4.702 mm], [-107.147 mm, -3.632 mm], [-108.168 mm, -2.472 mm], [-108.791 mm, -1.251 mm]])) + rect(1.000 mm, 17.000 mm, center: [-89.500 mm, 0]) }
+  plate = extrude(plate_plan, 106.200 mm)
+  plates = spin(plate, count: 5, about: x)
+  // Follow the inner wall
+  sketch hub_trim_plan on xz { outline = polygon([[-10.000 mm, 0], [260.000 mm, 0], [260.000 mm, 102.050 mm], [-10.000 mm, 102.050 mm]]) }
+  hub_trim = cut(hub_trim_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

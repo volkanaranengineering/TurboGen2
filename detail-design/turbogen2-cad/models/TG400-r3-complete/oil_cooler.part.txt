@@ -1,0 +1,46 @@
+partdown 3
+part "Oil to coolant cooler" {
+  material "6061-T6"
+  color "#8aa3a0"
+  made by cast then machine
+  sketch core_plan on xy(-473.800 mm) { outline = rect(274.315 mm, 79.214 mm, center: [487.899 mm, 115.999 mm], corner: 11.314 mm) }
+  core = extrude(core_plan, 141.400 mm)
+  sketch plate0_plan on xy(-473.800 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate0 = extrude(plate0_plan, 2.828 mm)
+  sketch plate1_plan on xy(-459.943 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate1 = extrude(plate1_plan, 2.828 mm)
+  sketch plate2_plan on xy(-446.086 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate2 = extrude(plate2_plan, 2.828 mm)
+  sketch plate3_plan on xy(-432.229 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate3 = extrude(plate3_plan, 2.828 mm)
+  sketch plate4_plan on xy(-418.372 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate4 = extrude(plate4_plan, 2.828 mm)
+  sketch plate5_plan on xy(-404.515 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate5 = extrude(plate5_plan, 2.828 mm)
+  sketch plate6_plan on xy(-390.657 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate6 = extrude(plate6_plan, 2.828 mm)
+  sketch plate7_plan on xy(-376.800 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate7 = extrude(plate7_plan, 2.828 mm)
+  sketch plate8_plan on xy(-362.943 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate8 = extrude(plate8_plan, 2.828 mm)
+  sketch plate9_plan on xy(-349.086 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate9 = extrude(plate9_plan, 2.828 mm)
+  sketch plate10_plan on xy(-335.229 mm) { outline = rect(282.800 mm, 87.700 mm, center: [487.899 mm, 115.999 mm], corner: 14.142 mm) }
+  plate10 = extrude(plate10_plan, 2.828 mm)
+  frame port0_fr = place(origin: [622.301 mm, 72.170 mm, -353.600 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 20.445 mm) }
+  port0 = extrude(port0_plan, 12.778 mm)
+  frame port1_fr = place(origin: [346.571 mm, 106.100 mm, -339.400 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 16.384 mm) }
+  port1 = extrude(port1_plan, 12.728 mm)
+  frame port2_fr = place(origin: [381.799 mm, 159.730 mm, -339.400 mm], z: [0.000000, -1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port2_plan on port2_fr { outline = circle(d: 16.384 mm) }
+  port2 = extrude(port2_plan, 12.728 mm)
+  frame port3_fr = place(origin: [335.233 mm, 131.752 mm, -438.401 mm], z: [0.742921, -0.669379, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port3_plan on port3_fr { outline = circle(d: 45.093 mm) }
+  port3 = extrude(port3_plan, 24.047 mm)
+  frame port4_fr = place(origin: [629.229 mm, 117.400 mm, -445.500 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port4_plan on port4_fr { outline = circle(d: 45.093 mm) }
+  port4 = extrude(port4_plan, 12.728 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

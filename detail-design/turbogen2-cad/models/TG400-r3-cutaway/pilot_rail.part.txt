@@ -1,0 +1,19 @@
+partdown 3
+part "Pilot fuel manifold" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#e0c23a"
+  made by bend then braze
+  // Second ring; feeds eight pilot tips in alternate injectors
+  sketch ring__plan on xz { outline = circle(d: 6.505 mm, center: [716.441 mm, 281.146 mm]) }
+  ring_ = revolve(ring__plan, axis: x)
+  leg0 = tube(along: [[716.441 mm, 198.800 mm, 198.800 mm], [715.451 mm, 189.950 mm, 189.950 mm]], d: 3.394 mm)
+  leg4 = tube(along: [[716.441 mm, -198.800 mm, -198.800 mm], [715.451 mm, -189.950 mm, -189.950 mm]], d: 3.394 mm)
+  leg5 = tube(along: [[716.441 mm, -0.000 mm, -281.146 mm], [715.451 mm, -0.000 mm, -268.630 mm]], d: 3.394 mm)
+  leg6 = tube(along: [[716.441 mm, 198.800 mm, -198.800 mm], [715.451 mm, 189.950 mm, -189.950 mm]], d: 3.394 mm)
+  leg7 = tube(along: [[716.441 mm, 281.146 mm, -0.000 mm], [715.451 mm, 268.630 mm, -0.000 mm]], d: 3.394 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

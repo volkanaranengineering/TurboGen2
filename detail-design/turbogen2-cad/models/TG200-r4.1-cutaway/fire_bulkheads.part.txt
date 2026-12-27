@@ -1,0 +1,20 @@
+partdown 3
+part "Fire bulkheads" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d98f3c"
+  made by form
+  // Separates the hot section from fuel, oil and electronics
+  sketch forward_plan on xz { outline = polygon([[490.000 mm, 187.100 mm], [490.400 mm, 187.100 mm], [490.400 mm, 237.000 mm], [490.000 mm, 237.000 mm]]) }
+  forward = revolve(forward_plan, axis: x)
+  // Closes the fire zone at the exhaust
+  sketch aft_plan on xz { outline = polygon([[900.000 mm, 145.015 mm], [900.400 mm, 145.015 mm], [900.400 mm, 202.000 mm], [900.000 mm, 202.000 mm]]) }
+  aft = revolve(aft_plan, axis: x)
+  // Sealed passage for the fuel feed
+  sketch service_holes_plan on yz(488.000 mm) { outline = circle(d: 14.000 mm, center: [220.000 mm, 0]) + circle(d: 12.000 mm, center: [217.700 mm, -32.000 mm]) + circle(d: 9.000 mm, center: [157.000 mm, 157.000 mm]) + circle(d: 9.000 mm, center: [-157.000 mm, -157.000 mm]) + circle(d: 14.000 mm, center: [205.000 mm, 90.000 mm]) + circle(d: 10.000 mm, center: [-182.000 mm, -114.000 mm]) }
+  service_holes = cut(service_holes_plan, depth: 6.000 mm, from: -6.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

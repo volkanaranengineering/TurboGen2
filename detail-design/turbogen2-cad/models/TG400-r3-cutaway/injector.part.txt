@@ -1,0 +1,15 @@
+partdown 3
+part "Fuel injector" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9bcbd"
+  made by machine then braze
+  arm = tube(along: [[-2.828 mm, 0, 186.676 mm], [-1.414 mm, 0, 231.931 mm], [26.870 mm, 0, 252.861 mm], [26.870 mm, 0, 260.215 mm]], d: 8.485 mm, bend: 5.657 mm)
+  sketch nozzle_plan on yz(-8.485 mm) { outline = circle(d: 14.142 mm, center: [0, 186.676 mm]) }
+  nozzle = extrude(nozzle_plan, 28.284 mm)
+  sketch foot_plan on xy(256.397 mm) { outline = rect(19.799 mm, 14.142 mm, center: [26.870 mm, 0], corner: 4.243 mm) }
+  foot = extrude(foot_plan, 5.657 mm)
+  sketch neck_plan on xy(253.710 mm) { outline = circle(d: 9.899 mm, center: [26.870 mm, 0]) }
+  neck = extrude(neck_plan, 18.243 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,148 @@
+{
+ "source": "TurboGen2 structural Volume II Rev D + refined TG200",
+ "rpm": 45000,
+ "axial_velocity": 205.0,
+ "stations": {
+  "front": 0.0,
+  "PMA_F": 32.0,
+  "PMA_mid": 134.0,
+  "PMA_A": 236.0,
+  "PMA_end": 268.0,
+  "coupling": 296.0,
+  "core_F": 351.0,
+  "impeller": 435.0,
+  "barrel_start": 470.0,
+  "barrel_end": 635.0,
+  "V1": 663.0,
+  "R1": 691.0,
+  "V2": 719.0,
+  "R2": 747.0,
+  "V3": 775.0,
+  "R3": 803.0,
+  "core_A": 862.0,
+  "exhaust": 890.0,
+  "outlet": 1095.0
+ },
+ "pma": {
+  "poles": 2,
+  "slots": 24,
+  "shaft_od": 32,
+  "shaft_id": 14.4,
+  "yoke_od": 70.0,
+  "magnet_od": 80.0,
+  "sleeve_od": 88.0,
+  "stator_id": 90.0,
+  "stator_od": 163.68,
+  "stack": 147.0,
+  "winding_length": 194.04000000000002,
+  "end_turn_id": 120,
+  "end_turn_od": 154,
+  "jacket_od": 179.52,
+  "bearing_od": 64
+ },
+ "compressor": {
+  "od": 215.86658760638784,
+  "eye": 134.0,
+  "hub": 44.0,
+  "exit_width": 11.0,
+  "mains": 15,
+  "splitters": 15,
+  "backsweep_deg": 18,
+  "diffuser_od": 345.38654017022054,
+  "diffuser_width_ratio": 1.1,
+  "eye_cm": 130
+ },
+ "burner": {
+  "shell_od": 374,
+  "shell_id": 370.8,
+  "liner_outer": 332,
+  "liner_inner": 196,
+  "injectors": 12
+ },
+ "shaft": {
+  "od": 38,
+  "id": 20,
+  "bearing_od": 76,
+  "carrier_od": 106
+ },
+ "exhaust": {
+  "outer_id": 282.3297307554779,
+  "outer_od": 284.8297307554779,
+  "inner_od": 110,
+  "inner_id": 107.5
+ },
+ "shield_od": 404,
+ "turbine": [
+  {
+   "vane": {
+    "x": 663.0,
+    "hub": 153.98912560507443,
+    "tip": 187.89268493452425,
+    "chord": 20.0,
+    "count": 34,
+    "swirl_in": 0.0,
+    "swirl_out": 378.1313166326968
+   },
+   "blade": {
+    "x": 691.0,
+    "hub": 149.95165726357732,
+    "tip": 191.9301532760214,
+    "chord": 22.0,
+    "count": 31,
+    "swirl_in": 372.429895400033,
+    "swirl_out": 18.93728127983229,
+    "root_area": 64.93082586617845,
+    "taper": 0.35,
+    "shroud_id": 193.11373832847275
+   }
+  },
+  {
+   "vane": {
+    "x": 719.0,
+    "hub": 145.03014796028614,
+    "tip": 196.85166257931255,
+    "chord": 20.0,
+    "count": 34,
+    "swirl_in": 18.78621121670741,
+    "swirl_out": 378.1313166326968
+   },
+   "blade": {
+    "x": 747.0,
+    "hub": 138.24706429228604,
+    "tip": 203.63474624731268,
+    "chord": 22.0,
+    "count": 31,
+    "swirl_in": 374.397919236765,
+    "swirl_out": 20.905305116564307,
+    "root_area": 64.93082586617845,
+    "taper": 0.35,
+    "shroud_id": 204.93337927497075
+   }
+  },
+  {
+   "vane": {
+    "x": 775.0,
+    "hub": 129.6304599841887,
+    "tip": 212.25135055541003,
+    "chord": 20.0,
+    "count": 34,
+    "swirl_in": 20.82306830035965,
+    "swirl_out": 378.1313166326968
+   },
+   "blade": {
+    "x": 803.0,
+    "hub": 117.46790843345495,
+    "tip": 224.41390210614375,
+    "chord": 22.0,
+    "count": 31,
+    "swirl_in": 376.28105923766697,
+    "swirl_out": 22.788445117466267,
+    "root_area": 73.04717909945074,
+    "taper": 0.2,
+    "shroud_id": 225.95746104523997
+   }
+  }
+ ],
+ "turbine_case_id": 255,
+ "turbine_case_od": 262
+}

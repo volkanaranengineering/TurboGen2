@@ -1,0 +1,10 @@
+partdown 3
+part "DC link capacitors" {
+  material "Film capacitor" (density: 1300 kg/m3)
+  color "#d8d2bd"
+  bought
+  // rough: placeholder size
+  sketch cans_plan on xy(216.000 mm) { outline = repeat(circle(d: 44.000 mm), at: [[16.000 mm, -120.000 mm], [16.000 mm, -72.000 mm], [16.000 mm, -24.000 mm], [16.000 mm, 24.000 mm], [16.000 mm, 72.000 mm], [16.000 mm, 120.000 mm]]) }
+  cans = extrude(cans_plan, 68.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

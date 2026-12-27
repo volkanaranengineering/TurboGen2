@@ -1,0 +1,21 @@
+partdown 3
+part "Fire detection loops" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d23b2a"
+  bought
+  sketch loop0_plan on xz { outline = circle(d: 2.600 mm, center: [548.000 mm, 199.950 mm]) }
+  loop0 = revolve(loop0_plan, axis: x)
+  sketch loop1_plan on xz { outline = circle(d: 2.600 mm, center: [800.000 mm, 199.950 mm]) }
+  loop1 = revolve(loop1_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  forward0 = tube(along: [[246.000 mm, 160.000 mm, -303.000 mm], [450.000 mm, 160.000 mm, -303.000 mm]], d: 2.600 mm)
+  post00 = tube(along: [[304.000 mm, 160.000 mm, -303.000 mm], [304.000 mm, 168.835 mm, -288.510 mm]], d: 2.400 mm)
+  post01 = tube(along: [[440.000 mm, 160.000 mm, -303.000 mm], [440.000 mm, 170.397 mm, -285.949 mm]], d: 2.400 mm)
+  forward1 = tube(along: [[252.000 mm, -14.000 mm, -306.000 mm], [366.000 mm, -14.000 mm, -306.000 mm]], d: 2.600 mm)
+  post10 = tube(along: [[292.000 mm, -14.000 mm, -306.000 mm], [292.000 mm, -33.340 mm, -294.244 mm]], d: 2.400 mm)
+  post11 = tube(along: [[343.000 mm, -14.000 mm, -306.000 mm], [343.000 mm, -33.340 mm, -294.244 mm]], d: 2.400 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

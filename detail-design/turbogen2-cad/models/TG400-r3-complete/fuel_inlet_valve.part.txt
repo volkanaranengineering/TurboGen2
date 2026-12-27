@@ -1,0 +1,21 @@
+partdown 3
+part "Upstream fuel shut-off valve" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d9c98a"
+  made by cast then machine
+  sketch body_plan on yz(572.800 mm) { outline = circle(d: 43.540 mm, center: [28.300 mm, -459.600 mm]) }
+  body = extrude(body_plan, 99.001 mm)
+  sketch solenoid_plan on yz(592.599 mm) { outline = circle(d: 62.200 mm, center: [28.300 mm, -459.600 mm]) }
+  solenoid = extrude(solenoid_plan, 48.089 mm)
+  sketch hex0_plan on yz(572.800 mm) { outline = ngon(6, across: 49.760 mm, center: [28.300 mm, -459.600 mm]) }
+  hex0 = extrude(hex0_plan, 14.142 mm)
+  sketch hex1_plan on yz(657.659 mm) { outline = ngon(6, across: 49.760 mm, center: [28.300 mm, -459.600 mm]) }
+  hex1 = extrude(hex1_plan, 14.142 mm)
+  frame port0_fr = place(origin: [671.729 mm, 28.300 mm, -459.600 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port0_plan on port0_fr { outline = circle(d: 24.648 mm) }
+  port0 = extrude(port0_plan, 12.728 mm)
+  frame port1_fr = place(origin: [572.871 mm, 28.300 mm, -459.600 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch port1_plan on port1_fr { outline = circle(d: 24.648 mm) }
+  port1 = extrude(port1_plan, 12.728 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

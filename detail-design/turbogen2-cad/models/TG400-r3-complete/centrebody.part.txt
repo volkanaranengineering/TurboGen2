@@ -1,0 +1,10 @@
+partdown 3
+part "Centrebody fairing" {
+  material "6061-T6"
+  color "#d3d6d8"
+  made by spin
+  // Leads the flow into the impeller eye
+  sketch rear_cone_plan on xz { outline = polygon([[519.087 mm, 47.991 mm], [519.986 mm, 47.132 mm], [521.929 mm, 45.377 mm], [523.934 mm, 43.680 mm], [526.004 mm, 42.049 mm], [528.142 mm, 40.493 mm], [530.352 mm, 39.023 mm], [532.638 mm, 37.649 mm], [535.003 mm, 36.378 mm], [537.450 mm, 35.222 mm], [539.984 mm, 34.188 mm], [542.608 mm, 33.288 mm], [545.325 mm, 32.530 mm], [548.139 mm, 31.924 mm], [551.054 mm, 31.480 mm], [554.073 mm, 31.206 mm], [555.220 mm, 31.172 mm], [555.220 mm, 29.557 mm], [554.073 mm, 29.368 mm], [551.054 mm, 29.641 mm], [548.139 mm, 30.086 mm], [545.325 mm, 30.692 mm], [542.608 mm, 31.450 mm], [539.984 mm, 32.350 mm], [537.450 mm, 33.383 mm], [535.003 mm, 34.540 mm], [532.638 mm, 35.810 mm], [530.352 mm, 37.185 mm], [528.142 mm, 38.655 mm], [526.004 mm, 40.210 mm], [523.259 mm, 41.861 mm], [519.087 mm, 41.861 mm]]) }
+  rear_cone = revolve(rear_cone_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

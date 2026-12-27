@@ -1,0 +1,11 @@
+partdown 3
+part "Alternator cover bolts" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch washers_plan on yz(3.536 mm) { outline = repeat(circle(d: 14.142 mm), at: [[122.753 mm, 24.417 mm], [104.065 mm, 69.534 mm], [69.534 mm, 104.065 mm], [24.417 mm, 122.753 mm], [-24.417 mm, 122.753 mm], [-69.534 mm, 104.065 mm], [-104.065 mm, 69.534 mm], [-122.753 mm, 24.417 mm], [-122.753 mm, -24.417 mm], [-104.065 mm, -69.534 mm], [-69.534 mm, -104.065 mm], [-24.417 mm, -122.753 mm], [24.417 mm, -122.753 mm], [69.534 mm, -104.065 mm], [104.065 mm, -69.534 mm], [122.753 mm, -24.417 mm]]) }
+  washers = extrude(washers_plan, 1.414 mm, down: true)
+  sketch heads_plan on yz(3.536 mm) { outline = repeat(ngon(6, across: 11.314 mm), at: [[122.753 mm, 24.417 mm], [104.065 mm, 69.534 mm], [69.534 mm, 104.065 mm], [24.417 mm, 122.753 mm], [-24.417 mm, 122.753 mm], [-69.534 mm, 104.065 mm], [-104.065 mm, 69.534 mm], [-122.753 mm, 24.417 mm], [-122.753 mm, -24.417 mm], [-104.065 mm, -69.534 mm], [-69.534 mm, -104.065 mm], [-24.417 mm, -122.753 mm], [24.417 mm, -122.753 mm], [69.534 mm, -104.065 mm], [104.065 mm, -69.534 mm], [122.753 mm, -24.417 mm]]) }
+  heads = extrude(heads_plan, 6.364 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

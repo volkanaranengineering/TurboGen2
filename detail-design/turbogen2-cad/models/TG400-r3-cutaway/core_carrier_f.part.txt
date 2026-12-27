@@ -1,0 +1,14 @@
+partdown 3
+part "Front damper housing" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#9aa3aa"
+  made by machine
+  // Squeeze film land with a central oil groove, and seal seat
+  sketch carrier_plan on xz { outline = polygon([[462.448 mm, 52.326 mm], [482.954 mm, 52.326 mm], [483.661 mm, 45.162 mm], [492.853 mm, 45.162 mm], [492.853 mm, 47.920 mm], [499.924 mm, 47.920 mm], [499.924 mm, 45.162 mm], [509.117 mm, 45.162 mm], [515.481 mm, 38.303 mm], [519.016 mm, 38.303 mm], [519.016 mm, 48.058 mm], [518.100 mm, 48.934 mm], [516.268 mm, 50.774 mm], [514.487 mm, 52.643 mm], [512.752 mm, 54.530 mm], [511.061 mm, 56.427 mm], [509.410 mm, 58.324 mm], [507.795 mm, 60.212 mm], [506.213 mm, 62.080 mm], [504.659 mm, 63.920 mm], [503.131 mm, 65.722 mm], [501.625 mm, 67.477 mm], [500.137 mm, 69.175 mm], [498.664 mm, 70.806 mm], [497.203 mm, 72.361 mm], [495.748 mm, 73.831 mm], [494.298 mm, 75.206 mm], [492.712 mm, 76.584 mm], [492.712 mm, 74.953 mm], [470.933 mm, 74.953 mm], [462.448 mm, 70.711 mm]]) }
+  carrier = revolve(carrier_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

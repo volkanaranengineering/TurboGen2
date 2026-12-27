@@ -1,0 +1,11 @@
+partdown 3
+part "Exhaust flange bolts, M4 with small flange head" {
+  material "Waspaloy" (density: 8190 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch washers_plan on yz(894.000 mm) { outline = repeat(circle(d: 7.400 mm), at: [[145.048 mm, 19.096 mm], [135.164 mm, 55.987 mm], [116.068 mm, 89.062 mm], [89.062 mm, 116.068 mm], [55.987 mm, 135.164 mm], [19.096 mm, 145.048 mm], [-19.096 mm, 145.048 mm], [-55.987 mm, 135.164 mm], [-89.062 mm, 116.068 mm], [-116.068 mm, 89.062 mm], [-135.164 mm, 55.987 mm], [-145.048 mm, 19.096 mm], [-145.048 mm, -19.096 mm], [-135.164 mm, -55.987 mm], [-116.068 mm, -89.062 mm], [-89.062 mm, -116.068 mm], [-55.987 mm, -135.164 mm], [-19.096 mm, -145.048 mm], [19.096 mm, -145.048 mm], [55.987 mm, -135.164 mm], [89.062 mm, -116.068 mm], [116.068 mm, -89.062 mm], [135.164 mm, -55.987 mm], [145.048 mm, -19.096 mm]]) }
+  washers = extrude(washers_plan, 0.740 mm)
+  sketch heads_plan on yz(894.000 mm) { outline = repeat(ngon(6, across: 5.920 mm), at: [[145.048 mm, 19.096 mm], [135.164 mm, 55.987 mm], [116.068 mm, 89.062 mm], [89.062 mm, 116.068 mm], [55.987 mm, 135.164 mm], [19.096 mm, 145.048 mm], [-19.096 mm, 145.048 mm], [-55.987 mm, 135.164 mm], [-89.062 mm, 116.068 mm], [-116.068 mm, 89.062 mm], [-135.164 mm, 55.987 mm], [-145.048 mm, 19.096 mm], [-145.048 mm, -19.096 mm], [-135.164 mm, -55.987 mm], [-116.068 mm, -89.062 mm], [-89.062 mm, -116.068 mm], [-55.987 mm, -135.164 mm], [-19.096 mm, -145.048 mm], [19.096 mm, -145.048 mm], [55.987 mm, -135.164 mm], [89.062 mm, -116.068 mm], [116.068 mm, -89.062 mm], [135.164 mm, -55.987 mm], [145.048 mm, -19.096 mm]]) }
+  heads = extrude(heads_plan, 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

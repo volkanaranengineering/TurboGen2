@@ -1,0 +1,10 @@
+partdown 3
+part "SiC power modules" {
+  material "6061-T6"
+  color "#3d444b"
+  bought
+  // rough: six half bridge modules, a placeholder layout
+  sketch modules_plan on xy(330.926 mm) { outline = repeat(rect(79.196 mm, 130.108 mm, corner: 4.243 mm), at: [[268.701 mm, -135.765 mm], [268.701 mm, 135.765 mm], [362.039 mm, -135.765 mm], [362.039 mm, 135.765 mm], [455.377 mm, -135.765 mm], [455.377 mm, 135.765 mm]]) }
+  modules = extrude(modules_plan, 24.042 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

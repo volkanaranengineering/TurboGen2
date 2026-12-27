@@ -1,0 +1,55 @@
+partdown 3
+part "Fire shroud" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d0d3d4"
+  made by form then weld
+  // Fireproof shroud between the two bulkheads
+  sketch shield_plan on xz { outline = polygon([[693.532 mm, 284.752 mm], [1272.795 mm, 284.752 mm], [1272.795 mm, 285.672 mm], [693.532 mm, 285.672 mm]]) }
+  shield = revolve(shield_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead0_plan on xz { outline = polygon([[786.303 mm, 285.247 mm], [789.131 mm, 287.934 mm], [794.788 mm, 287.934 mm], [797.616 mm, 285.247 mm]]) }
+  bead0 = revolve(bead0_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead1_plan on xz { outline = polygon([[892.369 mm, 285.247 mm], [895.197 mm, 287.934 mm], [900.854 mm, 287.934 mm], [903.682 mm, 285.247 mm]]) }
+  bead1 = revolve(bead1_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead2_plan on xz { outline = polygon([[998.435 mm, 285.247 mm], [1001.263 mm, 287.934 mm], [1006.920 mm, 287.934 mm], [1009.748 mm, 285.247 mm]]) }
+  bead2 = revolve(bead2_plan, axis: x)
+  // Rolled stiffening bead
+  sketch bead3_plan on xz { outline = polygon([[1104.501 mm, 285.247 mm], [1107.329 mm, 287.934 mm], [1112.986 mm, 287.934 mm], [1115.814 mm, 285.247 mm]]) }
+  bead3 = revolve(bead3_plan, axis: x)
+  frame arm0 = place(origin: [1192.182 mm, 156.256 mm, -163.658 mm], z: [0, 0.69056, -0.72327], x: [1, 0, 0])
+  sketch arm_slot0_plan on arm0 { outline = rect(31.113 mm, 59.397 mm, corner: 5.657 mm) }
+  arm_slot0 = cut(arm_slot0_plan, depth: 98.995 mm, from: -98.995 mm)
+  frame arm1 = place(origin: [1192.182 mm, -156.256 mm, -163.658 mm], z: [0, -0.69056, -0.72327], x: [1, 0, 0])
+  sketch arm_slot1_plan on arm1 { outline = rect(31.113 mm, 59.397 mm, corner: 5.657 mm) }
+  arm_slot1 = cut(arm_slot1_plan, depth: 98.995 mm, from: -98.995 mm)
+  // Oil line passage
+  sketch pipe_slot_plan on xy(-212.132 mm) { outline = rect(50.912 mm, 28.284 mm, center: [1231.073 mm, 0], corner: 11.314 mm) }
+  pipe_slot = cut(pipe_slot_plan, depth: 113.137 mm)
+  frame feed_hole_fr = place(origin: [707.248 mm, 268.701 mm, 0], z: [0, 1.000000, 0.000000], x: [1, 0, 0])
+  sketch feed_hole_plan on feed_hole_fr { outline = circle(d: 19.799 mm) }
+  feed_hole = cut(feed_hole_plan, depth: 35.355 mm, from: -35.355 mm)
+  frame air_hole_fr = place(origin: [1230.366 mm, 255.549 mm, -83.033 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_hole_plan on air_hole_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 28.001 mm) }
+  air_hole = cut(air_hole_plan, depth: 35.355 mm, from: -35.355 mm)
+  frame agent_hole_fr = place(origin: [729.734 mm, -227.722 mm, -142.628 mm], z: [0, -0.847493, -0.530807], x: [1, 0, 0])
+  sketch agent_hole_plan on agent_hole_fr { outline = circle(d: 16.971 mm) }
+  agent_hole = cut(agent_hole_plan, depth: 35.355 mm, from: -35.355 mm)
+  sketch pilot_hole_plan on xz(-254.558 mm) { outline = circle(d: 16.971 mm, center: [716.441 mm, -45.255 mm]) }
+  pilot_hole = cut(pilot_hole_plan, depth: 56.569 mm)
+  frame igniter_hole0_fr = place(origin: [728.320 mm, 190.000 mm, 190.000 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch igniter_hole0_plan on igniter_hole0_fr { outline = circle(d: 19.799 mm) }
+  igniter_hole0 = cut(igniter_hole0_plan, depth: 35.355 mm, from: -35.355 mm)
+  frame igniter_hole1_fr = place(origin: [728.320 mm, -190.000 mm, -190.000 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch igniter_hole1_plan on igniter_hole1_fr { outline = circle(d: 19.799 mm) }
+  igniter_hole1 = cut(igniter_hole1_plan, depth: 35.355 mm, from: -35.355 mm)
+  frame stub_hole0_fr = place(origin: [844.285 mm, -0.000 mm, -268.701 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch stub_hole0_plan on stub_hole0_fr { outline = circle(d: 14.142 mm) }
+  stub_hole0 = cut(stub_hole0_plan, depth: 35.355 mm, from: -35.355 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

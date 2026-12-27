@@ -1,0 +1,16 @@
+partdown 3
+part "Fire bulkheads" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d98f3c"
+  made by form
+  // Separates the hot section from fuel, oil and electronics
+  sketch forward_plan on xz { outline = polygon([[692.967 mm, 264.600 mm], [693.532 mm, 264.600 mm], [693.532 mm, 335.169 mm], [692.967 mm, 335.169 mm]]) }
+  forward = revolve(forward_plan, axis: x)
+  // Closes the fire zone at the exhaust
+  sketch aft_plan on xz { outline = polygon([[1272.795 mm, 205.082 mm], [1273.361 mm, 205.082 mm], [1273.361 mm, 285.672 mm], [1272.795 mm, 285.672 mm]]) }
+  aft = revolve(aft_plan, axis: x)
+  // Sealed passage for the fuel feed
+  sketch service_holes_plan on yz(690.138 mm) { outline = circle(d: 19.799 mm, center: [311.127 mm, 0]) + circle(d: 16.971 mm, center: [307.874 mm, -45.255 mm]) + circle(d: 12.728 mm, center: [222.032 mm, 222.032 mm]) + circle(d: 12.728 mm, center: [-222.032 mm, -222.032 mm]) + circle(d: 19.799 mm, center: [289.914 mm, 127.279 mm]) + circle(d: 14.142 mm, center: [-257.387 mm, -161.220 mm]) }
+  service_holes = cut(service_holes_plan, depth: 8.485 mm, from: -8.485 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

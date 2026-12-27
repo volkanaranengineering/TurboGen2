@@ -1,0 +1,18 @@
+partdown 3
+part "Heated inlet nose" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#c9d2d8"
+  made by spin
+  // First-pass size, not for manufacture
+  // Hollow dome in front of the alternator; heating air leaves through the 2 mm gap behind it
+  sketch dome_plan on xz { outline = polygon([[-84.853 mm, 0], [-84.319 mm, 16.151 mm], [-82.725 mm, 32.099 mm], [-80.091 mm, 47.643 mm], [-76.450 mm, 62.588 mm], [-71.847 mm, 76.746 mm], [-66.341 mm, 89.938 mm], [-60.000 mm, 102.000 mm], [-52.905 mm, 112.779 mm], [-45.144 mm, 122.140 mm], [-36.816 mm, 129.965 mm], [-28.025 mm, 136.155 mm], [-18.882 mm, 140.633 mm], [-9.501 mm, 143.343 mm], [-2.828 mm, 144.170 mm], [-2.828 mm, 142.470 mm], [-9.310 mm, 141.656 mm], [-18.504 mm, 138.979 mm], [-27.465 mm, 134.553 mm], [-36.080 mm, 128.436 mm], [-44.242 mm, 120.703 mm], [-51.847 mm, 111.452 mm], [-58.800 mm, 100.800 mm], [-65.014 mm, 88.880 mm], [-70.410 mm, 75.843 mm], [-74.921 mm, 61.851 mm], [-78.489 mm, 47.082 mm], [-81.071 mm, 31.721 mm], [-82.633 mm, 15.961 mm], [-83.156 mm, 0]]) }
+  dome = revolve(dome_plan, axis: x)
+  // Seat on the alternator front flange
+  sketch spigot_plan on xz { outline = polygon([[-5.657 mm, 132.512 mm], [3.465 mm, 132.512 mm], [3.465 mm, 134.067 mm], [-4.243 mm, 134.067 mm], [-4.243 mm, 142.836 mm], [-5.657 mm, 142.836 mm]]) }
+  spigot = revolve(spigot_plan, axis: x)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

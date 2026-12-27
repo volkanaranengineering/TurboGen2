@@ -1,0 +1,14 @@
+partdown 3
+part "Oil pressure lines" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#a5b93f"
+  made by bend then weld
+  oil_pump_to_filter = tube(along: [[370.500 mm, -34.241 mm, -370.500 mm], [370.500 mm, -21.200 mm, -370.500 mm]], d: 14.100 mm)
+  oil_filter_to_heater = tube(along: [[518.437 mm, 21.882 mm, -370.500 mm], [528.064 mm, 24.818 mm, -370.500 mm]], d: 14.100 mm)
+  oil_heater_to_cooler = tube(along: [[622.301 mm, 67.901 mm, -353.600 mm], [622.301 mm, 72.099 mm, -353.600 mm]], d: 14.100 mm)
+  oil_feed_core_front = tube(along: [[346.501 mm, 106.100 mm, -339.400 mm], [325.300 mm, 106.100 mm, -339.400 mm], [325.300 mm, 106.100 mm, -277.200 mm], [325.300 mm, 17.000 mm, -277.200 mm], [470.901 mm, 17.000 mm, -277.200 mm], [470.901 mm, 17.000 mm, -237.700 mm]], d: 11.300 mm, bend: 18.079 mm)
+  oil_feed_alternator_rear = tube(along: [[336.600 mm, 17.000 mm, -277.200 mm], [336.600 mm, 0, -268.701 mm], [336.600 mm, 0, -127.300 mm]], d: 11.300 mm, bend: 18.079 mm)
+  oil_feed_alternator_front = tube(along: [[325.300 mm, 28.300 mm, -277.200 mm], [73.500 mm, 28.300 mm, -277.200 mm], [73.500 mm, 0, -261.600 mm], [73.500 mm, 0, -127.300 mm]], d: 11.300 mm, bend: 18.079 mm)
+  oil_feed_core_aft = tube(along: [[381.799 mm, 159.800 mm, -339.400 mm], [381.799 mm, 178.199 mm, -339.400 mm], [1219.100 mm, 178.199 mm, -339.400 mm], [1219.100 mm, 0, -339.400 mm], [1219.100 mm, 0, -82.200 mm]], d: 11.300 mm, bend: 17.663 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

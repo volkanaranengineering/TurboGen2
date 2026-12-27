@@ -1,0 +1,9 @@
+partdown 3
+part "Inner case screws" {
+  material "A-286" (density: 7940 kg/m3)
+  color "#b9bcbd"
+  bought
+  sketch heads_plan on yz(461.900 mm) { outline = repeat(circle(d: 7.000 mm), at: [[67.500 mm, 0], [58.457 mm, 33.750 mm], [33.750 mm, 58.457 mm], [0.000 mm, 67.500 mm], [-33.750 mm, 58.457 mm], [-58.457 mm, 33.750 mm], [-67.500 mm, 0.000 mm], [-58.457 mm, -33.750 mm], [-33.750 mm, -58.457 mm], [-0.000 mm, -67.500 mm], [33.750 mm, -58.457 mm], [58.457 mm, -33.750 mm]]) }
+  heads = extrude(heads_plan, 2.100 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Exciter 2 bracket" {
+  material "2219-T87" (density: 2840 kg/m3)
+  color "#8d9aa5"
+  made by cut
+  sketch plate_plan on xy(171.050 mm) { outline = rect(64.000 mm, 57.950 mm, center: [417.000 mm, 183.025 mm], corner: 2.000 mm) }
+  plate = extrude(plate_plan, 1.950 mm)
+  sketch tab_plan on xy(171.050 mm) { outline = rect(64.000 mm, 1.950 mm, center: [417.000 mm, 155.025 mm]) }
+  tab = extrude(tab_plan, 20.950 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

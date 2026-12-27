@@ -1,0 +1,11 @@
+partdown 3
+part "Rectifier coolant adapters" {
+  material "6061-T6"
+  color "#64879c"
+  made by machine
+  sketch block0_plan on xy(301.227 mm) { outline = rect(16.829 mm, 48.083 mm, center: [203.647 mm, -193.747 mm], corner: 4.243 mm) }
+  block0 = extrude(block0_plan, 42.426 mm)
+  sketch block1_plan on xy(301.227 mm) { outline = rect(16.829 mm, 48.083 mm, center: [203.647 mm, 158.392 mm], corner: 4.243 mm) }
+  block1 = extrude(block1_plan, 42.426 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

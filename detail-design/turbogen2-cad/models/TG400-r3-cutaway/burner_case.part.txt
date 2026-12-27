@@ -1,0 +1,45 @@
+partdown 3
+part "Burner pressure case" {
+  material "Inconel 718" (density: 8220 kg/m3)
+  color "#b08d6a"
+  made by spin then weld then machine
+  param shell_od = 528.916 mm "Shell outside diameter"
+  // Pressure shell and rear cone
+  sketch shell_plan on xz { outline = polygon([[687.308 mm, 262.195 mm], [895.197 mm, 262.195 mm], [905.097 mm, 178.898 mm], [910.754 mm, 178.898 mm], [910.754 mm, 199.404 mm], [906.369 mm, 199.404 mm], [898.733 mm, shell_od / 2], [692.965 mm, shell_od / 2], [692.965 mm, 280.014 mm], [687.308 mm, 280.014 mm]]) }
+  shell = revolve(shell_plan, axis: x)
+  sketch injector_boss_plan on xy(262.761 mm) { outline = circle(d: 18.102 mm, center: [708.521 mm, 0]) }
+  injector_boss = extrude(injector_boss_plan, 6.364 mm)
+  injector_boss_set = spin(injector_boss, count: 16, about: x)
+  sketch injector_hole_plan on xy(278.600 mm) { outline = circle(d: 12.728 mm, center: [708.521 mm, 0]) }
+  injector_hole = cut(injector_hole_plan, depth: 31.113 mm)
+  injector_holes = spin(injector_hole, count: 16, about: x)
+  frame igniter_boss0_fr = place(origin: [728.322 mm, 185.800 mm, 185.800 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch igniter_boss0_plan on igniter_boss0_fr { outline = circle(d: 19.799 mm) }
+  igniter_boss0 = extrude(igniter_boss0_plan, 8.485 mm)
+  frame igniter_hole0_fr = place(origin: [728.322 mm, 181.400 mm, 181.400 mm], z: [0, 0.707107, 0.707107], x: [1, 0, 0])
+  sketch igniter_hole0_plan on igniter_hole0_fr { outline = circle(d: 11.597 mm) }
+  igniter_hole0 = cut(igniter_hole0_plan, depth: 19.799 mm, from: -19.799 mm)
+  frame igniter_boss1_fr = place(origin: [728.322 mm, -185.800 mm, -185.800 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch igniter_boss1_plan on igniter_boss1_fr { outline = circle(d: 19.799 mm) }
+  igniter_boss1 = extrude(igniter_boss1_plan, 8.485 mm)
+  frame igniter_hole1_fr = place(origin: [728.322 mm, -181.400 mm, -181.400 mm], z: [0, -0.707107, -0.707107], x: [1, 0, 0])
+  sketch igniter_hole1_plan on igniter_hole1_fr { outline = circle(d: 11.597 mm) }
+  igniter_hole1 = cut(igniter_hole1_plan, depth: 19.799 mm, from: -19.799 mm)
+  frame pin_hole2_fr = place(origin: [707.107 mm, -213.304 mm, -142.525 mm], z: [0, -0.831470, -0.555570], x: [1, 0, 0])
+  sketch pin_hole2_plan on pin_hole2_fr { outline = circle(d: 7.354 mm) }
+  pin_hole2 = cut(pin_hole2_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame pin_hole3_fr = place(origin: [707.107 mm, 16.778 mm, -255.989 mm], z: [0, 0.065403, -0.997859], x: [1, 0, 0])
+  sketch pin_hole3_plan on pin_hole3_fr { outline = circle(d: 7.354 mm) }
+  pin_hole3 = cut(pin_hole3_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame pin_hole4_fr = place(origin: [707.107 mm, 230.082 mm, -113.464 mm], z: [0, 0.896873, -0.442289], x: [1, 0, 0])
+  sketch pin_hole4_plan on pin_hole4_fr { outline = circle(d: 7.354 mm) }
+  pin_hole4 = cut(pin_hole4_plan, depth: 11.314 mm, from: -11.314 mm)
+  frame pin_hole5_fr = place(origin: [707.107 mm, 213.304 mm, 142.525 mm], z: [0, 0.831470, 0.555570], x: [1, 0, 0])
+  sketch pin_hole5_plan on pin_hole5_fr { outline = circle(d: 7.354 mm) }
+  pin_hole5 = cut(pin_hole5_plan, depth: 11.314 mm, from: -11.314 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 593.970 mm], [-593.970 mm, 593.970 mm], [-593.970 mm, -216.187 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

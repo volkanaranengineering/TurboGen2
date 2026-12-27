@@ -1,0 +1,23 @@
+partdown 3
+part "Stator winding" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#c9753d"
+  made by "coil winding" then "varnish dipping"
+  // Copper in the slots
+  sketch bars_plan on yz(53.000 mm) { outline = spin(rect(15.000 mm, 3.466 mm, center: [55.000 mm, 0], corner: 0.800 mm), count: 36) }
+  bars = extrude(bars_plan, 162.000 mm)
+  // End turns
+  sketch end_turns0_plan on xz { outline = polygon([[24.000 mm, 47.500 mm], [52.500 mm, 47.500 mm], [52.500 mm, 63.000 mm], [24.000 mm, 63.000 mm], [19.000 mm, 58.000 mm], [19.000 mm, 52.500 mm]]) }
+  end_turns0 = revolve(end_turns0_plan, axis: x)
+  sketch lacing0_plan on yz(18.000 mm) { outline = spin(rect(26.000 mm, 1.100 mm, center: [55.250 mm, 0], turn: 24 deg), count: 72) }
+  lacing0 = cut(lacing0_plan, depth: 4.000 mm, from: -4.000 mm)
+  // End turns
+  sketch end_turns1_plan on xz { outline = polygon([[215.500 mm, 47.500 mm], [244.000 mm, 47.500 mm], [249.000 mm, 52.500 mm], [249.000 mm, 58.000 mm], [244.000 mm, 63.000 mm], [215.500 mm, 63.000 mm]]) }
+  end_turns1 = revolve(end_turns1_plan, axis: x)
+  sketch lacing1_plan on yz(250.000 mm) { outline = spin(rect(26.000 mm, 1.100 mm, center: [55.250 mm, 0], turn: 24 deg), count: 72) }
+  lacing1 = cut(lacing1_plan, depth: 4.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,44 @@
+partdown 3
+part "Fire seal frames and oil line fittings" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#a9b4bb"
+  made by machine then weld
+  frame base_fr0 = place(origin: [1192.182 mm, 191.414 mm, -200.481 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  frame rail_fr0 = place(origin: [1192.182 mm, 202.157 mm, -211.733 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  frame lip_fr0 = place(origin: [1192.182 mm, 203.427 mm, -213.063 mm], z: [0, 0.690562, -0.723273], x: [1, 0, 0])
+  // Frame around the mount arm slot
+  sketch base0_plan on base_fr0 { outline = rect(70.711 mm, 104.652 mm, corner: 5.657 mm) - rect(31.113 mm, 59.397 mm, corner: 5.657 mm) }
+  base0 = extrude(base0_plan, 15.556 mm)
+  sketch rail0_plan on rail_fr0 { outline = rect(70.711 mm, 5.657 mm, center: [0, 49.497 mm]) + rect(70.711 mm, 5.657 mm, center: [0, -49.497 mm]) }
+  rail0 = extrude(rail0_plan, 1.838 mm)
+  sketch lip0_plan on lip_fr0 { outline = rect(70.711 mm, 11.314 mm, center: [0, 46.669 mm]) + rect(70.711 mm, 11.314 mm, center: [0, -46.669 mm]) }
+  lip0 = extrude(lip0_plan, 1.697 mm)
+  frame base_fr1 = place(origin: [1192.182 mm, -191.414 mm, -200.481 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  frame rail_fr1 = place(origin: [1192.182 mm, -202.157 mm, -211.733 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  frame lip_fr1 = place(origin: [1192.182 mm, -203.427 mm, -213.063 mm], z: [0, -0.690562, -0.723273], x: [1, 0, 0])
+  // Frame around the mount arm slot
+  sketch base1_plan on base_fr1 { outline = rect(70.711 mm, 104.652 mm, corner: 5.657 mm) - rect(31.113 mm, 59.397 mm, corner: 5.657 mm) }
+  base1 = extrude(base1_plan, 15.556 mm)
+  sketch rail1_plan on rail_fr1 { outline = rect(70.711 mm, 5.657 mm, center: [0, 49.497 mm]) + rect(70.711 mm, 5.657 mm, center: [0, -49.497 mm]) }
+  rail1 = extrude(rail1_plan, 1.838 mm)
+  sketch lip1_plan on lip_fr1 { outline = rect(70.711 mm, 11.314 mm, center: [0, 46.669 mm]) + rect(70.711 mm, 11.314 mm, center: [0, -46.669 mm]) }
+  lip1 = extrude(lip1_plan, 1.697 mm)
+  // Closing plate for the oil line slot, with one steel fitting round the shared sleeve
+  sketch oil_plate_plan on xy(-292.743 mm) { outline = rect(65.054 mm, 56.569 mm, center: [1231.073 mm, 0], corner: 5.657 mm) - slot(from: [1221.881 mm, 0], to: [1240.265 mm, 0], width: 23.617 mm) }
+  oil_plate = extrude(oil_plate_plan, 15.556 mm)
+  // Follow the shroud and its bead
+  sketch seat_plan on xz { outline = polygon([[1131.371 mm, 0], [1273.216 mm, 0], [1273.216 mm, 285.742 mm], [1222.729 mm, 285.742 mm], [1222.729 mm, 288.076 mm], [1209.718 mm, 288.076 mm], [1209.718 mm, 285.742 mm], [1131.371 mm, 285.742 mm]]) }
+  seat = cut(seat_plan, axis: x)
+  sketch unions_plan on xy(-304.056 mm) { outline = slot(from: [1221.881 mm, 0], to: [1240.265 mm, 0], width: 31.961 mm) - slot(from: [1221.881 mm, 0], to: [1240.265 mm, 0], width: 23.617 mm) }
+  unions = extrude(unions_plan, 12.021 mm)
+  frame air_collar_fr = place(origin: [1230.366 mm, 266.310 mm, -86.529 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_collar_plan on air_collar_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 27.719 mm) - circle(d: 23.617 mm, center: [-11.314 mm, 0]) - circle(d: 15.132 mm, center: [11.314 mm, 0]) }
+  air_collar = extrude(air_collar_plan, 12.728 mm)
+  frame air_flange_fr = place(origin: [1230.366 mm, 271.824 mm, -88.321 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch air_flange_plan on air_flange_fr { outline = slot(from: [-11.314 mm, 0], to: [11.314 mm, 0], width: 33.375 mm) - circle(d: 23.617 mm, center: [-11.314 mm, 0]) - circle(d: 15.132 mm, center: [11.314 mm, 0]) }
+  air_flange = extrude(air_flange_plan, 2.263 mm)
+  // Cup that holds the exhaust seal on the aft bulkhead
+  sketch cup_plan on xz { outline = polygon([[1273.432 mm, 206.496 mm], [1286.301 mm, 206.496 mm], [1286.301 mm, 203.102 mm], [1287.715 mm, 203.102 mm], [1287.715 mm, 207.910 mm], [1274.704 mm, 207.910 mm], [1274.704 mm, 219.790 mm], [1273.432 mm, 219.790 mm]]) }
+  cup = revolve(cup_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Closed rear bearing cover" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#8a8f86"
+  made by turn
+  // Bolted cover in place of the aft labyrinth; leaves room for rotor movement behind the wide lock nut
+  sketch cover_plan on xz { outline = polygon([[1252.993 mm, 0], [1258.721 mm, 0], [1258.721 mm, 0.014 mm], [1261.478 mm, 0.014 mm], [1261.478 mm, 53.033 mm], [1258.721 mm, 53.033 mm], [1258.721 mm, 39.929 mm], [1252.993 mm, 39.929 mm]]) }
+  cover = revolve(cover_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Bearing outer race" {
+  material "Bearing steel M50" (density: 7850 kg/m3)
+  color "#cfd4d8"
+  bought
+  sketch race_plan on xz { ring_shape = polygon([[323.855 mm, 35.321 mm], [343.654 mm, 35.321 mm], [343.654 mm, 43.841 mm], [323.855 mm, 43.841 mm]])
+    outline = ring_shape - circle(d: 12.429 mm, center: [333.754 mm, 33.170 mm]) }
+  race = revolve(race_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

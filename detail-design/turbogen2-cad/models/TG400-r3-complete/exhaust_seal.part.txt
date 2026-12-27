@@ -1,0 +1,9 @@
+partdown 3
+part "Exhaust fire seal, ceramic fibre in steel mesh" {
+  material "Ceramic fibre" (density: 400 kg/m3)
+  color "#efe9dc"
+  made by mold
+  sketch fibre_plan on xz { outline = polygon([[1273.432 mm, 201.476 mm], [1286.159 mm, 201.476 mm], [1286.159 mm, 206.425 mm], [1273.432 mm, 206.425 mm]]) }
+  fibre = revolve(fibre_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

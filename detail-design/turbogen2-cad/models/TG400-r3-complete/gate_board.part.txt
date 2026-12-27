@@ -1,0 +1,14 @@
+partdown 3
+part "Gate drive board" {
+  material "FR4" (density: 1900 kg/m3)
+  color "#2f7d4f"
+  bought
+  sketch board_plan on xy(362.039 mm) { outline = rect(288.500 mm, 410.122 mm, center: [364.867 mm, 0], corner: 5.657 mm) }
+  board = extrude(board_plan, 2.828 mm)
+  sketch chips_plan on xy(364.867 mm) { outline = repeat(rect(16.971 mm, 22.627 mm), at: [[247.487 mm, -176.777 mm], [247.487 mm, -87.681 mm], [247.487 mm, 87.681 mm], [247.487 mm, 176.777 mm], [289.914 mm, -176.777 mm], [289.914 mm, -87.681 mm], [289.914 mm, 87.681 mm], [289.914 mm, 176.777 mm], [339.411 mm, -176.777 mm], [339.411 mm, -87.681 mm], [339.411 mm, 87.681 mm], [339.411 mm, 176.777 mm], [381.838 mm, -176.777 mm], [381.838 mm, -87.681 mm], [381.838 mm, 87.681 mm], [381.838 mm, 176.777 mm], [431.335 mm, -176.777 mm], [431.335 mm, -87.681 mm], [431.335 mm, 87.681 mm], [431.335 mm, 176.777 mm], [473.762 mm, -176.777 mm], [473.762 mm, -87.681 mm], [473.762 mm, 87.681 mm], [473.762 mm, 176.777 mm]]) }
+  chips = extrude(chips_plan, 5.657 mm)
+  // Standoffs
+  sketch posts_plan on xy(330.926 mm) { outline = repeat(circle(d: 9.899 mm), at: [[240.416 mm, 0], [362.039 mm, 0], [487.904 mm, 0]]) }
+  posts = extrude(posts_plan, 31.820 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

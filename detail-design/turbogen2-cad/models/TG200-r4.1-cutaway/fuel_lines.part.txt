@@ -1,0 +1,22 @@
+partdown 3
+part "Fuel lines" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d9b52e"
+  made by bend then weld
+  fuel_from_aircraft = tube(along: [[530.000 mm, 20.000 mm, -325.000 mm], [475.000 mm, 20.000 mm, -325.000 mm]], d: 12.000 mm)
+  fuel_inlet = tube(along: [[405.000 mm, 20.000 mm, -325.000 mm], [398.000 mm, 20.000 mm, -325.000 mm], [398.000 mm, 20.000 mm, -290.000 mm]], d: 12.000 mm, bend: 6.720 mm)
+  fuel_heater_to_filter = tube(along: [[468.288 mm, 35.000 mm, -281.918 mm], [477.000 mm, 35.000 mm, -287.000 mm], [477.000 mm, 185.000 mm, -287.000 mm], [477.000 mm, 185.000 mm, -262.000 mm], [445.000 mm, 185.000 mm, -262.000 mm]], d: 12.000 mm, bend: 9.683 mm)
+  fuel_filter_to_pump = tube(along: [[355.000 mm, 185.000 mm, -262.000 mm], [340.000 mm, 185.000 mm, -262.000 mm]], d: 12.000 mm)
+  fuel_pump_to_meter = tube(along: [[240.000 mm, 200.000 mm, -262.000 mm], [226.000 mm, 200.000 mm, -262.000 mm], [226.000 mm, 200.000 mm, -330.000 mm], [240.000 mm, 200.000 mm, -330.000 mm]], d: 8.000 mm, bend: 12.800 mm)
+  fuel_meter_to_valves = tube(along: [[310.000 mm, 200.000 mm, -330.000 mm], [330.000 mm, 200.000 mm, -330.000 mm]], d: 8.000 mm)
+  fuel_feed_main = tube(along: [[414.000 mm, 200.000 mm, -318.000 mm], [455.000 mm, 200.000 mm, -318.000 mm], [455.000 mm, 226.000 mm, -200.000 mm], [455.000 mm, 220.000 mm, 0], [500.100 mm, 220.000 mm, 0], [500.100 mm, 199.100 mm, 0]], d: 8.000 mm, bend: 5.500 mm)
+  fuel_feed_pilot = tube(along: [[414.000 mm, 200.000 mm, -343.000 mm], [468.000 mm, 200.000 mm, -343.000 mm], [468.000 mm, 226.000 mm, -200.000 mm], [468.000 mm, 217.700 mm, -32.000 mm], [506.600 mm, 217.700 mm, -32.000 mm], [506.600 mm, 199.100 mm, -32.000 mm]], d: 6.000 mm, bend: 5.500 mm)
+  // Pressurising valve in the main fuel pipe
+  sketch pressurising_valve_plan on yz(463.000 mm) { outline = circle(d: 15.000 mm, center: [220.000 mm, 0]) }
+  pressurising_valve = extrude(pressurising_valve_plan, 16.000 mm)
+  sketch valve_nut0_plan on yz(460.000 mm) { outline = ngon(6, across: 13.000 mm, center: [220.000 mm, 0]) }
+  valve_nut0 = extrude(valve_nut0_plan, 4.000 mm)
+  sketch valve_nut1_plan on yz(478.000 mm) { outline = ngon(6, across: 13.000 mm, center: [220.000 mm, 0]) }
+  valve_nut1 = extrude(valve_nut1_plan, 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

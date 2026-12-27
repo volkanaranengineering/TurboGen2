@@ -1,0 +1,20 @@
+partdown 3
+part "Busbar insulation" {
+  material "PEEK" (density: 1320 kg/m3)
+  color "#d9a441"
+  made by mold
+  // 1 mm sleeve, no bare metal
+  sketch sleeve0_plan on yz(247.346 mm) { outline = polygon([[71.848 mm, 106.349 mm], [78.942 mm, 101.195 mm], [143.118 mm, 189.527 mm], [143.118 mm, 313.814 mm], [134.350 mm, 313.814 mm], [134.350 mm, 192.376 mm]]) }
+  sleeve0 = extrude(sleeve0_plan, 25.739 mm)
+  sketch sleeve1_plan on yz(281.287 mm) { outline = polygon([[71.848 mm, 106.349 mm], [78.942 mm, 101.195 mm], [143.118 mm, 189.527 mm], [143.118 mm, 313.814 mm], [134.350 mm, 313.814 mm], [134.350 mm, 192.376 mm]]) }
+  sleeve1 = extrude(sleeve1_plan, 25.739 mm)
+  sketch sleeve2_plan on yz(315.228 mm) { outline = polygon([[71.848 mm, 106.349 mm], [78.942 mm, 101.195 mm], [143.118 mm, 189.527 mm], [143.118 mm, 313.814 mm], [134.350 mm, 313.814 mm], [134.350 mm, 192.376 mm]]) }
+  sleeve2 = extrude(sleeve2_plan, 25.739 mm)
+  sketch bore0_plan on yz(248.831 mm) { outline = polygon([[64.155 mm, 93.234 mm], [68.846 mm, 89.826 mm], [141.633 mm, 190.009 mm], [141.633 mm, 325.269 mm], [135.835 mm, 325.269 mm], [135.835 mm, 191.893 mm]]) }
+  bore0 = cut(bore0_plan, depth: 22.769 mm, from: -22.769 mm)
+  sketch bore1_plan on yz(282.772 mm) { outline = polygon([[64.155 mm, 93.234 mm], [68.846 mm, 89.826 mm], [141.633 mm, 190.009 mm], [141.633 mm, 325.269 mm], [135.835 mm, 325.269 mm], [135.835 mm, 191.893 mm]]) }
+  bore1 = cut(bore1_plan, depth: 22.769 mm, from: -22.769 mm)
+  sketch bore2_plan on yz(316.713 mm) { outline = polygon([[64.155 mm, 93.234 mm], [68.846 mm, 89.826 mm], [141.633 mm, 190.009 mm], [141.633 mm, 325.269 mm], [135.835 mm, 325.269 mm], [135.835 mm, 191.893 mm]]) }
+  bore2 = cut(bore2_plan, depth: 22.769 mm, from: -22.769 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

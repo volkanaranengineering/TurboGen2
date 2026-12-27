@@ -1,0 +1,22 @@
+partdown 3
+part "Flexible coupling" {
+  material "AISI 4340" (density: 7850 kg/m3)
+  color "#6f8fa6"
+  made by turn
+  // Hub on the alternator shaft
+  sketch hub_front_plan on xz { outline = polygon([[371.938 mm, 22.500 mm], [412.950 mm, 22.500 mm], [412.950 mm, 33.941 mm], [401.637 mm, 33.941 mm], [397.394 mm, 59.397 mm], [390.323 mm, 59.397 mm], [390.323 mm, 38.184 mm], [371.938 mm, 38.184 mm]]) }
+  hub_front = revolve(hub_front_plan, axis: x)
+  // rough: thin flexing discs and spacer drawn as one body
+  sketch disc_pack_plan on xz { outline = polygon([[397.394 mm, 42.426 mm], [403.051 mm, 42.426 mm], [403.051 mm, 53.740 mm], [436.992 mm, 53.740 mm], [436.992 mm, 42.426 mm], [442.649 mm, 42.426 mm], [442.649 mm, 59.397 mm], [397.394 mm, 59.397 mm]]) }
+  disc_pack = revolve(disc_pack_plan, axis: x)
+  // Hub on the core shaft
+  sketch hub_core_plan on xz { outline = polygon([[427.092 mm, 25.071 mm], [458.205 mm, 25.071 mm], [458.205 mm, 38.184 mm], [449.720 mm, 38.184 mm], [449.720 mm, 59.397 mm], [442.649 mm, 59.397 mm], [438.406 mm, 33.941 mm], [424.264 mm, 33.941 mm]]) }
+  hub_core = revolve(hub_core_plan, axis: x)
+  // Bolt holes
+  sketch coupling_windows_plan on yz { outline = spin(circle(d: 6.081 mm, center: [48.083 mm, 0]), count: 8) }
+  coupling_windows = cut(coupling_windows_plan)
+  // Six teeth for the front speed probes, on the core half
+  sketch speed_teeth_plan on yz(443.215 mm) { outline = spin(rect(5.657 mm, 16.971 mm, center: [59.963 mm, 0]), count: 6) }
+  speed_teeth = cut(speed_teeth_plan, depth: 7.071 mm, from: -7.071 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

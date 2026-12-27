@@ -1,0 +1,13 @@
+partdown 3
+part "Extinguishant nozzles and drain" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#b5483a"
+  bought
+  frame stub0_fr = place(origin: [844.285 mm, -0.000 mm, -277.186 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch stub0_plan on stub0_fr { outline = circle(d: 13.859 mm) - circle(d: 10.465 mm) }
+  stub0 = extrude(stub0_plan, 31.113 mm)
+  frame collar0_fr = place(origin: [844.285 mm, -0.000 mm, -285.742 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch collar0_plan on collar0_fr { outline = circle(d: 25.456 mm) - circle(d: 14.001 mm) }
+  collar0 = extrude(collar0_plan, 4.243 mm)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

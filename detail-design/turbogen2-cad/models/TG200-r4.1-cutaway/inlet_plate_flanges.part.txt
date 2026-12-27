@@ -1,0 +1,43 @@
+partdown 3
+part "Bolting flanges of the front plates" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#8396a5"
+  made by form then weld
+  // Welded to the front plates; they close the slots in the shell. Screws not drawn
+  frame flange_fr = place(origin: [130.000 mm, -0.000 mm, -150.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch flange_plan on flange_fr { outline = rect(226.900 mm, 42.000 mm, corner: 6.000 mm) }
+  flange = extrude(flange_plan, 25.000 mm)
+  flanges = spin(flange, count: 5, about: x)
+  sketch inner_trim_plan on xz { outline = polygon([[0, 0], [260.000 mm, 0], [260.000 mm, 166.250 mm], [0, 166.250 mm]]) }
+  inner_trim = cut(inner_trim_plan, axis: x)
+  sketch outer_trim_plan on xz { outline = polygon([[0, 168.000 mm], [260.000 mm, 168.000 mm], [260.000 mm, 190.000 mm], [0, 190.000 mm]]) }
+  outer_trim = cut(outer_trim_plan, axis: x)
+  frame oil_hole0_fr = place(origin: [52.000 mm, -0.000 mm, -160.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole0_plan on oil_hole0_fr { outline = circle(d: 13.500 mm) }
+  oil_hole0 = cut(oil_hole0_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame oil_hole1_fr = place(origin: [66.000 mm, -0.000 mm, -160.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole1_plan on oil_hole1_fr { outline = circle(d: 15.500 mm) }
+  oil_hole1 = cut(oil_hole1_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame oil_hole2_fr = place(origin: [222.000 mm, -0.000 mm, -160.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole2_plan on oil_hole2_fr { outline = circle(d: 15.500 mm) }
+  oil_hole2 = cut(oil_hole2_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame oil_hole3_fr = place(origin: [238.000 mm, -0.000 mm, -160.000 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch oil_hole3_plan on oil_hole3_fr { outline = circle(d: 13.500 mm) }
+  oil_hole3 = cut(oil_hole3_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame coolant_hole126_fr = place(origin: [62.000 mm, -94.046 mm, 129.443 mm], z: [0, -0.587785, 0.809017], x: [1, 0, 0])
+  sketch coolant_hole126_plan on coolant_hole126_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 14.600 mm) }
+  coolant_hole126 = cut(coolant_hole126_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame coolant_hole342_fr = place(origin: [225.000 mm, 152.169 mm, -49.443 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch coolant_hole342_plan on coolant_hole342_fr { outline = slot(from: [-8.000 mm, 0], to: [8.000 mm, 0], width: 14.600 mm) }
+  coolant_hole342 = cut(coolant_hole342_plan, depth: 12.000 mm, from: -12.000 mm)
+  frame bar_hole_fr = place(origin: [208.000 mm, 94.046 mm, 129.443 mm], z: [0, 0.587785, 0.809017], x: [1, 0, 0])
+  sketch bar_hole_plan on bar_hole_fr { outline = rect(70.600 mm, 13.600 mm) }
+  bar_hole = cut(bar_hole_plan, depth: 12.000 mm, from: -12.000 mm)
+  sketch bar_up_plan on xy(120.000 mm) { outline = rect(70.600 mm, 13.600 mm, center: [208.000 mm, 98.100 mm]) }
+  bar_up = cut(bar_up_plan, depth: 60.000 mm, from: -60.000 mm)
+  // why: opens the cutaway window; painted red to show cut metal
+  sketch window_plan on yz { wedge = polygon([[0, 0], [0, 420.000 mm], [-420.000 mm, 420.000 mm], [-420.000 mm, -152.867 mm]]) }
+  window = cut(window_plan)
+  color window.walls "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Deck posts" {
+  material "Ti-6Al-4V" (density: 4430 kg/m3)
+  color "#6d7880"
+  made by machine
+  // Thin front and rear blades bend along x with the heat growth; the middle posts hold the deck
+  sketch front_l_plan on xy(92.000 mm) { outline = rect(3.000 mm, 24.000 mm, center: [-6.450 mm, 142.000 mm]) }
+  front_l = extrude(front_l_plan, 69.950 mm)
+  sketch front_foot_l_plan on xy(158.950 mm) { outline = rect(14.950 mm, 24.000 mm, center: [-0.475 mm, 142.000 mm]) }
+  front_foot_l = extrude(front_foot_l_plan, 3.000 mm)
+  sketch mid_l_plan on xy(85.000 mm) { outline = rect(16.000 mm, 24.000 mm, center: [252.000 mm, 142.000 mm]) }
+  mid_l = extrude(mid_l_plan, 76.950 mm)
+  sketch mid_foot_l_plan on xy(157.950 mm) { outline = rect(40.000 mm, 40.000 mm, center: [252.000 mm, 142.000 mm], corner: 3.000 mm) }
+  mid_foot_l = extrude(mid_foot_l_plan, 4.000 mm)
+  sketch rear_l_plan on xy(85.000 mm) { outline = rect(3.000 mm, 24.000 mm, center: [363.000 mm, 142.000 mm]) }
+  rear_l = extrude(rear_l_plan, 76.950 mm)
+  sketch rear_foot_l_plan on xy(158.950 mm) { outline = rect(14.500 mm, 24.000 mm, center: [357.250 mm, 142.000 mm]) }
+  rear_foot_l = extrude(rear_foot_l_plan, 3.000 mm)
+  sketch trim_shell_plan on xz { outline = polygon([[-30.000 mm, 0], [240.000 mm, 0], [240.000 mm, 166.250 mm], [-30.000 mm, 166.250 mm]]) }
+  trim_shell = cut(trim_shell_plan, axis: x)
+  sketch trim_mount_plan on xz { outline = polygon([[240.000 mm, 0], [270.000 mm, 0], [270.000 mm, 179.050 mm], [240.000 mm, 179.050 mm]]) }
+  trim_mount = cut(trim_mount_plan, axis: x)
+  sketch trim_flange_plan on xz { outline = polygon([[355.000 mm, 0], [366.000 mm, 0], [366.000 mm, 181.050 mm], [355.000 mm, 181.050 mm]]) }
+  trim_flange = cut(trim_flange_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

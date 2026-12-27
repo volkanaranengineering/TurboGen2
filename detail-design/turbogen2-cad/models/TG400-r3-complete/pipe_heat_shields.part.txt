@@ -1,0 +1,22 @@
+partdown 3
+part "Heat shields at the exhaust flange" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#d0d3d4"
+  made by fold
+  frame web0_fr = place(origin: [1253.700 mm, 200.405 mm, -65.115 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch web0_plan on web0_fr { outline = rect(1.414 mm, 62.225 mm) }
+  web0 = extrude(web0_plan, 66.468 mm)
+  frame foot0_fr = place(origin: [1255.822 mm, 200.405 mm, -65.115 mm], z: [0, 0.951057, -0.309017], x: [1, 0, 0])
+  sketch foot0_plan on foot0_fr { outline = rect(5.657 mm, 22.627 mm) }
+  foot0 = extrude(foot0_plan, 3.111 mm)
+  frame web1_fr = place(origin: [1253.700 mm, -0.000 mm, -210.718 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch web1_plan on web1_fr { outline = rect(1.414 mm, 62.225 mm) }
+  web1 = extrude(web1_plan, 66.468 mm)
+  frame foot1_fr = place(origin: [1255.822 mm, -0.000 mm, -210.718 mm], z: [0, -0.000000, -1.000000], x: [1, 0, 0])
+  sketch foot1_plan on foot1_fr { outline = rect(5.657 mm, 22.627 mm) }
+  foot1 = extrude(foot1_plan, 3.111 mm)
+  // Follow the flange rim
+  sketch trim_plan on xz { outline = polygon([[1244.508 mm, 0], [1265.721 mm, 0], [1265.721 mm, 212.203 mm], [1244.508 mm, 212.203 mm]]) }
+  trim = cut(trim_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,64 @@
+partdown 3
+part "Sliding seals and bellows at the fuel pipes" {
+  material "Stainless steel 321" (density: 7900 kg/m3)
+  color "#c7a24a"
+  bought
+  // Fireproof bellows between pipe and shroud, meant to allow 3 mm movement each way
+  frame base0_fr = place(origin: [500.100 mm, 198.500 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch base0_plan on base0_fr { outline = circle(d: 18.400 mm) - circle(d: 14.100 mm) }
+  base0 = extrude(base0_plan, 5.100 mm)
+  frame fold0_0_fr = place(origin: [500.100 mm, 203.500 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold0_0_plan on fold0_0_fr { outline = circle(d: 15.400 mm) - circle(d: 13.400 mm) }
+  fold0_0 = extrude(fold0_0_plan, 2.000 mm)
+  frame fold1_0_fr = place(origin: [500.100 mm, 205.400 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold1_0_plan on fold1_0_fr { outline = circle(d: 17.000 mm) - circle(d: 13.400 mm) }
+  fold1_0 = extrude(fold1_0_plan, 2.000 mm)
+  frame fold2_0_fr = place(origin: [500.100 mm, 207.300 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold2_0_plan on fold2_0_fr { outline = circle(d: 15.400 mm) - circle(d: 13.400 mm) }
+  fold2_0 = extrude(fold2_0_plan, 2.000 mm)
+  frame fold3_0_fr = place(origin: [500.100 mm, 209.200 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold3_0_plan on fold3_0_fr { outline = circle(d: 17.000 mm) - circle(d: 13.400 mm) }
+  fold3_0 = extrude(fold3_0_plan, 2.000 mm)
+  frame cap0_fr = place(origin: [500.100 mm, 210.800 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch cap0_plan on cap0_fr { outline = circle(d: 17.000 mm) - circle(d: 8.100 mm) }
+  cap0 = extrude(cap0_plan, 1.200 mm)
+  frame neck0_fr = place(origin: [500.100 mm, 211.900 mm, 0], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch neck0_plan on neck0_fr { outline = circle(d: 11.000 mm) - circle(d: 8.100 mm) }
+  neck0 = extrude(neck0_plan, 1.300 mm)
+  sketch slide0_plan on yz(488.450 mm) { outline = circle(d: 22.000 mm, center: [220.000 mm, 0]) - circle(d: 8.100 mm, center: [220.000 mm, 0]) }
+  slide0 = extrude(slide0_plan, 1.500 mm)
+  sketch guide0_plan on yz(486.000 mm) { outline = circle(d: 30.800 mm, center: [220.000 mm, 0]) - circle(d: 28.000 mm, center: [220.000 mm, 0]) }
+  guide0 = extrude(guide0_plan, 3.950 mm)
+  sketch lip0_plan on yz(486.000 mm) { outline = circle(d: 30.800 mm, center: [220.000 mm, 0]) - circle(d: 15.000 mm, center: [220.000 mm, 0]) }
+  lip0 = extrude(lip0_plan, 1.000 mm)
+  frame base1_fr = place(origin: [506.600 mm, 196.100 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch base1_plan on base1_fr { outline = circle(d: 16.400 mm) - circle(d: 12.100 mm) }
+  base1 = extrude(base1_plan, 5.100 mm)
+  frame fold0_1_fr = place(origin: [506.600 mm, 201.100 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold0_1_plan on fold0_1_fr { outline = circle(d: 13.400 mm) - circle(d: 11.400 mm) }
+  fold0_1 = extrude(fold0_1_plan, 2.000 mm)
+  frame fold1_1_fr = place(origin: [506.600 mm, 203.000 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold1_1_plan on fold1_1_fr { outline = circle(d: 15.000 mm) - circle(d: 11.400 mm) }
+  fold1_1 = extrude(fold1_1_plan, 2.000 mm)
+  frame fold2_1_fr = place(origin: [506.600 mm, 204.900 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold2_1_plan on fold2_1_fr { outline = circle(d: 13.400 mm) - circle(d: 11.400 mm) }
+  fold2_1 = extrude(fold2_1_plan, 2.000 mm)
+  frame fold3_1_fr = place(origin: [506.600 mm, 206.800 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch fold3_1_plan on fold3_1_fr { outline = circle(d: 15.000 mm) - circle(d: 11.400 mm) }
+  fold3_1 = extrude(fold3_1_plan, 2.000 mm)
+  frame cap1_fr = place(origin: [506.600 mm, 208.400 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch cap1_plan on cap1_fr { outline = circle(d: 15.000 mm) - circle(d: 6.100 mm) }
+  cap1 = extrude(cap1_plan, 1.200 mm)
+  frame neck1_fr = place(origin: [506.600 mm, 209.500 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [0.000000, 0.000000, 1.000000])
+  sketch neck1_plan on neck1_fr { outline = circle(d: 9.000 mm) - circle(d: 6.100 mm) }
+  neck1 = extrude(neck1_plan, 1.300 mm)
+  sketch slide1_plan on yz(488.450 mm) { outline = circle(d: 20.000 mm, center: [217.700 mm, -32.000 mm]) - circle(d: 6.100 mm, center: [217.700 mm, -32.000 mm]) }
+  slide1 = extrude(slide1_plan, 1.500 mm)
+  sketch guide1_plan on yz(486.000 mm) { outline = circle(d: 28.800 mm, center: [217.700 mm, -32.000 mm]) - circle(d: 26.000 mm, center: [217.700 mm, -32.000 mm]) }
+  guide1 = extrude(guide1_plan, 3.950 mm)
+  sketch lip1_plan on yz(486.000 mm) { outline = circle(d: 28.800 mm, center: [217.700 mm, -32.000 mm]) - circle(d: 13.000 mm, center: [217.700 mm, -32.000 mm]) }
+  lip1 = extrude(lip1_plan, 1.000 mm)
+  sketch trim_plan on xz { outline = polygon([[480.000 mm, 0], [530.000 mm, 0], [530.000 mm, 202.050 mm], [480.000 mm, 202.050 mm]]) }
+  trim = cut(trim_plan, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

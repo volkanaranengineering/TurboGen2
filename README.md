@@ -41,7 +41,7 @@ Yakıt debileri yeni motor içindir ve buzlanma önleme kapalıyken hesaplanmı�
 | Sistemler ve dış yerleşim | [Sistem verisi](detail-design/turbogen2-design-r4.2/TG200-systems-r4.2.json) · [Revizyon 4 yerleşim açıklaması](detail-design/turbogen2-design-r4-externals/README.md) |
 | Malzeme listesi (BOM) | [Excel çalışma kitabı](detail-design/turbogen2-bom-r4.2/TG200-BOM-R4.2.xlsx): 222 satır, malzemeler, aday tedarikçiler, açık noktalar |
 | 3B model | [Model kaynağı ve betikler](detail-design/turbogen2-cad/README.md) · [Resimler](detail-design/turbogen2-cad/pictures-r4.2/) |
-| Videolar (Revizyon 4.1’i gösterir) | [Tanıtım turu, 107 s](detail-design/turbogen2-cad/video/TG200-walkthrough-r4.1.mp4) · [İmalat ve montaj, 160 s](detail-design/turbogen2-cad/video/TG200-manufacturing-assembly-r4.1.mp4) |
+| Videolar (Türkçe anlatımlı) | [Tanıtım turu, 215 s](detail-design/turbogen2-cad/video/TG200-tanitim-r4.2-tr.mp4) · [İmalat ve montaj, 224 s](detail-design/turbogen2-cad/video/TG200-imalat-montaj-r4.2-tr.mp4). Seslendirme bilgisayarla üretilmiştir, altyazılar aynı klasördedir |
 | Tasarım incelemesi | [Bulgular ve açık noktalar](detail-design/turbogen2-review-r3/findings.md) · [Revizyon 4.1’de bulunan hatalar](detail-design/turbogen2-report-review/findings.md) |
 | Çevrim çözücüsü | [Python paketi](detail-design/turbogen2-solver/README.md), arşivdeki MATLAB sonuçlarıyla karşılaştırılmıştır |
 

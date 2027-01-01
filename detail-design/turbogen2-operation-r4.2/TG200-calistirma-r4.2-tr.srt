@@ -1,0 +1,269 @@
+1
+00:00:00,700 --> 00:00:05,827
+TG200 turbojeneratörünün, beş
+dakikalık örnek çalışmasını izliyoruz.
+
+2
+00:00:05,827 --> 00:00:12,085
+Göstergelerde yakıt debisi, türbin giriş
+sıcaklığı, mil devri ve elektrik gücü var.
+
+3
+00:00:12,085 --> 00:00:14,271
+Zaman, gerçek hızında akıyor.
+
+4
+00:00:16,300 --> 00:00:18,053
+Çalıştırma komutu verildi.
+
+5
+00:00:18,053 --> 00:00:21,290
+Kontrol ünitesi, yakıt
+kesme valflerini deniyor.
+
+6
+00:00:22,300 --> 00:00:24,997
+Alternatör, marş motoru
+olarak mili döndürüyor.
+
+7
+00:00:26,200 --> 00:00:28,385
+Yakıt açıldı ve karışım tutuştu.
+
+8
+00:00:28,385 --> 00:00:31,117
+Türbin giriş sıcaklığı hızla yükseliyor.
+
+9
+00:00:33,200 --> 00:00:35,645
+Türbin artık mili hızlandırıyor.
+
+10
+00:00:35,645 --> 00:00:37,708
+%55 devirde marş kesiliyor.
+
+11
+00:00:40,000 --> 00:00:42,512
+Motor, bundan sonra kendi gücüyle hızlanıyor.
+
+12
+00:00:47,500 --> 00:00:48,725
+Motor rölantide.
+
+13
+00:00:48,725 --> 00:00:51,559
+Mil, dakikada 33.000 devirle dönüyor.
+
+14
+00:00:51,559 --> 00:00:56,689
+Bu devri, kritik hızlardan uzak
+olduğu için, bu örnekte biz seçtik.
+
+15
+00:00:56,689 --> 00:01:01,897
+Kontrol ünitesi yağ basıncını,
+sıcaklıkları ve titreşimi denetliyor.
+
+16
+00:01:12,300 --> 00:01:14,812
+Şimdi çalışma devrine çıkıyoruz.
+
+17
+00:01:14,812 --> 00:01:17,795
+Bazı devirlerde kanatlar titreşebilir;
+
+18
+00:01:17,795 --> 00:01:21,641
+bu yüzden mil, bu devirlerde
+beklemeden hızlanır.
+
+19
+00:01:21,641 --> 00:01:25,095
+Çalışma devri, dakikada yaklaşık 42.900’dür.
+
+20
+00:01:28,300 --> 00:01:30,086
+Ana kontaktörler kapandı.
+
+21
+00:01:30,086 --> 00:01:33,516
+Motor, 400 voltluk doğru
+akım barasını besliyor.
+
+22
+00:01:33,516 --> 00:01:34,945
+İlk yük, 50 kilovat.
+
+23
+00:01:34,945 --> 00:01:36,374
+Devir sabit tutulur;
+
+24
+00:01:36,374 --> 00:01:38,589
+güç, yakıt debisiyle ayarlanır.
+
+25
+00:01:48,300 --> 00:01:50,351
+Yük, 120 kilovata çıkıyor.
+
+26
+00:01:50,351 --> 00:01:56,741
+Yakıt debisi saatte 81 kilograma, türbin
+giriş sıcaklığı 612 dereceye yükseliyor.
+
+27
+00:01:56,741 --> 00:02:00,055
+Bu, seyirdeki gibi kararlı bir çalışmadır.
+
+28
+00:02:05,500 --> 00:02:08,923
+Kompresör havayı dört
+katından fazla sıkıştırıyor.
+
+29
+00:02:08,923 --> 00:02:13,989
+Türbinin ürettiği gücün yaklaşık dörtte
+üçü, kompresörü çevirmeye gidiyor.
+
+30
+00:02:20,000 --> 00:02:21,982
+Şimdi geçici rejime geçiyoruz.
+
+31
+00:02:21,982 --> 00:02:25,482
+Kalkıştaki gibi, bir saniye
+içinde tam güç istenecek.
+
+32
+00:02:29,000 --> 00:02:32,201
+Yük aniden artınca mil bir an yavaşladı.
+
+33
+00:02:32,201 --> 00:02:36,443
+Kontrol ünitesi yakıtı artırdı
+ve devri geri getirdi.
+
+34
+00:02:36,443 --> 00:02:39,404
+Devirdeki düşüş, %1’in altında kaldı.
+
+35
+00:02:39,404 --> 00:02:43,965
+Türbin giriş sıcaklığı, kısa
+bir süre 747 dereceye çıktı.
+
+36
+00:02:46,000 --> 00:02:48,596
+Şimdi 200 kilovat tam güçteyiz.
+
+37
+00:02:48,596 --> 00:02:54,290
+Yakıt debisi saatte 103 kilogram,
+türbin giriş sıcaklığı 733 derece.
+
+38
+00:03:02,600 --> 00:03:04,112
+Birazdan yük birden azalacak.
+
+39
+00:03:07,000 --> 00:03:08,547
+Yük 90 kilovata indi.
+
+40
+00:03:08,547 --> 00:03:09,947
+Mil biraz hızlandı.
+
+41
+00:03:09,947 --> 00:03:12,084
+Kontrol ünitesi yakıtı kıstı;
+
+42
+00:03:12,084 --> 00:03:15,105
+fren direnci de fazla gücü ısıya çevirdi.
+
+43
+00:03:21,800 --> 00:03:24,815
+Manevralarda güç isteği sık sık değişir.
+
+44
+00:03:24,815 --> 00:03:29,489
+Yük artınca yakıt ve sıcaklık
+yükselir, devir kısa süre düşer.
+
+45
+00:03:29,489 --> 00:03:31,750
+Yük azalınca bunun tersi olur.
+
+46
+00:03:31,750 --> 00:03:36,499
+Kontrol ünitesi, hızlanma sırasında
+yakıt debisine sınır koyar.
+
+47
+00:03:36,499 --> 00:03:42,228
+Amaç, kompresörün pompaja girmesini ve
+türbinin aşırı ısınmasını önlemektir.
+
+48
+00:03:58,000 --> 00:04:01,322
+140 kilovatta, yeniden kararlı çalışmadayız.
+
+49
+00:04:01,322 --> 00:04:05,475
+Yakıttaki enerjinin yaklaşık
+%14’ü elektriğe dönüşüyor.
+
+50
+00:04:05,475 --> 00:04:09,251
+Kalanın çoğu, sıcak egzoz
+gazıyla dışarı atılıyor.
+
+51
+00:04:28,500 --> 00:04:31,202
+Görevin sonunda, yük yavaş yavaş kaldırılıyor.
+
+52
+00:04:41,000 --> 00:04:44,138
+Kontaktörler açıldı ve
+motor rölantiye dönüyor.
+
+53
+00:04:44,138 --> 00:04:50,281
+Sıcak parçalar yavaş soğusun diye, motor
+durdurulmadan önce bir süre rölantide çalıştırılır.
+
+54
+00:05:00,000 --> 00:05:04,010
+Motor, 5 dakikada 5 kilogramdan
+biraz fazla yakıt yaktı.
+
+55
+00:05:04,010 --> 00:05:07,733
+Buna karşılık, 7 kilovatsaate
+yakın elektrik üretti.
+
+56
+00:05:17,000 --> 00:05:21,747
+Yük altındaki değerler, tasarımın
+çevrim modeliyle hesaplandı.
+
+57
+00:05:21,747 --> 00:05:26,112
+Çalıştırma ve rölanti değerleri
+ise varsayımlara dayanır;
+
+58
+00:05:26,112 --> 00:05:28,103
+yalnızca yol göstericidir.
+
+59
+00:05:28,103 --> 00:05:30,783
+Bu bir benzetimdir, ölçüm değildir.
+
+60
+00:05:30,783 --> 00:05:34,152
+Tasarımı yetkili bir mühendis incelemelidir.
+
+61
+00:05:34,152 --> 00:05:37,215
+Bu anlatımın sesi bilgisayarla üretildi.
